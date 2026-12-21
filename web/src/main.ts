@@ -6,6 +6,9 @@ import { loadSetData } from '../../src/set';
 import type { Star } from '../../src/types';
 import type { WebData, WebPartner, WebStage, WebUnitRow } from '../../src/webData';
 import portraits from './portraits.json';
+// Bundled into the page's JS (not fetched): the file name changes with every build, so a browser
+// can never pair a new page with an old or missing data file.
+import simData from './sim.json';
 import { activeTraitsOf, parseBoardParam, serializeBoard, tierCutoffs, tierOf as tierFor, type TierKey } from './view';
 
 const game = loadSetData(rawSet);
@@ -339,8 +342,7 @@ function render() {
 }
 
 async function start() {
-  const res = await fetch('./data/sim.json');
-  const data = (await res.json()) as WebData;
+  const data = simData as unknown as WebData;
   const params = new URLSearchParams(location.search);
   const stage = data.stages.find((s) => String(s.stageNumber) === params.get('stage')) ?? data.stages[0];
   if (!stage) throw new Error('No stages in sim.json');

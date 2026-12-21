@@ -25,7 +25,7 @@ Requires Node 22.12 or newer.
 npm install
 npm run sim:early      # 2★ 1-costs and trait value, writes docs/sim/set19-early-game.md (--fights 1000 --seed 42, ~90 s)
 npm run sim:power      # 1-3 costs at stage 2 and 3, writes docs/sim/set19-unit-power.md (--fights 600, ~3 min)
-npm run sim:web        # data for the web page, writes web/public/data/sim.json (~6 min)
+npm run sim:web        # data for the web page, writes web/src/sim.json (~6 min)
 npm run dev            # the web page at localhost:5173
 npm run build          # static site -> dist/ (GitHub Pages deploys this on every push to main)
 npm run fetch:combat   # refresh data/set19.combat.json after a patch
@@ -61,7 +61,7 @@ data/
 web/
   index.html, src/main.ts  the page (vanilla TS); src/view.ts has its DOM-free helpers
   src/worker.ts   runs "try a board" in a Web Worker
-  public/data/sim.json     tier list and partner data (committed; npm run sim:web)
+  src/sim.json    tier list and partner data (committed; npm run sim:web)
   public/units/   unit portraits (from MetaTFT's CDN, via tft-trait-web)
 scripts/          fetch-combat-data.mjs, sim-early.mjs, sim-power.mjs, sim-web.mjs
 docs/             decisions and reports

@@ -1,5 +1,5 @@
 /**
- * Builds the data file behind the web page (web/public/data/sim.json): for each stage, how strong
+ * Builds the data file behind the web page (web/src/sim.json): for each stage, how strong
  * every unit is at each star level (powerStudy) and which units it wins most with (metaStudy).
  * Run it with `npm run sim:web`. The page reads only this file, so it loads instantly; its
  * "try a board" box runs the simulator live in the browser instead.
