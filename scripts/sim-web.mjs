@@ -1,4 +1,4 @@
-// Runs the stage 2 and 3 simulations for the web page and writes web/public/data/sim.json.
+// Runs the stage 2 and 3 simulations for the web page and writes web/src/sim.json.
 // Run with: npm run sim:web  (optional: --fights 600 --meta-fights 80000 --seed 42)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -7,7 +7,7 @@ import { parseArgs } from 'node:util';
 import { runnerImport } from 'vite';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT_FILE = join(ROOT, 'web', 'public', 'data', 'sim.json');
+const OUT_FILE = join(ROOT, 'web', 'src', 'sim.json');
 
 const { values } = parseArgs({
   options: {

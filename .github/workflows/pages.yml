@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 # Builds the web page (web/) and publishes it on every push to main.
-# The page reads web/public/data/sim.json, which is committed: regenerate it with
+# The page reads web/src/sim.json, which is committed: regenerate it with
 # `npm run sim:web` when the engine, kits or data change.
 on:
   push:
