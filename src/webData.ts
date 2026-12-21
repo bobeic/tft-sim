@@ -4,6 +4,7 @@
  * Run it with `npm run sim:web`. The page reads only this file, so it loads instantly; its
  * "try a board" box runs the simulator live in the browser instead.
  */
+import { type CompInput, type CompRow, compStudy } from './comps';
 import { loadCombatData } from './data';
 import { makeSimData, type SimData } from './engine';
 import { marginOfError, powerStudy } from './experiments';
@@ -53,16 +54,26 @@ export interface WebData {
   /** Units in the pools (1-3 costs with coded abilities), with cost and traits. */
   pool: { name: string; cost: number; traits: string[] }[];
   stages: WebStage[];
+  /** Early-game boards of guide comps, ranked head to head at stage 2 (absent if no comp file). */
+  comps?: { source: string; fetched: string; fights: number; rows: CompRow[]; skipped: string[] };
 }
 
 export interface WebDataOptions {
   fights: number;
+  /** Head-to-head fights per pair of comp boards. */
+  compFights?: number;
   metaFights: number;
   seed: number;
   date: string;
 }
 
-export function buildWebData(rawSet: unknown, rawCombat: unknown, o: WebDataOptions): WebData {
+export interface CompFile {
+  source: string;
+  fetched: string;
+  comps: CompInput[];
+}
+
+export function buildWebData(rawSet: unknown, rawCombat: unknown, o: WebDataOptions, compFile?: CompFile): WebData {
   const game = loadSetData(rawSet);
   const { data: combat } = loadCombatData(rawCombat);
   const sim: SimData = makeSimData(combat, game);
@@ -96,6 +107,10 @@ export function buildWebData(rawSet: unknown, rawCombat: unknown, o: WebDataOpti
       metaFights: o.metaFights,
     };
   });
+  const compFights = o.compFights ?? 100;
+  const comps = compFile
+    ? { source: compFile.source, fetched: compFile.fetched, fights: compFights, ...compStudy(compFile.comps, { headToHeadFights: compFights, seed: o.seed, stageNumber: 2 }, sim) }
+    : undefined;
   return {
     generated: o.date,
     release: combat.release,
@@ -104,5 +119,6 @@ export function buildWebData(rawSet: unknown, rawCombat: unknown, o: WebDataOpti
     modelledTraits: [...MODELLED_TRAITS].sort(),
     pool: pool.map((u) => ({ name: u.name, cost: u.cost, traits: u.traits })),
     stages: out,
+    comps,
   };
 }

@@ -112,7 +112,7 @@ function buildFighter(p: Placement, team: 0 | 1, id: number, sim: SimData, stage
   return f;
 }
 
-function activeTraits(board: Board, team: 0 | 1, sim: SimData, opts: FightOptions): Map<string, number> {
+export function activeTraits(board: Board, team: 0 | 1, sim: SimData, opts: FightOptions): Map<string, number> {
   const out = new Map<string, number>();
   if (opts.noTraits) return out;
   const entries = board.units.map((u) => ({ name: u.name, stars: u.star }));

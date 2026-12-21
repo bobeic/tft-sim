@@ -211,6 +211,77 @@ function renderDetail() {
   );
 }
 
+// ---------- early comps ----------
+
+function renderComps() {
+  const c = state.data.comps;
+  const section = $('comps-section');
+  if (!c || c.rows.length === 0) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  const moe = Math.round(1.96 * Math.sqrt(0.25 / Math.max(1, c.rows[0]?.games ?? 1)) * 100);
+  $('comps-hint').textContent =
+    `The "early units" of each comp guide on TFT Academy (fetched ${c.fetched}), all 2★ with no items, played against each other: ` +
+    `${c.fights} fights per pair, so each win rate is about ±${moe}. "Traits add" is how much it drops with its own traits switched off. ` +
+    'Tap a unit for details or "Try it" to load the board below.';
+  const best = c.rows[0]?.headToHead ?? 1;
+  $('comps').replaceChildren(
+    ...c.rows.map((r, i) =>
+      h(
+        'div',
+        { class: 'comp' },
+        h('span', { class: 'rank' }, String(i + 1)),
+        h(
+          'div',
+          { class: 'comp-main' },
+          h(
+            'div',
+            { class: 'comp-names' },
+            ...r.comps.map((x) => h('span', { class: 'comp-name' }, h('span', { class: `badge t-${x.tier}`, title: 'TFT Academy tier for the full comp' }, x.tier), x.title)),
+          ),
+          h(
+            'div',
+            { class: 'comp-units' },
+            ...r.units.map((u, j) =>
+              h(
+                'button',
+                { type: 'button', class: 'mini', title: `${u.name} ${stars(u.star)}: ${pct(r.damageShare[j] ?? 0)} of the damage`, onclick: () => select(u.name) },
+                portrait(u.name, costOf(u.name), 36),
+                h('span', {}, `${pct(r.damageShare[j] ?? 0)}`),
+              ),
+            ),
+            h(
+              'div',
+              { class: 'traits' },
+              ...r.traits.map((t) => h('span', { class: `trait active${state.data.modelledTraits.includes(t.name) ? '' : ' off'}`, title: state.data.modelledTraits.includes(t.name) ? '' : 'Effect not simulated yet' }, `${t.name} ${t.count}`)),
+            ),
+          ),
+        ),
+        h(
+          'div',
+          { class: 'comp-score' },
+          h('strong', {}, pct(r.headToHead)),
+          h('span', { class: 'bar' }, h('span', { style: `width:${Math.round((r.headToHead / best) * 100)}%` })),
+          h('small', {}, `traits add ${signed(r.traitValue)}`),
+          h('button', { type: 'button', class: 'try', onclick: () => tryComp(r.units) }, 'Try it'),
+        ),
+      ),
+    ),
+  );
+}
+
+function tryComp(units: { name: string; star: Star }[]) {
+  const stage2 = state.data.stages.find((s) => s.stageNumber === 2);
+  if (stage2) state.stage = stage2;
+  state.board = units.map((u) => ({ ...u }));
+  state.lastSim = null;
+  syncUrl();
+  render();
+  $('board-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 // ---------- try a board ----------
 
 function addToBoard(name: string, star: Star = 1) {
@@ -337,6 +408,7 @@ function renderFooter(skipped: string[]) {
 
 function render() {
   renderTiers();
+  renderComps();
   renderDetail();
   renderBoard();
 }
