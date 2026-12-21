@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "fetch:combat": "node scripts/fetch-combat-data.mjs",
-    "sim:early": "node scripts/sim-early.mjs"
+    "sim:early": "node scripts/sim-early.mjs",
+    "sim:power": "node scripts/sim-power.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

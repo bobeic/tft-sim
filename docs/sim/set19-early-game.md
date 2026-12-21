@@ -99,8 +99,9 @@ Boards with the pair below (plus 2 random 1★ fillers) fight random enemies twi
 
 ## What is and isn't modelled
 
-- **Coded by hand:** every 1-cost ability. Traits with combat effects at the breakpoints an early board reaches: Arcanist, Bodyguard, Classical, Encore, Frontman, Heartsteel, Hyperpop, Juggernaut, K/DA, Pentakill, Prodigy, Slayer, Swiftstriker, Trickshot.
-- **Not yet:** other 2-cost to 5-cost abilities use a rough stand-in (one hit from the first damage value), so they are left out of these tests: Annie, Ashe, Camille, Ezreal, Gragas, Illaoi, Jax, Karthus, Lucian, Lulu, Lux, Nasus, Qiyana, Renata Glasc, Renekton, Samira, Seraphine, Tristana. Full items, augments, Heartsteel Bias choices, Classical Captivate effects, Kayn's Shadow Assassin form and Pentakill ghouls are not modelled. Economy parts of traits (Hype, Bling, gifts) are out of scope for a fight simulator.
+- **Coded by hand:** every 1-cost ability. Traits with combat effects at the breakpoints an early board reaches: Arcanist, Beach Pop, Bodyguard, Choreographer, Classical, Encore, Frontman, Heartsteel, Hitmaker, Hyperpop, Ionic Spark, Jazz, Juggernaut, K/DA, Pentakill, Prodigy, Renegade, Slayer, Swiftstriker, Trickshot, True Damage.
+- **This report uses 1-costs only** (partners and enemies), so it reflects early stage 2. For 2- and 3-costs and stage 3, see `set19-unit-power.md`.
+- **Not yet:** full items, augments, Heartsteel Bias choices, Kayn's Shadow Assassin form and Pentakill ghouls are not modelled. Economy parts of traits (Hype, Bling, gifts) are out of scope for a fight simulator.
 - **Assumed engine rules** (Riot doesn't publish these): tanks gain mana from damage taken as 1% of pre-mitigation plus 3% of post-mitigation damage (max 42.5 per hit); 1 s mana lock and 0.5 s cast time; one hex every 0.36 s; 2★ = 1.8× health; Fighter attack speed +10% at stage 2. Targeting is nearest enemy, with no line-of-path for projectiles.
 - **Left out (missing numbers in the data export):** Tibbers: missing hp; Locke: missing hp; Shyvana: missing hp; Sona: missing hp.
 

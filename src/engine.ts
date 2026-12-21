@@ -7,15 +7,14 @@ import { addMana, addMaxHp, attackSpeed, byId, type Ctx, dealDamage, dist, enemi
 import { boardCell, hexDistance, neighbours } from './hex';
 import { isManaless, kitFor } from './kits';
 import { makeRng } from './rng';
-import { applyTraitsAtStart, MODELLED_TRAITS, tickTraits } from './traits';
+import { applyTraitsAtStart, MODELLED_TRAITS, tickTraits, type TraitInfo } from './traits';
 import type { Board, CombatDataFile, CombatUnitData, Fighter, FightOptions, FightResult, Placement } from './types';
 
 /** Everything a fight needs to look up: combat numbers plus trait data from the set file. */
-export interface SimData {
+export interface SimData extends TraitInfo {
   units: ReadonlyMap<string, CombatUnitData>;
   game: GameData;
   components: CombatDataFile['components'];
-  breakpoints: ReadonlyMap<string, readonly number[]>;
 }
 
 export function makeSimData(combat: CombatDataFile, game: GameData): SimData {
@@ -24,6 +23,7 @@ export function makeSimData(combat: CombatDataFile, game: GameData): SimData {
     game,
     components: combat.components,
     breakpoints: new Map(game.traits.map((t) => [t.name, t.breakpoints])),
+    uniqueTraits: new Set(game.traits.filter((t) => t.unique).map((t) => t.name)),
   };
 }
 
@@ -81,6 +81,7 @@ function buildFighter(p: Placement, team: 0 | 1, id: number, sim: SimData, stage
     nextMoveAt: 0,
     targetId: null,
     attackCount: 0,
+    itemCount: p.items?.length ?? 0,
     state: {},
     stats: { damageDealt: 0, damageTaken: 0, healing: 0, shielding: 0, casts: 0 },
   };
@@ -148,10 +149,11 @@ export function fight(a: Board, b: Board, sim: SimData, opts: FightOptions): Fig
     onDamageHooks: [],
     beforeDeathHooks: [(f, _killer, c) => kitFor(f.name).beforeDeath?.(f, c) ?? false],
     onKillHooks: [],
+    timers: [],
   };
 
-  applyTraitsAtStart(ctx, 0, sim.breakpoints);
-  applyTraitsAtStart(ctx, 1, sim.breakpoints);
+  applyTraitsAtStart(ctx, 0, sim);
+  applyTraitsAtStart(ctx, 1, sim);
   for (const f of fighters) kitFor(f.name).onStart?.(f, ctx);
   for (const f of fighters) f.hp = f.maxHp;
 
@@ -159,8 +161,9 @@ export function fight(a: Board, b: Board, sim: SimData, opts: FightOptions): Fig
   let winner: 0 | 1 | null = null;
   while (ctx.t < limit) {
     ctx.t += DT;
-    tickTraits(ctx, 0, sim.breakpoints);
-    tickTraits(ctx, 1, sim.breakpoints);
+    runTimers(ctx);
+    tickTraits(ctx, 0, sim);
+    tickTraits(ctx, 1, sim);
     for (const f of rng.shuffle(fighters)) if (f.alive) step(f, ctx);
     const aliveA = fighters.some((f) => f.alive && f.team === 0);
     const aliveB = fighters.some((f) => f.alive && f.team === 1);
@@ -178,6 +181,14 @@ export function fight(a: Board, b: Board, sim: SimData, opts: FightOptions): Fig
     activeTraits: [Object.fromEntries(ctx.traits[0]), Object.fromEntries(ctx.traits[1])],
     log: ctx.log ?? [],
   };
+}
+
+function runTimers(ctx: Ctx): void {
+  if (ctx.timers.length === 0) return;
+  const due = ctx.timers.filter((x) => x.at <= ctx.t + 1e-9);
+  if (due.length === 0) return;
+  ctx.timers = ctx.timers.filter((x) => x.at > ctx.t + 1e-9);
+  for (const x of due.sort((a, b) => a.at - b.at)) x.fn();
 }
 
 function step(f: Fighter, ctx: Ctx): void {
