@@ -1,0 +1,1134 @@
+{
+ "source": "https://tftacademy.com/tierlist/comps",
+ "fetched": "2026-12-21",
+ "note": "Early-game boards (\"early units\") from TFT Academy comp guides.",
+ "comps": [
+  {
+   "title": "Renegade Reroll",
+   "tier": "S",
+   "slug": "set-19-samira-qiyana",
+   "units": [
+    {
+     "name": "Kennen",
+     "star": 2
+    },
+    {
+     "name": "Qiyana",
+     "star": 2
+    },
+    {
+     "name": "Ekko",
+     "star": 2
+    },
+    {
+     "name": "Evelynn",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Draven Kai'Sa",
+   "tier": "A",
+   "slug": "set-19-draven-kaisa",
+   "units": [
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Draven",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "JAXDD",
+   "tier": "A",
+   "slug": "set-19-jaxdd",
+   "units": [
+    {
+     "name": "Kennen",
+     "star": 2
+    },
+    {
+     "name": "Yunara",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Jax",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Swiftstriker Kayle",
+   "tier": "A",
+   "slug": "set-19-jazz-pentakill",
+   "units": [
+    {
+     "name": "Kobuko",
+     "star": 2
+    },
+    {
+     "name": "Zoe",
+     "star": 2
+    },
+    {
+     "name": "Ziggs",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Backstage Access",
+   "tier": "A",
+   "slug": "set-19-backstage-access",
+   "units": [
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Zoe",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Ahri Yuumi",
+   "tier": "A",
+   "slug": "set-19-ahri-yuumi",
+   "units": [
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Zoe",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Ashe Lulu",
+   "tier": "A",
+   "slug": "set-19-ashe-lulu",
+   "units": [
+    {
+     "name": "Ziggs",
+     "star": 2
+    },
+    {
+     "name": "Lulu",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Ashe",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Vayne Graves",
+   "tier": "A",
+   "slug": "set-19-vayne-graves",
+   "units": [
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Karthus",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Jazz Jinx Yuumi",
+   "tier": "B",
+   "slug": "set-19-ionic-spazz",
+   "units": [
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Zoe",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Ionic Spark",
+   "tier": "B",
+   "slug": "set-19-ionic-spark",
+   "units": [
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Yunara",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Jazz Jhin",
+   "tier": "B",
+   "slug": "set-19-jhin-flex",
+   "units": [
+    {
+     "name": "Lillia",
+     "star": 2
+    },
+    {
+     "name": "Renata Glasc",
+     "star": 2
+    },
+    {
+     "name": "Nasus",
+     "star": 2
+    },
+    {
+     "name": "Samira",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Heartsteel Aphelios",
+   "tier": "B",
+   "slug": "set-19-heartsteel",
+   "units": [
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Kayn",
+     "star": 2
+    },
+    {
+     "name": "Ezreal",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Goth Baddie",
+   "tier": "B",
+   "slug": "set-19-goth-baddie",
+   "units": [
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Lucian",
+     "star": 2
+    },
+    {
+     "name": "Ezreal",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Beach Beats",
+   "tier": "B",
+   "slug": "set-19-beach-rock",
+   "units": [
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Zoe",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "K/DA RE/ROLL",
+   "tier": "B",
+   "slug": "set-19-kda-reroll",
+   "units": [
+    {
+     "name": "Kennen",
+     "star": 2
+    },
+    {
+     "name": "Lillia",
+     "star": 2
+    },
+    {
+     "name": "Neeko",
+     "star": 2
+    },
+    {
+     "name": "Seraphine",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Malzahar Prodigy",
+   "tier": "B",
+   "slug": "set-19-malzahar-prodigy",
+   "units": [
+    {
+     "name": "Kennen",
+     "star": 2
+    },
+    {
+     "name": "Neeko",
+     "star": 2
+    },
+    {
+     "name": "Lillia",
+     "star": 2
+    },
+    {
+     "name": "Malzahar",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Xayah Flex",
+   "tier": "B",
+   "slug": "set-19-xayah-flex",
+   "units": [
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Jax",
+     "star": 2
+    },
+    {
+     "name": "Nasus",
+     "star": 2
+    },
+    {
+     "name": "Samira",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Sad Senna",
+   "tier": "B",
+   "slug": "set-19-sad-senna",
+   "units": [
+    {
+     "name": "Kennen",
+     "star": 2
+    },
+    {
+     "name": "Lillia",
+     "star": 2
+    },
+    {
+     "name": "Qiyana",
+     "star": 2
+    },
+    {
+     "name": "Senna",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Slayer Viego",
+   "tier": "B",
+   "slug": "set-19-slayer-viego",
+   "units": [
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Kayn",
+     "star": 2
+    },
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Viego",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Sona Max Cap",
+   "tier": "B",
+   "slug": "set-19-sona-max-cap",
+   "units": [
+    {
+     "name": "Kobuko",
+     "star": 2
+    },
+    {
+     "name": "Ziggs",
+     "star": 2
+    },
+    {
+     "name": "Zoe",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Hyperpop Reroll",
+   "tier": "C",
+   "slug": "set-19-hyperpop-reroll",
+   "units": [
+    {
+     "name": "Ziggs",
+     "star": 2
+    },
+    {
+     "name": "Kobuko",
+     "star": 2
+    },
+    {
+     "name": "Lulu",
+     "star": 2
+    },
+    {
+     "name": "Seraphine",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Sad Sax",
+   "tier": "B",
+   "slug": "set-19-sad-sax",
+   "units": [
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Yunara",
+     "star": 2
+    },
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Bard",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Chordekaiser",
+   "tier": "C",
+   "slug": "set-19-chordekaiser",
+   "units": [
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Karthus",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "True Damage Cashout",
+   "tier": "C",
+   "slug": "set-19-gu-damage",
+   "units": [
+    {
+     "name": "Kennen",
+     "star": 2
+    },
+    {
+     "name": "Ekko",
+     "star": 2
+    },
+    {
+     "name": "Qiyana",
+     "star": 2
+    },
+    {
+     "name": "Lillia",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Encore Ezreal",
+   "tier": "C",
+   "slug": "set-19-lucian-ez",
+   "units": [
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Kayn",
+     "star": 2
+    },
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Ezreal",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "FIRE/STARTER",
+   "tier": "C",
+   "slug": "set-19-firestarter",
+   "units": [
+    {
+     "name": "Lillia",
+     "star": 2
+    },
+    {
+     "name": "Neeko",
+     "star": 2
+    },
+    {
+     "name": "Gragas",
+     "star": 2
+    },
+    {
+     "name": "Ekko",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Kaynarina",
+   "tier": "C",
+   "slug": "set-19-kaynarina",
+   "units": [
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Katarina",
+     "star": 2
+    },
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Kayn",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Rock Idol",
+   "tier": "C",
+   "slug": "set-19-rock-idol",
+   "units": [
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Varus",
+     "star": 2
+    },
+    {
+     "name": "Ezreal",
+     "star": 2
+    },
+    {
+     "name": "Swain",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Karthus Juggs",
+   "tier": "C",
+   "slug": "set-19-jugg-karthus",
+   "units": [
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Karthus",
+     "star": 2
+    },
+    {
+     "name": "Seraphine",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "BEAST Gu Feng",
+   "tier": "X",
+   "slug": "set-19-gu-feng",
+   "units": [
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Lucian",
+     "star": 2
+    },
+    {
+     "name": "Ezreal",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Dig On This Jazz",
+   "tier": "X",
+   "slug": "set-19-dig-on-this-jazz",
+   "units": [
+    {
+     "name": "Ziggs",
+     "star": 2
+    },
+    {
+     "name": "Kobuko",
+     "star": 2
+    },
+    {
+     "name": "Lucian",
+     "star": 2
+    },
+    {
+     "name": "Galio",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Max Cap Aphelios",
+   "tier": "X",
+   "slug": "set-19-max-cap-aphelios",
+   "units": [
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Kayn",
+     "star": 2
+    },
+    {
+     "name": "Ezreal",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "100% Chance of Slay",
+   "tier": "X",
+   "slug": "set-19-kda-eve-kaisa",
+   "units": [
+    {
+     "name": "Lillia",
+     "star": 2
+    },
+    {
+     "name": "Nasus",
+     "star": 2
+    },
+    {
+     "name": "Samira",
+     "star": 2
+    },
+    {
+     "name": "Kai'Sa",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "He's Electric Kennen",
+   "tier": "X",
+   "slug": "set-19-hes-electric-kennen",
+   "units": [
+    {
+     "name": "Kennen",
+     "star": 2
+    },
+    {
+     "name": "Qiyana",
+     "star": 2
+    },
+    {
+     "name": "Ekko",
+     "star": 2
+    },
+    {
+     "name": "Lillia",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Lifeguard on Duty Renekton",
+   "tier": "X",
+   "slug": "set-19-lifeguard-on-duty-renekton",
+   "units": [
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Ashe",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Dancin N Prancin Lillia",
+   "tier": "X",
+   "slug": "set-19-dancin-n-prancin-lillia",
+   "units": [
+    {
+     "name": "Lillia",
+     "star": 2
+    },
+    {
+     "name": "Neeko",
+     "star": 2
+    },
+    {
+     "name": "Seraphine",
+     "star": 2
+    },
+    {
+     "name": "Kennen",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Axe Crescendo Olaf",
+   "tier": "X",
+   "slug": "set-19-axe-crescendo-olaf",
+   "units": [
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Karthus",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Punch Line Sett",
+   "tier": "X",
+   "slug": "set-19-punch-line-sett",
+   "units": [
+    {
+     "name": "Kayn",
+     "star": 2
+    },
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Ezreal",
+     "star": 2
+    },
+    {
+     "name": "Elise",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Bite Marks Elise",
+   "tier": "X",
+   "slug": "set-19-bite-marks-elise",
+   "units": [
+    {
+     "name": "Sett",
+     "star": 2
+    },
+    {
+     "name": "Yunara",
+     "star": 2
+    },
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Tibbers, I Can't See the Stage Annie",
+   "tier": "X",
+   "slug": "set-19-tibbers-i-cant-see-the-stage-annie",
+   "units": [
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Yunara",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "PentaKayle",
+   "tier": "B",
+   "slug": "set-19-pentakayle",
+   "units": [
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Karthus",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Ashe Strikers",
+   "tier": "C",
+   "slug": "set-19-ashe-reroll",
+   "units": [
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Yunara",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    },
+    {
+     "name": "Ashe",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "DIEGO",
+   "tier": "B",
+   "slug": "set-19-draven-viego",
+   "units": [
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Viego",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Trickshot Juggs",
+   "tier": "A",
+   "slug": "set-19-ad-juggs-vayne",
+   "units": [
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Karthus",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Goth Vladdies",
+   "tier": "B",
+   "slug": "set-19-vlad-romance",
+   "units": [
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Zoe",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Renekton",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Swiftstriker Graves",
+   "tier": "B",
+   "slug": "set-19-swiftstriker-graves",
+   "units": [
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Ziggs",
+     "star": 2
+    },
+    {
+     "name": "Karthus",
+     "star": 2
+    },
+    {
+     "name": "Olaf",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Ahri Alune",
+   "tier": "B",
+   "slug": "set-19-ahri-alune",
+   "units": [
+    {
+     "name": "Lux",
+     "star": 2
+    },
+    {
+     "name": "Elise",
+     "star": 2
+    },
+    {
+     "name": "Annie",
+     "star": 2
+    },
+    {
+     "name": "Ekko",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "Jazz Vayne",
+   "tier": "B",
+   "slug": "set-19-jazz-vayne",
+   "units": [
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Gnar",
+     "star": 2
+    },
+    {
+     "name": "Karthus",
+     "star": 2
+    }
+   ]
+  },
+  {
+   "title": "ReneGraves",
+   "tier": "C",
+   "slug": "set-19-graves-juggs",
+   "units": [
+    {
+     "name": "Katarina",
+     "star": 2
+    },
+    {
+     "name": "Olaf",
+     "star": 2
+    },
+    {
+     "name": "Taric",
+     "star": 2
+    },
+    {
+     "name": "Kayn",
+     "star": 2
+    }
+   ]
+  }
+ ]
+}

@@ -18,7 +18,8 @@
     "sim:web": "node scripts/sim-web.mjs",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "fetch:comps": "node scripts/fetch-early-comps.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

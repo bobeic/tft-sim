@@ -2,7 +2,7 @@
 
 A Teamfight Tactics battle simulator for working out which boards, units and traits are strongest, when, and why. It covers Set 19 (patch 19.2) boards up to stage 3: which 2-star 1-cost to carry with, what a trait adds on a stage 2 board, and when a 1-star 3-cost beats a 2-star 1-cost. Final-board placement stats can't answer those questions, and no one publishes early-board data.
 
-**Web page:** https://bobeic.github.io/tft-sim/ — a tier list of every 1-3 cost unit at stage 2 and 3, who each unit wins most with, and a "try a board" box that runs the simulator in your browser. Link a board with `?stage=3&l=Briar-2,Katarina,Sett` (same format as the trait web).
+**Web page:** https://bobeic.github.io/tft-sim/ — a tier list of every 1-3 cost unit at stage 2 and 3, who each unit wins most with, the early boards of TFT Academy's comp guides ranked head to head, and a "try a board" box that runs the simulator in your browser. Link a board with `?stage=3&l=Briar-2,Katarina,Sett` (same format as the trait web).
 
 Latest results:
 - [docs/sim/set19-early-game.md](docs/sim/set19-early-game.md): 2★ 1-cost carries and frontline, trait value at stage 2.
@@ -28,6 +28,7 @@ npm run sim:power      # 1-3 costs at stage 2 and 3, writes docs/sim/set19-unit-
 npm run sim:web        # data for the web page, writes web/src/sim.json (~6 min)
 npm run dev            # the web page at localhost:5173
 npm run build          # static site -> dist/ (GitHub Pages deploys this on every push to main)
+npm run fetch:comps    # refresh data/set19.early-comps.json (early boards of TFT Academy comp guides)
 npm run fetch:combat   # refresh data/set19.combat.json after a patch
 npm test               # Vitest
 npm run typecheck
@@ -52,18 +53,20 @@ src/
   experiments.ts  carry study, trait on/off study, unit power by stage, margin of error
   report.ts       builds the early-game report
   powerReport.ts  builds the unit power report
+  comps.ts        ranks fixed early boards (guide comps) in a round robin
   meta.ts         random-vs-random boards: which units win most together (partners, synergy)
   webData.ts      builds the web page's data file
   __tests__/      Vitest suites
 data/
   set19.json         units, traits, breakpoints (copied from tft-trait-web)
+  set19.early-comps.json  each comp guide's early board, from tftacademy.com/tierlist/comps (npm run fetch:comps)
   set19.combat.json  stats and ability values from MetaTFT's client data export (npm run fetch:combat)
 web/
   index.html, src/main.ts  the page (vanilla TS); src/view.ts has its DOM-free helpers
   src/worker.ts   runs "try a board" in a Web Worker
   src/sim.json    tier list and partner data (committed; npm run sim:web)
   public/units/   unit portraits (from MetaTFT's CDN, via tft-trait-web)
-scripts/          fetch-combat-data.mjs, sim-early.mjs, sim-power.mjs, sim-web.mjs
+scripts/          fetch-combat-data.mjs, fetch-early-comps.mjs, sim-early.mjs, sim-power.mjs, sim-web.mjs
 docs/             decisions and reports
 ```
 
