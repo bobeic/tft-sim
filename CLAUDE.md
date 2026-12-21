@@ -1,0 +1,26 @@
+# CLAUDE.md
+
+Briefing for Claude sessions working in this repo. Read `README.md` and `docs/decisions/` first.
+
+## What this is
+
+A TFT battle simulator for Toby: which boards, units and traits are strongest, when, and why. Starts with Set 19 early game (2-star 1-cost carries, trait value at stage 2). It started in `bobeic/tft-trait-web` (PR 4 there) and moved here on 2026-12-21.
+
+## Stack
+
+TypeScript, Node 22, Vitest, oxlint. No framework, no DOM in `src/`. Vite is only used by `scripts/sim-early.mjs` (`runnerImport`) to load the TypeScript.
+
+## Rules
+
+- Small PRs; explain *why* in PR descriptions (Toby is learning).
+- Keep fights deterministic: all randomness goes through the seeded `Rng`.
+- Abilities and traits are code (`src/kits.ts`, `src/traits.ts`), numbers are data (`data/set19.combat.json`). Read values with `value(f, 'Row')`, never hard-code ability numbers.
+- Assumed engine rules live only in `RULES` (`src/combat.ts`). If you change one, rerun the report and say what moved.
+- Report results as win rates with the margin of error, and list what isn't modelled next to them.
+- Pure analysis tool for use outside games. Nothing that reads live game state or advises mid-game (Riot policy).
+
+## Next up
+
+1. Code the 2-cost abilities and their traits so stage 3 boards work.
+2. A "simulate this board" button on the trait web (run the sim in a Web Worker).
+3. Full items, then positioning experiments.
