@@ -279,3 +279,43 @@ export function powerStudy(
   }
   return rows.sort((a, b) => b.winRate - a.winRate);
 }
+
+export interface BoardResult {
+  winRate: number;
+  fights: number;
+  /** Average share of the team's damage each of our units dealt, in board order. */
+  damageShare: number[];
+  /** Share of fights each of our units was alive at the end, in board order. */
+  survival: number[];
+}
+
+/**
+ * "How good is my board?": one fixed board (placed melee front, ranged back) against random
+ * boards of the stage. This is what the web page's "try a board" box runs.
+ */
+export function boardStudy(
+  units: readonly { name: string; star: Star; items?: Component[] }[],
+  stage: StageSetup,
+  o: { fights: number; seed: number; stageNumber?: number },
+  sim: SimData,
+): BoardResult {
+  let wins = 0;
+  const share = units.map(() => 0);
+  const alive = units.map(() => 0);
+  for (let i = 0; i < o.fights; i++) {
+    const seed = o.seed + i * 7919;
+    const rng = makeRng(seed);
+    const enemy = placeBoard(drawUnits(stage, stage.size, new Set(), rng), sim, rng);
+    const board = placeBoard([...units], sim, rng);
+    const r = fight(board, enemy, sim, { seed: seed + 1, stage: o.stageNumber });
+    wins += r.winner === 0 ? 1 : r.winner === null ? 0.5 : 0;
+    const ours = r.fighters.filter((f) => f.team === 0);
+    const total = ours.reduce((s, f) => s + f.stats.damageDealt, 0);
+    ours.forEach((f, j) => {
+      share[j] = (share[j] ?? 0) + (total > 0 ? f.stats.damageDealt / total : 0);
+      alive[j] = (alive[j] ?? 0) + (f.alive ? 1 : 0);
+    });
+  }
+  const n = Math.max(1, o.fights);
+  return { winRate: wins / n, fights: o.fights, damageShare: share.map((s) => s / n), survival: alive.map((a) => a / n) };
+}

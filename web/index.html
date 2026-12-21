@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TFT Set 19 early-game sim</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>TFT Set 19 early-game sim</h1>
+        <p class="sub" id="meta"></p>
+      </div>
+      <nav id="stages" aria-label="Stage"></nav>
+    </header>
+    <main>
+      <section id="tiers-section">
+        <div class="section-head">
+          <h2>Strongest units at <span id="stage-name"></span></h2>
+          <div id="star-filter" class="filter" aria-label="Star level"></div>
+        </div>
+        <p class="hint">Win rate of a board built around the unit against a random board of the same stage. 50% = an average unit you'd field there. Tap a unit to see who to play it with.</p>
+        <div id="tiers"></div>
+      </section>
+      <aside id="detail" hidden></aside>
+      <section id="board-section">
+        <h2>Try a board</h2>
+        <p class="hint">Add units, tap a unit to switch 1★/2★, then simulate it against random boards of this stage. Melee units go in front, ranged at the back.</p>
+        <div class="board-row">
+          <input id="add-input" list="unit-names" placeholder="Add a unit…" autocomplete="off" />
+          <datalist id="unit-names"></datalist>
+          <button id="sim-btn" type="button">Simulate</button>
+          <button id="clear-btn" type="button" class="ghost">Clear</button>
+        </div>
+        <div id="board"></div>
+        <div id="board-traits" class="traits"></div>
+        <div id="board-result"></div>
+      </section>
+    </main>
+    <footer id="footer"></footer>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

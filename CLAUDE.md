@@ -8,7 +8,7 @@ A TFT battle simulator for Toby: which boards, units and traits are strongest, w
 
 ## Stack
 
-TypeScript, Node 22, Vitest, oxlint. No framework, no DOM in `src/`. Vite is only used by `scripts/sim-early.mjs` (`runnerImport`) to load the TypeScript.
+TypeScript, Node 22, Vitest, oxlint. No framework, no DOM in `src/`. The web page in `web/` (Vite, vanilla TS) imports the engine from `src/`; rerun `npm run sim:web` after engine or kit changes so its data matches. Vite also loads the TypeScript for the `scripts/*.mjs` runners (`runnerImport`).
 
 ## Rules
 
@@ -22,5 +22,5 @@ TypeScript, Node 22, Vitest, oxlint. No framework, no DOM in `src/`. Vite is onl
 ## Next up
 
 1. Rock (Infernal Idol), Illbeats and EDM traits; then 4-costs for stage 4.
-2. A "simulate this board" button on the trait web (run the sim in a Web Worker).
+2. A "Simulate" button on the trait web comp planner that opens the web page with `?stage=&l=` (the page already reads that format).
 3. Full items, then positioning experiments.
