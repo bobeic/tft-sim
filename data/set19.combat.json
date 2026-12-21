@@ -1,0 +1,7852 @@
+{
+ "set": 19,
+ "release": "rls-19.2.0.6144448.Set19.Shipping.pbe",
+ "source": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json (MetaTFT client data export), generated 2026-12-15T01:39:20.527Z, fetched 2026-12-20",
+ "units": [
+  {
+   "name": "Elise",
+   "apiName": "DA_Elise19",
+   "cost": 1,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 700,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.6,
+    "armor": 40,
+    "mr": 40,
+    "mana": 120,
+    "startMana": 60,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Cocoon",
+    "desc": "Transform into Spider Form, gaining  Health. Then, fire webbing at the enemy that dealt the most damage this round, Stunning the first enemy hit for  seconds and dealing  magic damage.\n\nSubsequent casts heal , then fire webbing.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "HealAmount": [
+      230,
+      300,
+      350,
+      400
+     ],
+     "StunDuration": [
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ],
+     "BonusHealth": [
+      280,
+      330,
+      400,
+      470
+     ],
+     "Damage": [
+      90,
+      135,
+      200,
+      345
+     ],
+     "HA_Damage": [
+      90,
+      135,
+      200,
+      345
+     ],
+     "HA_ReducedDamageOnRecast": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "HA_IncreasedDamageAgainstTanks": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Gnar",
+   "apiName": "DA_Gnar19",
+   "cost": 1,
+   "role": "DA_Role_HybridSpecialist_Ammo",
+   "stats": {
+    "hp": 500,
+    "adByStar": [
+     40,
+     60,
+     90,
+     120
+    ],
+    "attackSpeed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana": 3,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Hard Rock",
+    "desc": "Passive: Every 3rd attack is replaced with a rock that deals [ADDamage] physical damage and grants Gnar  Attack Speed.",
+    "values": {
+     "AutoAttackDamage": [
+      40,
+      60,
+      90,
+      120
+     ],
+     "ADDamage": [
+      120,
+      180,
+      270,
+      460
+     ],
+     "AttackSpeedAP": [
+      0.09,
+      0.09,
+      0.09,
+      0.09
+     ]
+    }
+   }
+  },
+  {
+   "name": "Katarina",
+   "apiName": "DA_Katarina19",
+   "cost": 1,
+   "role": "DA_Role_MagicFighter",
+   "stats": {
+    "hp": 650,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 35,
+    "mr": 35,
+    "mana": 40,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Blade Sonata",
+    "desc": "Twirl, slashing adjacent enemies for [AoEDamageAp] magic damage. Then, eviscerate the current target, dealing [TargetDamageAP] magic damage to them. Enemies hit are Captivated for  seconds. \n\nCaptivated enemies grant bonuses to Classical champions.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "AoEDamageAp": [
+      120,
+      180,
+      285,
+      485
+     ],
+     "CaptivateDuration": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "AoERadius": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "TargetDamageAP": [
+      240,
+      360,
+      610,
+      1040
+     ]
+    }
+   }
+  },
+  {
+   "name": "Kayn",
+   "apiName": "DA_Kayn19",
+   "cost": 1,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 650,
+    "adByStar": [
+     42,
+     63,
+     94.5,
+     126
+    ],
+    "attackSpeed": 0.75,
+    "armor": 35,
+    "mr": 35,
+    "mana": 30,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Shadow of the Night",
+    "desc": "Dash and swipe, dealing  physical damage to enemies in a 2 hex line.\n\nHeartsteel Upgrade: At  Health, turn into the Shadow Assassin, briefly becoming untargetable and dealing  bonus magic damage for the rest of combat.",
+    "values": {
+     "AutoAttackDamage": [
+      42,
+      63,
+      94.5,
+      126
+     ],
+     "SpellMagicDamage": [
+      15,
+      25,
+      45,
+      75
+     ],
+     "SpellPhysicalDamage": [
+      105,
+      160,
+      240,
+      410
+     ],
+     "SpellWidth": [
+      100,
+      100,
+      100,
+      100
+     ],
+     "SpellLength": [
+      429,
+      429,
+      429,
+      429
+     ],
+     "SpellHexLength": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "ExtraDashRangeAboveAttackRange": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "HeartsteelStan_PercentHealthTrigger": [
+      0.7,
+      0.7,
+      0.7,
+      0.7
+     ],
+     "HeartsteelStan_MagicDamagePostTransform": [
+      0.35,
+      0.35,
+      0.35,
+      0.35
+     ]
+    }
+   }
+  },
+  {
+   "name": "Kennen",
+   "apiName": "DA_Kennen19",
+   "cost": 1,
+   "role": "DA_Role_MagicTank_Manaless",
+   "stats": {
+    "hp": 700,
+    "adByStar": [
+     45,
+     67.5,
+     101.25,
+     135
+    ],
+    "attackSpeed": 0.65,
+    "armor": 45,
+    "mr": 45,
+    "mana": 0,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Electric Shock",
+    "desc": "Passive: Reduce all incoming damage by [FlatDR + APDR]. Every second, zap adjacent enemies, dealing  magic damage.",
+    "values": {
+     "Damage": [
+      12,
+      18,
+      30,
+      50
+     ],
+     "FlatDR": [
+      7,
+      7,
+      7,
+      7
+     ],
+     "RefreshDuration": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "AutoAttackDamage": [
+      45,
+      67.5,
+      101.25,
+      135
+     ],
+     "NonAutoAttackCooldown": [
+      0.98,
+      0.98,
+      0.98,
+      0.98
+     ],
+     "APDR": [
+      6,
+      9,
+      14,
+      17
+     ]
+    }
+   }
+  },
+  {
+   "name": "Kobuko",
+   "apiName": "DA_Kobuko19",
+   "cost": 1,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 700,
+    "adByStar": [
+     65,
+     97.5,
+     146.25,
+     195
+    ],
+    "attackSpeed": 0.6,
+    "armor": 40,
+    "mr": 40,
+    "mana": 90,
+    "startMana": 40,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Pump It Up!",
+    "desc": "Passive: Your strongest Kobuko gains bonus Health equal to  of your Hyperpop Hype. (Current Health: )\n\nActive: Amp Up for  seconds, healing [APHeal + MaxHealthHeal] each second.",
+    "values": {
+     "APHeal": [
+      35,
+      45,
+      60,
+      85
+     ],
+     "MaxHealthHeal": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+     ],
+     "Duration": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "HealthPerHype": [
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ],
+     "PermanentScalePerHP": [
+      0.0004,
+      0.0004,
+      0.0004,
+      0.0004
+     ],
+     "AutoAttackDamage": [
+      65,
+      97.5,
+      146.25,
+      195
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lillia",
+   "apiName": "DA_Lillia19",
+   "cost": 1,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 700,
+    "adByStar": [
+     45,
+     67.5,
+     101.25,
+     135
+    ],
+    "attackSpeed": 0.6,
+    "armor": 40,
+    "mr": 40,
+    "mana": 100,
+    "startMana": 40,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "We Love You K/DA",
+    "desc": "Heal [HealAmount] Health and strike the target, dealing [Damage] magic damage to enemies in a 1 hex radius and % Weakening them for  seconds. \n\nWeaken: reduce Damage Amp",
+    "values": {
+     "HealAmount": [
+      330,
+      400,
+      600,
+      800
+     ],
+     "Damage": [
+      120,
+      180,
+      270,
+      460
+     ],
+     "WeakenDuration": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "WeakenPercent": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "AutoAttackDamage": [
+      45,
+      67.5,
+      101.25,
+      135
+     ]
+    }
+   }
+  },
+  {
+   "name": "Neeko",
+   "apiName": "DA_Neeko19",
+   "cost": 1,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 500,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana": 40,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "K/DA Fan Club",
+    "desc": "Convene the K/DA fan club, throwing  confetti streams at the target that each deal [DamageAP] magic damage. If they kill, permanently gain  Ability Power.\n\nCurrent Bonus:  Ability Power",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "APGain": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+     ],
+     "DamageAP": [
+      74,
+      110,
+      165,
+      285
+     ],
+     "NumProjectiles": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "KillBuffer": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Olaf",
+   "apiName": "DA_Olaf19",
+   "cost": 1,
+   "role": "DA_Role_AttackTank_Manaless",
+   "stats": {
+    "hp": 650,
+    "adByStar": [
+     60,
+     90,
+     135,
+     202.5
+    ],
+    "attackSpeed": 0.6,
+    "armor": 40,
+    "mr": 40,
+    "mana": 0,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Ragnarok 'n' Roll",
+    "desc": "Passive: On attack, heal . \n\nOn death, instead heal to full and gain  Attack Speed, but continuously lose  max Health each second.",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      135,
+      202.5
+     ],
+     "HealPerAutoAP": [
+      12,
+      16,
+      25,
+      34
+     ],
+     "BonusAS": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "HealthDrainTickRate": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "HealthDrainPercent": [
+      0.22,
+      0.22,
+      0.22,
+      0.22
+     ],
+     "HPThreshold": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "HealthDrainTimer": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ReviveInitialHealPercent": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ReviveHealOverTimeDuration": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+     ],
+     "HealPerAutoHP": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sett",
+   "apiName": "DA_Sett19",
+   "cost": 1,
+   "role": "DA_Role_AttackTank",
+   "stats": {
+    "hp": 700,
+    "adByStar": [
+     45,
+     67.5,
+     101.25,
+     135
+    ],
+    "attackSpeed": 0.6,
+    "armor": 30,
+    "mr": 30,
+    "mana": 90,
+    "startMana": 30,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Live My Life",
+    "desc": "Passive: Gain  more max Health from all sources.\n\nActive: Heal [HealAmount + HealthScalePercent]. Strike the target twice, dealing  physical damage on each hit.\n\nHeartsteel Upgrade: Every  seconds, heal  max Health, increased by up to  based on missing Health.",
+    "values": {
+     "AutoAttackDamage": [
+      45,
+      67.5,
+      101.25,
+      135
+     ],
+     "BonusMaxHealth": [
+      1.3,
+      1.3,
+      1.3,
+      1.3
+     ],
+     "HealAmount": [
+      200,
+      210,
+      220,
+      230
+     ],
+     "MaxHealthDamage": [
+      0.07,
+      0.07,
+      0.07,
+      0.07
+     ],
+     "HealthScalePercent": [
+      0.04,
+      0.04,
+      0.04,
+      0.04
+     ],
+     "HeartsteelStan_RefreshDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "HeartsteelStan_PercentHealth": [
+      0.04,
+      0.04,
+      0.04,
+      0.04
+     ],
+     "HeartsteelStan_PercentIncreaseMaxBasedOnMissingHealth": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Taric",
+   "apiName": "DA_Taric19",
+   "cost": 1,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 700,
+    "adByStar": [
+     65,
+     82.5,
+     123.75,
+     165
+    ],
+    "attackSpeed": 0.65,
+    "armor": 40,
+    "mr": 40,
+    "mana": 90,
+    "startMana": 30,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Good Reverberations",
+    "desc": "Grant [ShieldAmountAP] Shield to Taric and a nearby damaged ally for  seconds.",
+    "values": {
+     "AutoAttackDamage": [
+      65,
+      82.5,
+      123.75,
+      165
+     ],
+     "ShieldAmountAP": [
+      275,
+      350,
+      500,
+      650
+     ],
+     "Duration": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Varus",
+   "apiName": "DA_Varus19",
+   "cost": 1,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 500,
+    "adByStar": [
+     35,
+     67.5,
+     101.25,
+     135
+    ],
+    "attackSpeed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana": 65,
+    "startMana": 30,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "One Thousand Arrows",
+    "desc": "Fire a hail of arrows, dealing [DamageAP + DamageAD] physical damage to the target and [AOEDamagePercent] damage to adjacent enemies. % Slow them for  seconds.\n\nSlow: Reduce Attack Speed",
+    "values": {
+     "AutoAttackDamage": [
+      35,
+      67.5,
+      101.25,
+      135
+     ],
+     "DamageAD": [
+      245,
+      370,
+      590,
+      1000
+     ],
+     "SlowLevel": [
+      20,
+      20,
+      20,
+      20
+     ],
+     "DamageAP": [
+      30,
+      45,
+      70,
+      115
+     ],
+     "AOEDamagePercent": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "SlowDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "AOEHexRange": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Yunara",
+   "apiName": "DA_Yunara19",
+   "cost": 1,
+   "role": "DA_Role_AttackMarksman",
+   "stats": {
+    "hp": 500,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana": 80,
+    "startMana": 50,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Cultivation of Teen Spirit",
+    "desc": "For the rest of combat, attacks fire an additional orb that deals [ADDamage + APDamage] physical damage.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "APDamage": [
+      3,
+      5,
+      7,
+      12
+     ],
+     "NumOrbsToAdd": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ADDamage": [
+      14,
+      21,
+      33,
+      56
+     ]
+    }
+   }
+  },
+  {
+   "name": "Ziggs",
+   "apiName": "DA_Ziggs19",
+   "cost": 1,
+   "role": "DA_Role_MagicMarksman",
+   "stats": {
+    "hp": 500,
+    "adByStar": [
+     10,
+     15,
+     22.5,
+     30
+    ],
+    "attackSpeed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana": 50,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "GlitterBOM3S",
+    "desc": "Passive: Attacks deal [AADamageAP] bonus magic damage.\n\nActive: Throw a bomb at the target that deals [InitialDamage] magic damage to them and [SecondaryDamageAP] magic damage to adjacent enemies.",
+    "values": {
+     "AutoAttackDamage": [
+      10,
+      15,
+      22.5,
+      30
+     ],
+     "InitialDamage": [
+      155,
+      235,
+      355,
+      600
+     ],
+     "AADamageAP": [
+      33,
+      50,
+      75,
+      130
+     ],
+     "SecondaryDamageAP": [
+      70,
+      105,
+      160,
+      275
+     ]
+    }
+   }
+  },
+  {
+   "name": "Zoe",
+   "apiName": "DA_Zoe19",
+   "cost": 1,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 500,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     101.25
+    ],
+    "attackSpeed": 0.7,
+    "armor": 25,
+    "mr": 25,
+    "mana": 90,
+    "startMana": 15,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Paddle Ball",
+    "desc": "Fire a paddle ball backwards and redirect it towards the farthest enemy, dealing [SpellDamageAP] magic damage to the first enemy hit. If they die, the ball ricochets, dealing excess damage to the next enemy hit.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      101.25
+     ],
+     "SpellDamageAP": [
+      470,
+      705,
+      1200,
+      2000
+     ]
+    }
+   }
+  },
+  {
+   "name": "Annie",
+   "apiName": "DA_Annie19",
+   "cost": 2,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 900,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.6,
+    "armor": 45,
+    "mr": 45,
+    "mana": 80,
+    "startMana": 20,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "We DID Start the Fire",
+    "desc": "Gain [ShieldAP] Shield for  seconds. Unleash a cone of fire, dealing [TargetDamageAP] magic damage to enemies. % Burn and Wound them for 4 seconds.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "TargetDamageAP": [
+      80,
+      120,
+      180,
+      305
+     ],
+     "ShieldAP": [
+      325,
+      375,
+      525,
+      700
+     ],
+     "ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "BurnLevel": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "BurnDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "TibbersRadius": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "WoundLevel": [
+      33,
+      33,
+      33,
+      33
+     ]
+    }
+   }
+  },
+  {
+   "name": "Ashe",
+   "apiName": "DA_Ashe19",
+   "cost": 2,
+   "role": "DA_Role_AttackMarksman",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 60,
+    "startMana": 20,
+    "range": 5,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Feelin' Shot Shot Shot",
+    "desc": "The next  attacks have [SpellASBase + SpellASAP] Attack Speed and are replaced with flurries of  arrows. Each arrow deals [ArrowDamageAD] physical damage.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "SpellASBase": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "NumFlurryAttacks": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "ArrowsPerFlurry": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "ArrowDamageAD": [
+      35,
+      53,
+      80,
+      135
+     ],
+     "SpellASAP": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "OnHitEffectivenessPerFlurryArrow": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Camille",
+   "apiName": "DA_Camille19",
+   "cost": 2,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 750,
+    "adByStar": [
+     45,
+     67.5,
+     101.25,
+     151.875
+    ],
+    "attackSpeed": 0.8,
+    "armor": 45,
+    "mr": 45,
+    "mana": 40,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Hookshot Through the Heart",
+    "desc": "Passive: When the target dies, hookshot to the next one and deal  physical damage to them.\n\nActive: Do a sweeping kick, dealing  physical damage in a cone.",
+    "values": {
+     "AutoAttackDamage": [
+      45,
+      67.5,
+      101.25,
+      151.875
+     ],
+     "APDamage": [
+      60,
+      90,
+      135,
+      230
+     ],
+     "PassiveDamage": [
+      90,
+      135,
+      210,
+      355
+     ],
+     "ADDamage": [
+      195,
+      290,
+      475,
+      825
+     ]
+    }
+   }
+  },
+  {
+   "name": "Ezreal",
+   "apiName": "DA_Ezreal19",
+   "cost": 2,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     40,
+     60,
+     90,
+     120
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 35,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Bite the Bullet",
+    "desc": "Fire a missile that marks the target, then fire a second blast that detonates it. The explosion deals [ADDamage + APDamage] physical damage to the target and [AoEPercentDamage] physical damage to enemies within 1 hex.\n\nHeartsteel Upgrade: Detonation deals  more damage. Every 3rd cast hits enemies in a 2 hex radius instead.",
+    "values": {
+     "AutoAttackDamage": [
+      40,
+      60,
+      90,
+      120
+     ],
+     "ADDamage": [
+      200,
+      300,
+      460,
+      785
+     ],
+     "APDamage": [
+      30,
+      45,
+      70,
+      120
+     ],
+     "AoEPercentDamage": [
+      0.33,
+      0.33,
+      0.33,
+      0.33
+     ],
+     "HeartsteelStan_PercentIncreasedAbilityDamage": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "Gragas",
+   "apiName": "DA_Gragas19",
+   "cost": 2,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 950,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.55,
+    "armor": 45,
+    "mr": 45,
+    "mana": 80,
+    "startMana": 30,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Fan Clubbing",
+    "desc": "Become boisterous for  seconds, restoring  Health per second and dealing  bonus magic damage on attack.\n\nFor every 3-star K/DA ally, increase both effects by . (Total Increase: )",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "Duration": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "MaxHealthRegen": [
+      0.02,
+      0.02,
+      0.02,
+      0.02
+     ],
+     "KDAIncrease": [
+      0.12,
+      0.12,
+      0.12,
+      0.12
+     ],
+     "PercentHPMagicDamage": [
+      0.06,
+      0.06,
+      0.06,
+      0.06
+     ],
+     "HealAP": [
+      55,
+      60,
+      65,
+      75
+     ],
+     "DamageAP": [
+      60,
+      80,
+      100,
+      170
+     ],
+     "HealTickRate": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "Illaoi",
+   "apiName": "DA_Illaoi19",
+   "cost": 2,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 950,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.65,
+    "armor": 45,
+    "mr": 45,
+    "mana": 90,
+    "startMana": 30,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Smash-Hit Royalties",
+    "desc": "Active: Heal [APHeal] and deal [APDamage] magic damage in a 2 hex line.\n\nQuest: On cast during player combat, Illaoi gains  Fame + 1 more for every 10g you have, up to g. At  Fame, Illaoi goes Platinum, gaining  Durability and dropping  gold on cast instead. \n\n(Current Fame: /)Illaoi has gone Platinum! (Gold Generated: )",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "APDamage": [
+      120,
+      180,
+      270,
+      460
+     ],
+     "APHeal": [
+      300,
+      350,
+      550,
+      900
+     ],
+     "PercentIncreasePerBreakpoint": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "BlingDurability": [
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ],
+     "BlingGoldAmount": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "BlingGoldDropInterval": [
+      7,
+      7,
+      7,
+      7
+     ],
+     "BlingRequired": [
+      175,
+      175,
+      175,
+      175
+     ],
+     "GoldPerBlingVFX": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "BlingMult": [
+      1,
+      1,
+      1,
+      0
+     ],
+     "MaxGoldToEarnBlingFrom": [
+      70,
+      70,
+      70,
+      70
+     ],
+     "BlingBaseGainPerCast": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Jax",
+   "apiName": "DA_Jax19",
+   "cost": 2,
+   "role": "DA_Role_MagicFighter",
+   "stats": {
+    "hp": 750,
+    "adByStar": [
+     15,
+     22.5,
+     33.75,
+     45
+    ],
+    "attackSpeed": 0.75,
+    "armor": 50,
+    "mr": 50,
+    "mana": 30,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Instant Crush",
+    "desc": "Bash the current target, dealing [APDamage] magic damage and healing for  of damage dealt. Gain  Attack Speed for the rest of combat.\n\nEDM Upgrade: Fire beams at the  nearest enemies that deal [EDM_APDamage][EDM_APDamage] magic damage, reduced by  for each enemy they pass through.",
+    "values": {
+     "AutoAttackDamage": [
+      15,
+      22.5,
+      33.75,
+      45
+     ],
+     "PercentHeal": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "EDM_AttackSpeed": [
+      0.08,
+      0.08,
+      0.08,
+      0.08
+     ],
+     "EDM_NumBeams": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "EDM_APDamage": [
+      42,
+      63,
+      100,
+      170
+     ],
+     "EDM_DamageReductionPerEnemyHit": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "APDamage": [
+      200,
+      300,
+      480,
+      816
+     ],
+     "ASonCast": [
+      0.15,
+      0.15,
+      0.15,
+      0.3
+     ],
+     "ASDuration": [
+      60,
+      60,
+      60,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Karthus",
+   "apiName": "DA_Karthus19",
+   "cost": 2,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 50,
+    "startMana": 10,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Requiem",
+    "desc": "After a brief delay, deal [APDamage] magic damage to the current target. If they die, recast this ability at  effectiveness.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "APDamage": [
+      440,
+      660,
+      1000,
+      1700
+     ],
+     "PercentDamageOfPreviousCast": [
+      0.7,
+      0.7,
+      0.7,
+      0.7
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lucian",
+   "apiName": "DA_Lucian19",
+   "cost": 2,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 20,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Relentless Pursuit",
+    "desc": "Dash to a nearby hex, then fire 2 shots at target that each deal [ADDamage + APDamage]  physical damage.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "ADDamage": [
+      90,
+      135,
+      205,
+      350
+     ],
+     "APDamage": [
+      8,
+      12,
+      18,
+      31
+     ],
+     "MinDashDistance": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lulu",
+   "apiName": "DA_Lulu19",
+   "cost": 2,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     35,
+     52.5,
+     78.75,
+     105
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 40,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Hype Girl",
+    "desc": "Rotate between 2 effects:\n\nWhimsy!: Grant an ally  decaying Attack Speed and [WhimsyMagicDamageBonus] magic damage on hit for  seconds. \n\nWild Growth: Increase an ally's Health by [WildGrowthHealth] for  seconds. While active, adjacent enemies take [WildGrowthPerTickDamage] magic damage each second.",
+    "values": {
+     "AutoAttackDamage": [
+      35,
+      52.5,
+      78.75,
+      105
+     ],
+     "WildGrowthHealth": [
+      175,
+      260,
+      395,
+      670
+     ],
+     "Damage": [
+      400,
+      600,
+      900,
+      1200
+     ],
+     "WhimsyDuration": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "WildGrowthDuration": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "WhimsyASFlat": [
+      0.35,
+      0.35,
+      0.35,
+      0.35
+     ],
+     "WhimsyAS_AP": [
+      0.45,
+      0.55,
+      0.65,
+      0.85
+     ],
+     "WildGrowthTickInterval": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "WildGrowthPerTickDamage": [
+      20,
+      30,
+      45,
+      75
+     ],
+     "WhimsyMagicDamageBonus": [
+      20,
+      30,
+      45,
+      75
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lux",
+   "apiName": "DA_Lux19",
+   "cost": 2,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 40,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Lux Lux Beam!",
+    "desc": "Toss a prism into the air, then blast it with a beam of light. The beam splits, dealing [PrimaryDamageAP] magic damage to the target, and [SecondaryDamageAP] to another nearby enemy. For each one that dies, gain  Mana.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "NumSecondaryTargets": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "PrimaryDamageAP": [
+      300,
+      450,
+      675,
+      1150
+     ],
+     "SecondaryDamageAP": [
+      160,
+      240,
+      360,
+      610
+     ],
+     "ManaRefundOnKill": [
+      8,
+      8,
+      8,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "Nasus",
+   "apiName": "DA_Nasus19",
+   "cost": 2,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 950,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.6,
+    "armor": 45,
+    "mr": 45,
+    "mana": 75,
+    "startMana": 25,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Patron of the Arts",
+    "desc": "Create a magnificent  hex field that lasts  seconds. While active, heal [SelfHPSAP] each second and allies within the field heal [HealPerSecondAP]. Enemies take [DamagePerSecondAP] magic damage and are Captivated if they have less max Health than Nasus.\n\nCaptivated enemies grant bonuses to Classical champions.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "HealAP": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "CaptivateDuration": [
+      0.55,
+      0.55,
+      0.55,
+      0.55
+     ],
+     "FieldHexRange": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "DamagePerSecondAP": [
+      30,
+      45,
+      70,
+      120
+     ],
+     "FieldTickRate": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "FieldDuration": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "HealPerSecondAP": [
+      20,
+      30,
+      50,
+      75
+     ],
+     "BonusPerCaptivated": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "Durability": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "SelfHPSAP": [
+      100,
+      130,
+      225,
+      335
+     ]
+    }
+   }
+  },
+  {
+   "name": "Qiyana",
+   "apiName": "DA_Qiyana19",
+   "cost": 2,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 750,
+    "adByStar": [
+     45,
+     67.5,
+     101.25,
+     135
+    ],
+    "attackSpeed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana": 40,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Shuffled Playlist",
+    "desc": "Passive: Qiyana's ring changes color periodically, giving her Ability bonus effects.\n\nActive: Dash to strike enemies in a line, dealing [DamageAP + DamageAD] physical damage to the target and [SecondaryDamagePercent] to other enemies hit.\n\nRed: Deal  bonus damage.\nGreen: Heal for  of damage dealt.\nBlue: Refund  Mana.\nGold: Gain  gold and randomly use another effect. (Gold Gained: )",
+    "values": {
+     "AutoAttackDamage": [
+      45,
+      67.5,
+      101.25,
+      135
+     ],
+     "GreenHealPercent": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "BlueManaRefund": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "GoldAmount": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "RedBonusDamagePercent": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "DamageAD": [
+      210,
+      315,
+      475,
+      810
+     ],
+     "DamageAP": [
+      30,
+      45,
+      70,
+      115
+     ],
+     "SecondaryDamagePercent": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "RedWeight": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "GreenWeight": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "BlueWeight": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "GoldChanceIndependent": [
+      0.1,
+      0.1,
+      0.2,
+      0.2
+     ],
+     "TimeRingChange": [
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ],
+     "WaveNumHexesBehindTarget": [
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Renata Glasc",
+   "apiName": "DA_RenataGlasc19",
+   "cost": 2,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 45,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Hostile Measures",
+    "desc": "Fire a musical bar at the target, applying  stacks of Toxin. Toxin stacks deal [ToxinDamageAP] magic damage over  seconds. Additionally, apply  stack of Toxin to  nearby enemies, prioritizing unpoisoned enemies. \n\nEnemies are Captivated for  seconds upon Toxin application, increased to  seconds if their star level is less than Renata's.\n\nCaptivated enemies grant bonuses to Classical champions.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "SecondaryTargetSpellDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "PrimaryTargetSpellDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "StunDuration": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "NumSecondaryTargets": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "PrimaryTargetStacks": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "SecondaryTargetStacks": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ToxinDamageAP": [
+      175,
+      260,
+      600,
+      1000
+     ],
+     "TickRate": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "ToxinDuration": [
+      15,
+      15,
+      15,
+      15
+     ],
+     "CaptivateDurationShort": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "CaptivateDurationLong": [
+      6,
+      6,
+      6,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Renekton",
+   "apiName": "DA_Renekton19",
+   "cost": 2,
+   "role": "DA_Role_AttackTank",
+   "stats": {
+    "hp": 950,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.65,
+    "armor": 40,
+    "mr": 40,
+    "mana": 110,
+    "startMana": 60,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Crocodile Rock",
+    "desc": "Grow larger, gaining [MaxHealthAP] max Health for the rest of combat. Then spin, dealing [DamageHPPercent + DamageAD] physical damage to adjacent enemies.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "MaxHealthAP": [
+      180,
+      230,
+      325,
+      475
+     ],
+     "DamageHPPercent": [
+      0.08,
+      0.08,
+      0.08,
+      0.08
+     ],
+     "AOEHexRange": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "DamageAD": [
+      100,
+      145,
+      240,
+      300
+     ]
+    }
+   }
+  },
+  {
+   "name": "Samira",
+   "apiName": "DA_Samira19",
+   "cost": 2,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     42,
+     63,
+     94.5,
+     126
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 55,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Bullets N' Roses",
+    "desc": "Passive: When Samira critically strikes an enemy, they become Captivated for  seconds.\n\nActive: Fire  bullets at the current target, each dealing [DamageAP + DamageAD] damage.\n\nCaptivated enemies grant bonuses to Classical champions.",
+    "values": {
+     "AutoAttackDamage": [
+      42,
+      63,
+      94.5,
+      126
+     ],
+     "NumBullets": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "DamageAP": [
+      4,
+      6,
+      9,
+      15
+     ],
+     "DamageAD": [
+      31,
+      47,
+      70,
+      119
+     ],
+     "CaptivateDuration": [
+      7,
+      7,
+      7,
+      7
+     ]
+    }
+   }
+  },
+  {
+   "name": "Seraphine",
+   "apiName": "DA_Seraphine19_Indie",
+   "cost": 2,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 700,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 50,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Livestream of Note",
+    "desc": "Indie: Release a stream of notes at the target while posing for the fans, dealing [DamageAP] magic damage over 2.5 seconds.\n\nRising Star: Release bonus notes at nearby enemies.\n\nSuperstar: Toss high notes at every enemy.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "ShieldAmount": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "DamageAP": [
+      520,
+      780,
+      1150,
+      1955
+     ],
+     "HealRadius": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "HealAmount": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ShieldDuration": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "RewardsForFirstUpgrade": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "PopularityPerFreeReroll": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "PopularityPerPaidReroll": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "RewardsForSecondUpgrade": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "PopularityForReward": [
+      20,
+      20,
+      20,
+      20
+     ],
+     "HighNoteDamageAP": [
+      45,
+      68,
+      100,
+      170
+     ],
+     "ExtraNoteDamageAP": [
+      20,
+      30,
+      45,
+      75
+     ],
+     "RisingStarExtraNotes": [
+      6,
+      6,
+      6,
+      6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Tristana",
+   "apiName": "DA_Tristana19",
+   "cost": 2,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 550,
+    "adByStar": [
+     45,
+     67.5,
+     101.25,
+     135
+    ],
+    "attackSpeed": 0.75,
+    "armor": 30,
+    "mr": 30,
+    "mana": 55,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Head Banger",
+    "desc": "Throw bombs at 3 nearby enemies and detonate them, each dealing [ADDamage + APDamage] physical damage. The final blast deals [FinalShotPercentOfNormalShot] damage instead.",
+    "values": {
+     "AutoAttackDamage": [
+      45,
+      67.5,
+      101.25,
+      135
+     ],
+     "ADDamage": [
+      140,
+      210,
+      315,
+      535
+     ],
+     "APDamage": [
+      15,
+      20,
+      30,
+      50
+     ],
+     "FinalShotPercentOfNormalShot": [
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Amumu",
+   "apiName": "DA_Amumu19",
+   "cost": 3,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.65,
+    "armor": 60,
+    "mr": 60,
+    "mana": 120,
+    "startMana": 60,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "So Sad and Lorn",
+    "desc": "Heal [HealAP]. Toss bandages at the  nearest enemies, dealing [SpellDamageAP] magic damage and Stunning them for  seconds.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "SpellDamageAP": [
+      100,
+      150,
+      240,
+      410
+     ],
+     "HealAP": [
+      450,
+      575,
+      725,
+      850
+     ],
+     "StunDuration": [
+      1.25,
+      1.5,
+      1.75,
+      1.75
+     ],
+     "TossHexRange": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "AOEHexRange": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "BonusArmorMR": [
+      25,
+      40,
+      55,
+      80
+     ],
+     "NoAlliesWithinHexRangeTOOLTIPONLY": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "NumTargets": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Bard",
+   "apiName": "DA_Bard19",
+   "cost": 3,
+   "role": "DA_Role_MagicMarksman",
+   "stats": {
+    "hp": 650,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 35,
+    "mr": 35,
+    "mana": 80,
+    "startMana": 20,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Come Chime With Me",
+    "desc": "Passive: Gain the Horn of the Traveler. While equipped, casts generate XP and attacks grant bonus Mana.\n\nActive: Summon a wave of meeps that deal [Meeps Damage] magic damage to enemies hit, reduced by  for each one it passes through (minimum ).",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "Meeps Damage": [
+      265,
+      400,
+      690,
+      1175
+     ],
+     "ManaPerAttack": [
+      2,
+      7,
+      20,
+      35
+     ],
+     "MaxMeeps": [
+      9999,
+      9999,
+      9999,
+      9999
+     ],
+     "FalloffPerUnit": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "MeepXP": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "MinimumDamagePercent": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "Braum",
+   "apiName": "DA_Braum19",
+   "cost": 3,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1100,
+    "adByStar": [
+     55,
+     82.5,
+     123.75,
+     185.625
+    ],
+    "attackSpeed": 0.6,
+    "armor": 50,
+    "mr": 50,
+    "mana": 135,
+    "startMana": 75,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Percussive Slam",
+    "desc": "Gain [ShieldAP + ShieldHPPercent] Shield for  seconds. Then slam the ground, dealing [DamageAP] magic damage to adjacent enemies and Stunning them for  seconds.",
+    "values": {
+     "AutoAttackDamage": [
+      55,
+      82.5,
+      123.75,
+      185.625
+     ],
+     "ShieldHPPercent": [
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "ShieldAP": [
+      275,
+      325,
+      375,
+      500
+     ],
+     "ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "DamageAP": [
+      120,
+      180,
+      300,
+      510
+     ],
+     "StunDuration": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Briar",
+   "apiName": "DA_Briar19",
+   "cost": 3,
+   "role": "DA_Role_AttackAssassin",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.8,
+    "armor": 45,
+    "mr": 45,
+    "mana": 30,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Snack Attack",
+    "desc": "Heal [HealFrenzyAP] and kick a snack at the furthest enemy within  hexes. Dash toward it, dealing [DamageAOE_AD] physical damage in a  hex area.\n\nThen chow down, gaining  Attack Speed for the next  attacks and replacing them with slashes that deal [DamageFrenzyAD] physical damage.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "DamageAOE_AD": [
+      95,
+      145,
+      230,
+      405
+     ],
+     "HexRangeAOE": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "NumFrenzyAttacks": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "DamageFrenzyAD": [
+      83,
+      125,
+      210,
+      355
+     ],
+     "HealFrenzyAP": [
+      80,
+      120,
+      160,
+      200
+     ],
+     "HexRangeSnack": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "FrenzyAS": [
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Draven",
+   "apiName": "DA_Draven19",
+   "cost": 3,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 650,
+    "adByStar": [
+     45,
+     67.5,
+     101.25,
+     170
+    ],
+    "attackSpeed": 0.75,
+    "armor": 35,
+    "mr": 35,
+    "mana": 60,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "You Spin Me Round (Like An Axe)",
+    "desc": "Throw a massive spinning record at the target, dealing [BladeDamage] physical damage. The record leaves behind a vortex that lasts  seconds and deals [PhysicalDamageCalc2] physical damage per second split amongst enemies within 1 hex.",
+    "values": {
+     "AutoAttackDamage": [
+      45,
+      67.5,
+      101.25,
+      170
+     ],
+     "BladeDamage": [
+      155,
+      235,
+      370,
+      630
+     ],
+     "BladeRiftPerSecondAD": [
+      125,
+      190,
+      300,
+      510
+     ],
+     "BladeRiftPerSecondAP": [
+      15,
+      25,
+      35,
+      60
+     ],
+     "Duration": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Ekko",
+   "apiName": "DA_Ekko19",
+   "cost": 3,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1100,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.65,
+    "armor": 50,
+    "mr": 50,
+    "mana": 120,
+    "startMana": 30,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Turn Back Time",
+    "desc": "Passive: Rewind  of damage taken over  seconds.\n\nActive: Instantly heal all damage being rewinded + [BaseHealAP] Health. Then whack the current target for [BaseDamageAP] magic damage.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "BaseHealAP": [
+      125,
+      150,
+      200,
+      250
+     ],
+     "RewindPercent": [
+      0.35,
+      0.35,
+      0.35,
+      0.35
+     ],
+     "RewindOverTime": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "BaseDamageAP": [
+      230,
+      345,
+      675,
+      1150
+     ],
+     "DamageRewindPercent": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "RewindTickRate": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "Evelynn",
+   "apiName": "DA_Evelynn19",
+   "cost": 3,
+   "role": "DA_Role_MagicFighter",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.8,
+    "armor": 50,
+    "mr": 50,
+    "mana": 40,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Villainous",
+    "desc": "Passive: At combat start, teleport behind the current target, then become enshrouded for  seconds. While enshrouded, become untargetable to attacks and gain  Durability if at least  other allies are alive.\n\nActive: Deal [DamageTarget] magic damage to the current target and [DamageNonTarget] magic damage to other enemies in a semicircle. Ignore  of enemy Magic Resist.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "DamageTarget": [
+      230,
+      345,
+      550,
+      980
+     ],
+     "PassiveDurability": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "PassiveNumAllies": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "DamageNonTarget": [
+      90,
+      135,
+      215,
+      385
+     ],
+     "SemiCircleHex": [
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ],
+     "MRPercentIgnore": [
+      0.35,
+      0.35,
+      0.35,
+      0.35
+     ],
+     "PassiveDuration": [
+      15,
+      15,
+      15,
+      15
+     ]
+    }
+   }
+  },
+  {
+   "name": "Galio",
+   "apiName": "DA_Galio19",
+   "cost": 3,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1100,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     168.75
+    ],
+    "attackSpeed": 0.65,
+    "armor": 50,
+    "mr": 50,
+    "mana": 120,
+    "startMana": 50,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Blow Up a Storm",
+    "desc": "Gain [ShieldAP + ShieldHPPercent] Shield for  seconds. Stun for  second and deal [Damage] magic damage to the enemy that's dealt the most damage this combat.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      168.75
+     ],
+     "ShieldAP": [
+      300,
+      350,
+      550,
+      700
+     ],
+     "Damage": [
+      120,
+      180,
+      300,
+      500
+     ],
+     "ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "StunDuration": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ShieldHPPercent": [
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ]
+    }
+   }
+  },
+  {
+   "name": "K'Sante",
+   "apiName": "DA_KSante19",
+   "cost": 3,
+   "role": "DA_Role_AttackTank",
+   "stats": {
+    "hp": 1100,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.65,
+    "armor": 50,
+    "mr": 50,
+    "mana": 140,
+    "startMana": 70,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "In Your House!",
+    "desc": "Gain [APShield] Shield for  seconds. Charge and push the target, Stunning them and other enemies hit for  seconds. Then slam them, dealing [ADDamage] physical damage. After charging, Taunt nearby enemies.\n\nHeartsteel Upgrade: Gain  Armor and Magic Resist and deal [HeartsteelStan_ArmorMRPercentDamageOnAttack + HeartsteelStan_ArmorMRPercentDamageOnAttack][HeartsteelStan_ArmorMRPercentDamageOnAttack + HeartsteelStan_ArmorMRPercentDamageOnAttack] bonus physical damage on attack.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "APShield": [
+      600,
+      700,
+      850,
+      1000
+     ],
+     "StunDuration": [
+      1.25,
+      1.25,
+      1.25,
+      1.25
+     ],
+     "ADDamage": [
+      150,
+      225,
+      360,
+      615
+     ],
+     "ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "HeartsteelStan_ArmorMRPercentDamageOnAttack": [
+      0.5,
+      0.75,
+      1.2,
+      2.05
+     ],
+     "HeartsteelStan_ArmorMR": [
+      25,
+      25,
+      25,
+      25
+     ]
+    }
+   }
+  },
+  {
+   "name": "Kai'Sa",
+   "apiName": "DA_Kaisa19",
+   "cost": 3,
+   "role": "DA_Role_AttackMarksman",
+   "stats": {
+    "hp": 650,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 35,
+    "mr": 35,
+    "mana": 30,
+    "startMana": 0,
+    "range": 5,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Make it Rain",
+    "desc": "Passive: Every  attacks, fire  missiles that deal  physical damage. \n\nActive: Gain  Attack Speed for the rest of combat.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "HexSearchRangeAroundCurrentTarget": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "NumAttacksForMissiles": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "NumMissiles": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "ADDamage": [
+      35,
+      53,
+      85,
+      145
+     ],
+     "APDamage": [
+      6,
+      9,
+      15,
+      25
+     ],
+     "ASOnCast": [
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ],
+     "ASDuration": [
+      60,
+      60,
+      60,
+      60
+     ],
+     "MaxSecondaryTargets": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "PercentMissilesOnCurrentTarget": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "Malzahar",
+   "apiName": "DA_Malzahar19",
+   "cost": 3,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 800,
+    "adByStar": [
+     35,
+     52.5,
+     78.75,
+     105
+    ],
+    "attackSpeed": 0.8,
+    "armor": 35,
+    "mr": 35,
+    "mana": 55,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Forbidden Cacophony",
+    "desc": "Fire a beam at the target for  seconds, dealing [DamageAP] magic damage. The energy rhythmically explodes 4 times, % Shredding enemies in a  hex area for  seconds, and dealing [SecondaryDamageAP] magic damage each time.\n\nShred: reduce Magic Resist",
+    "values": {
+     "AutoAttackDamage": [
+      35,
+      52.5,
+      78.75,
+      105
+     ],
+     "SecondaryDamageAP": [
+      36,
+      54,
+      86,
+      153
+     ],
+     "DamageOverSecondsDONTCHANGE": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "ShredPercent": [
+      30,
+      30,
+      30,
+      30
+     ],
+     "ShredDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "UniqueTrait_GLP_NumShops": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "UniqueTrait_GLP_NumInstruments": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "UniqueTrait_DamageDealt_TOOLTIPONLYEDITUNLOCKCONDITION": [
+      60000,
+      60000,
+      60000,
+      60000
+     ],
+     "DamageAP": [
+      275,
+      415,
+      660,
+      1122
+     ],
+     "PrimaryTickRate": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "AOEHexRange": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "UniqueTrait_APPerInstrument": [
+      0.03,
+      0.03,
+      0.03,
+      0.03
+     ],
+     "UniqueTrait_MalzaharBonusAPPercent": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Senna",
+   "apiName": "DA_Senna19",
+   "cost": 3,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 650,
+    "adByStar": [
+     55,
+     82.5,
+     123.75,
+     185.625
+    ],
+    "attackSpeed": 0.75,
+    "armor": 35,
+    "mr": 35,
+    "mana": 20,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Reverberation Devastation",
+    "desc": "Blast the target, dealing [SpellAD + SpellAP] physical damage and marking them. If they are marked, detonate it instead, dealing [MarkerPercentOfSpellAD] damage.\n\nOn detonation or killing a marked enemy, gain  Damage Amp until the end of combat.",
+    "values": {
+     "AutoAttackDamage": [
+      55,
+      82.5,
+      123.75,
+      185.625
+     ],
+     "SpellAD": [
+      175,
+      265,
+      450,
+      765
+     ],
+     "BonusDA": [
+      0.08,
+      0.08,
+      0.08,
+      0.08
+     ],
+     "SpellAP": [
+      25,
+      35,
+      60,
+      100
+     ],
+     "Duration": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "AOERange": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "MarkerPercentOfSpellAD": [
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "name": "Swain",
+   "apiName": "DA_Swain19",
+   "cost": 3,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1100,
+    "adByStar": [
+     40,
+     60,
+     90,
+     135
+    ],
+    "attackSpeed": 0.6,
+    "armor": 50,
+    "mr": 50,
+    "mana": 120,
+    "startMana": 70,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "A Cruel Devil's Thesis",
+    "desc": "Enter Demon Form, gaining [MaxHealthGainAP] max Health and dealing [DamagePassiveTransformed] magic damage to adjacent enemies every second. Subsequent casts heal [HealAPForSubsequentCasts] and increase damage by [DamageIncreaseForSubsequentCasts].",
+    "values": {
+     "AutoAttackDamage": [
+      40,
+      60,
+      90,
+      135
+     ],
+     "MaxHealthGainAP": [
+      220,
+      275,
+      400,
+      500
+     ],
+     "DamagePassiveTransformed": [
+      20,
+      30,
+      48,
+      80
+     ],
+     "DamageIncreaseForSubsequentCasts": [
+      5,
+      8,
+      12,
+      20
+     ],
+     "HealAndDamageTickRate": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "HealAPForSubsequentCasts": [
+      275,
+      350,
+      475,
+      600
+     ]
+    }
+   }
+  },
+  {
+   "name": "Syndra",
+   "apiName": "DA_Syndra19",
+   "cost": 3,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 650,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 35,
+    "mr": 35,
+    "mana": 30,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Serve's Up",
+    "desc": "Spike a volleyball at target, dealing [PrimaryDamageAP] magic damage. It bounces to an enemy behind them with the least items, dealing [SecondaryDamageAP] magic damage.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "SecondaryDamageAP": [
+      110,
+      165,
+      265,
+      450
+     ],
+     "ShredPercent": [
+      20,
+      20,
+      20,
+      20
+     ],
+     "PrimaryDamageAP": [
+      350,
+      525,
+      850,
+      1445
+     ],
+     "ShredDuration": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "StartingBounceAngle": [
+      120,
+      120,
+      120,
+      120
+     ],
+     "SearchAngleIncreasePerCheck": [
+      30,
+      30,
+      30,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "name": "Tibbers",
+   "apiName": "DA_Tibbers19",
+   "cost": 3,
+   "role": "DA_Role_AttackTank",
+   "stats": {
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.65,
+    "armor": 50,
+    "mr": 50,
+    "mana": 100,
+    "startMana": 40,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Girl's Best Friend",
+    "desc": "Passive: At  Health or when your strongest Annie dies, become enraged, gaining  max Health,  Attack Damage, and  Attack Speed that decays over  seconds.\n\nActive: Gain [ShieldAP] Shield for  seconds. If enraged, refresh the decaying Attack Speed.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "EnrageHealth": [
+      300,
+      500,
+      800,
+      1200
+     ],
+     "ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "DecayOverSeconds": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "ShieldAP": [
+      550,
+      650,
+      800,
+      1000
+     ],
+     "EnrageAS": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "EnrageAD": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "EnrageThreshold": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Viego",
+   "apiName": "DA_Viego19",
+   "cost": 3,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     55,
+     82.5,
+     123.75,
+     185.625
+    ],
+    "attackSpeed": 0.8,
+    "armor": 55,
+    "mr": 55,
+    "mana": 40,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Singled Out",
+    "desc": "Summon [NumBaseSwords] swords around the target. After a brief delay, impale them, dealing [DamagePerSwordAD + DamagePerSwordAP] physical damage per sword.\n\nEvery  takedowns, gain a permanent sword. (Current Takedowns: )",
+    "values": {
+     "AutoAttackDamage": [
+      55,
+      82.5,
+      123.75,
+      185.625
+     ],
+     "KillsToGainSword": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "SwordPerStack": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "NumBaseSwords": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "DamagePerSwordAD": [
+      26,
+      40,
+      63,
+      107
+     ],
+     "DamagePerSwordAP": [
+      3,
+      5,
+      7,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "name": "Ahri",
+   "apiName": "DA_19_Ahri",
+   "cost": 4,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana": 30,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Burn it Down",
+    "desc": "Passive: Start combat with  fox-fires and gain  after casting, up to . Then enter a flow state, moving faster and empowering subsequent casts.\n\nActive: Launch all fox-fires at the target, each dealing [APDamage] magic damage. If in the flow, instead launch a heart at the target that deals [APDamage_Secondary] magic damage and split the fox-fires among all enemies within  hexes of them.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "APDamage": [
+      27,
+      40,
+      400,
+      680
+     ],
+     "HexRangeAroundTarget": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "APDamage_Secondary": [
+      235,
+      350,
+      2000,
+      2720
+     ],
+     "FoxFiresPerCast": [
+      2,
+      2,
+      4,
+      2
+     ],
+     "BaseFoxFires": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "APAtMaxFire": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "MaxFoxFires": [
+      14,
+      14,
+      14,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "name": "Alistar",
+   "apiName": "DA_Alistar19",
+   "cost": 4,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1400,
+    "adByStar": [
+     60,
+     90,
+     135,
+     180
+    ],
+    "attackSpeed": 0.65,
+    "armor": 60,
+    "mr": 60,
+    "mana": 155,
+    "startMana": 70,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Blue Cow Crying in the Rain",
+    "desc": "Heal [HealAP], increased by up to  based on missing Health. Then slam the target, knocking up enemies within  hexes of them for  seconds and dealing [Damage] magic damage to all enemies hit.",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      135,
+      180
+     ],
+     "HexRange": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "HealAP": [
+      285,
+      320,
+      2000,
+      3000
+     ],
+     "HealingIncreaseBasedOnMissingHealthMax": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "Damage": [
+      100,
+      150,
+      2500,
+      1500
+     ],
+     "StunDuration": [
+      1.5,
+      1.75,
+      8,
+      8
+     ],
+     "Country_HealthThreshold": [
+      450,
+      450,
+      450,
+      450
+     ],
+     "Country_Durability": [
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ]
+    }
+   }
+  },
+  {
+   "name": "Alune",
+   "apiName": "DA_Alune19",
+   "cost": 4,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 800,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.75,
+    "armor": 40,
+    "mr": 40,
+    "mana": 65,
+    "startMana": 20,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Spotlight",
+    "desc": "Call down a spotlight on the target, dealing  magic damage. All enemies within  hexes of them split  magic damage. If the target dies, split excess damage between the  nearest enemies.\n\nHeartsteel Upgrade: Fire  blasts at target that deal [HeartsteelStan_APDamage][HeartsteelStan_APDamage] magic damage.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "Damage": [
+      315,
+      475,
+      2250,
+      3825
+     ],
+     "HexRadius": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "MinimumDamage": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "HeartsteelStan_NumMissiles": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "HeartsteelStan_APDamage": [
+      35,
+      52,
+      72,
+      122
+     ],
+     "AOESplitDamage": [
+      340,
+      510,
+      2750,
+      4250
+     ],
+     "OverkillNumTargets": [
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Aurora",
+   "apiName": "DA_Aurora19",
+   "cost": 4,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     35,
+     67.5,
+     101.25,
+     151.875
+    ],
+    "attackSpeed": 0.75,
+    "armor": 40,
+    "mr": 40,
+    "mana": 60,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Between Worlds Apart",
+    "desc": "Blink away and fire a blast through the best line. The blast deals [PrimaryDamageAP] magic damage to the 2 highest Health enemies, and [AOEDamageAP] magic damage to the rest. Then, blink back.",
+    "values": {
+     "AutoAttackDamage": [
+      35,
+      67.5,
+      101.25,
+      151.875
+     ],
+     "PrimaryDamageAP": [
+      320,
+      480,
+      2000,
+      3400
+     ],
+     "AOEDamageAP": [
+      95,
+      145,
+      1500,
+      840
+     ],
+     "MaximumHexMove": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "MinimumHexMove": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Garen",
+   "apiName": "DA_Garen19",
+   "cost": 4,
+   "role": "DA_Role_AttackTank",
+   "stats": {
+    "hp": 1300,
+    "adByStar": [
+     60,
+     90,
+     135,
+     180
+    ],
+    "attackSpeed": 0.65,
+    "armor": 70,
+    "mr": 70,
+    "mana": 100,
+    "startMana": 30,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Sword of Truth",
+    "desc": "Heal [HealAP + HealPercentHealth], then fire a wave towards the current target, dealing [Damage] physical damage to enemies hit and % Weakening them for  seconds. \n\nWeaken: Reduce Damage Dealt",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      135,
+      180
+     ],
+     "HexRange": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "HealAP": [
+      375,
+      435,
+      1500,
+      2000
+     ],
+     "HealPercentHealth": [
+      0.12,
+      0.12,
+      0.12,
+      0.12
+     ],
+     "Damage": [
+      70,
+      105,
+      1500,
+      2000
+     ],
+     "WeakenPercent": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "WeakenDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "PercentHealUpFront": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "HealOverSeconds": [
+      0.9,
+      0.9,
+      0.9,
+      0.9
+     ],
+     "UniqueTrait_ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "UniqueTrait_HealthThreshold": [
+      0.35,
+      0.35,
+      0.35,
+      0.35
+     ],
+     "UniqueTrait_PercentHealShieldRepeat": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Graves",
+   "apiName": "DA_Graves19",
+   "cost": 4,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 1100,
+    "adByStar": [
+     85,
+     127.5,
+     255
+    ],
+    "attackSpeed": 0.6,
+    "armor": 60,
+    "mr": 60,
+    "mana": 30,
+    "startMana": 0,
+    "range": 2,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Left Hand Free",
+    "desc": "For the next  attacks, gain  Attack Speed, dash to targets, and replace attacks with a cone of  bullets that deal [ADDamage + APDamage] physical damage each. On kill, empower an additional attack.",
+    "values": {
+     "AutoAttackDamage": [
+      85,
+      127.5,
+      127.5,
+      255
+     ],
+     "ADDamage": [
+      42,
+      63,
+      325,
+      500
+     ],
+     "NumAttacks": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "APDamage": [
+      5,
+      7,
+      35,
+      85
+     ],
+     "AttackSpeed": [
+      1.25,
+      1.25,
+      1.25,
+      1.25
+     ],
+     "NumMissiles": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "ExtraAttackPerKill": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ConeWidth": [
+      500,
+      500,
+      500,
+      500
+     ],
+     "OnHitEffectivenessPerBullet": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Jhin",
+   "apiName": "DA_Jhin19",
+   "cost": 4,
+   "role": "DA_Role_AttackSpecialist_Ammo",
+   "stats": {
+    "hp": 804,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.84,
+    "armor": 44,
+    "mr": 44,
+    "mana": 4,
+    "startMana": 4,
+    "range": 5,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "String Quartet",
+    "desc": "Passive: Convert 1% bonus Attack Speed into 0.8% Attack Damage.\n\nAttacks summon violins that attack in unison, dealing [ViolinDamageAD] physical damage and Captivating the target for  seconds. Every 4th attack is empowered, dealing [4thShotDamageAD + 4thShotDamageAP] physical damage and resetting the violins.\n\nOn the 4th sequence onwards, all violins remain out, Jhin gains infinite range, and attacks pierce, dealing  reduced damage for each target hit.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "4thShotDamageAP": [
+      14,
+      21,
+      104,
+      174
+     ],
+     "DamageReductionPerHit": [
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "BaseAttackSpeed": [
+      0.84,
+      0.84,
+      1.04,
+      1.04
+     ],
+     "CaptivateDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "ViolinDamageAD": [
+      25,
+      38,
+      124,
+      210
+     ],
+     "MinDamagePercent": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "ASToADRatio": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+     ],
+     "4thShotDamageAD": [
+      80,
+      120,
+      744,
+      2444
+     ],
+     "Num4thShotsToAscend": [
+      3,
+      3,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Jinx",
+   "apiName": "DA_Jinx19",
+   "cost": 4,
+   "role": "DA_Role_AttackMarksman",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     55,
+     83.25,
+     124.875,
+     166.5
+    ],
+    "attackSpeed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana": 90,
+    "startMana": 30,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Boom Boom POW POW",
+    "desc": "Rapidly fire [AttackSpeedCalc1] missiles at nearby enemies, each dealing [DamagePerMissileAD + DamagePerMissileAP] physical damage.",
+    "values": {
+     "AutoAttackDamage": [
+      55,
+      83.25,
+      124.875,
+      166.5
+     ],
+     "BaseMissiles": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "DamagePerMissileAP": [
+      6,
+      9,
+      30,
+      50
+     ],
+     "DamagePerMissileAD": [
+      45,
+      68,
+      350,
+      640
+     ],
+     "PercentMissilesOnCurrentTarget": [
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ],
+     "NumMissilesPerSimulatedAuto": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "BonusASPerBonusMissile": [
+      0.35,
+      0.35,
+      0.35,
+      0.35
+     ],
+     "PercentMissilesOnNHexWithinTarget": [
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ],
+     "PercentMissilesEveryoneElse": [
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "NHex": [
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Kayle",
+   "apiName": "DA_Kayle19",
+   "cost": 4,
+   "role": "DA_Role_MagicMarksman",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     10,
+     15,
+     22.5,
+     30
+    ],
+    "attackSpeed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana": 50,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Stairway to Hell",
+    "desc": "Passive: Attacks deal [APDamage] bonus magic damage.\n\nActive: For  seconds, gain  Attack Speed, infinite range, and summon a sword with each attack. Afterwards, rain swords on the target, dealing [AOEDamageAP] to all enemies within  hexes, plus [SwordAPDamage] magic damage to the target for each sword.",
+    "values": {
+     "AutoAttackDamage": [
+      10,
+      15,
+      22.5,
+      30
+     ],
+     "APDamage": [
+      45,
+      67,
+      500,
+      380
+     ],
+     "AscensionTwoWavePercent": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "SwordAPDamage": [
+      45,
+      68,
+      480,
+      800
+     ],
+     "FirstAscensionEveryXAttacks": [
+      999,
+      999,
+      999,
+      999
+     ],
+     "SecondAscensionEveryXAttacks": [
+      999,
+      999,
+      999,
+      999
+     ],
+     "ThirdAscensionEveryXAttacks": [
+      999,
+      999,
+      999,
+      999
+     ],
+     "ExtraCastsExtraSwords": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "AOEHexRange": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "AOEDamageAP": [
+      180,
+      270,
+      2000,
+      2450
+     ],
+     "BonusAttackSpeed": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+     ],
+     "Duration": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Leona",
+   "apiName": "DA_Leona19",
+   "cost": 4,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1300,
+    "adByStar": [
+     60,
+     90,
+     135,
+     180
+    ],
+    "attackSpeed": 0.65,
+    "armor": 60,
+    "mr": 60,
+    "mana": 115,
+    "startMana": 60,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Coordinated Light Show",
+    "desc": "Gain [ShieldAP] Shield for  seconds. Call down  beams of light on nearby enemies, each dealing [LaserDamageAP] magic damage and reducing their target's Magic Resist by .",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      135,
+      180
+     ],
+     "ShieldAP": [
+      625,
+      775,
+      1500,
+      2500
+     ],
+     "ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "NumLasers": [
+      7,
+      7,
+      25,
+      25
+     ],
+     "LaserDamageAP": [
+      50,
+      75,
+      1500,
+      2550
+     ],
+     "LaserShowHexRange": [
+      2,
+      2,
+      4,
+      4
+     ],
+     "LaserShowFallbackN": [
+      3,
+      3,
+      6,
+      6
+     ],
+     "MRShred": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Locke",
+   "apiName": "DA_Locke19",
+   "cost": 4,
+   "role": "DA_Role_MagicAssassin",
+   "stats": {
+    "adByStar": [
+     10,
+     15,
+     22.5,
+     30
+    ],
+    "attackSpeed": 0.85,
+    "armor": 65,
+    "mr": 65,
+    "mana": 25,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Pursue Sin (The Soul Nail Song)",
+    "desc": "Passive: Attacks deal [AP_DamageOnAttack] bonus magic damage. All damage Locke deals to enemies is increased by  for each mark he has applied to them.\n\nActive: Hurl 3 Soul Nails at the furthest enemy within  hexes, each dealing [APDamage] magic damage and marking all enemies hit. Then, teleport to the enemy and deal [FinalAPDamage] magic damage.",
+    "values": {
+     "AutoAttackDamage": [
+      10,
+      15,
+      22.5,
+      30
+     ],
+     "BonusPercentPerNail": [
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ],
+     "SearchHexRange": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "APDamage": [
+      15,
+      22,
+      400,
+      680
+     ],
+     "AP_DamageOnAttack": [
+      50,
+      75,
+      500,
+      850
+     ],
+     "FinalAPDamage": [
+      125,
+      185,
+      2500,
+      4250
+     ]
+    }
+   }
+  },
+  {
+   "name": "Mel",
+   "apiName": "DA_Mel19",
+   "cost": 4,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana": 40,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Chain of Blues",
+    "desc": "Fire  missiles split between the  closest enemies that each deal  magic damage and apply a stack of Blues. For every  stacks of Blues, enemies take  more damage from this Ability.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "NumEnemies": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "NumMissiles": [
+      30,
+      30,
+      60,
+      60
+     ],
+     "APDamage": [
+      19,
+      29,
+      200,
+      340
+     ],
+     "PercentDamageOnCurrentTarget": [
+      0.7,
+      0.7,
+      0.7,
+      0.7
+     ],
+     "RadianceStacksForNegativeDR": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "NegativeDRForRadianceBundle": [
+      0.05,
+      0.05,
+      0.05,
+      0.05
+     ],
+     "AoeRangeAroundTarget": [
+      10,
+      10,
+      10,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "name": "Shyvana",
+   "apiName": "DA_Shyvana19",
+   "cost": 4,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "adByStar": [
+     55,
+     82.5,
+     123.75,
+     185.625
+    ],
+    "attackSpeed": 0.65,
+    "armor": 60,
+    "mr": 60,
+    "mana": 100,
+    "startMana": 40,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Dragon Force",
+    "desc": "Passive: At  Health, transform into Dragon Form. While transformed, gain  max Health,  Attack Speed, and every 3rd attacks deals [DamageAP] bonus magic damage in a 1 hex area.\n\nActive: Gain [ShieldAP + ShieldHPPercent] Shield for  seconds.",
+    "values": {
+     "AutoAttackDamage": [
+      55,
+      82.5,
+      123.75,
+      185.625
+     ],
+     "DragonHealth": [
+      250,
+      450,
+      2000,
+      3000
+     ],
+     "ShieldAP": [
+      350,
+      400,
+      1000,
+      1200
+     ],
+     "ShieldHPPercent": [
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "DragonAttackSpeed": [
+      1.5,
+      1.5,
+      2.5,
+      1.5
+     ],
+     "TransformHealthThreshold": [
+      0.7,
+      0.7,
+      0.95,
+      0.7
+     ],
+     "DamageAP": [
+      100,
+      150,
+      3000,
+      1800
+     ],
+     "NumAttacksDragon": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Thresh",
+   "apiName": "DA_Thresh19",
+   "cost": 4,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.6,
+    "armor": 60,
+    "mr": 60,
+    "mana": 100,
+    "startMana": 40,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Dark Passage (Reprise)",
+    "desc": "Passive: Every  seconds, Captivate the farthest enemy who is not already Captivated for  seconds.\n\nActive: Heal [APHeal]. Then drain [APHealthToSteal] max Health from up to  nearby enemies over  seconds. While draining, gain  Durability.\n\nCaptivated enemies grant bonuses to Classical champions.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "CaptivateDuration": [
+      12,
+      12,
+      12,
+      12
+     ],
+     "APHeal": [
+      340,
+      475,
+      1500,
+      2550
+     ],
+     "APHealthToSteal": [
+      50,
+      75,
+      1000,
+      1700
+     ],
+     "DrainDuration": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "TickRate": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "NumEnemiesToDrain": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "SearchHexRange": [
+      2.8,
+      2.8,
+      2.8,
+      2.8
+     ],
+     "CaptivateTimer": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "Durability": [
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ]
+    }
+   }
+  },
+  {
+   "name": "Vayne",
+   "apiName": "DA_Vayne19",
+   "cost": 4,
+   "role": "DA_Role_AttackMarksman",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     62,
+     93,
+     139.5,
+     185
+    ],
+    "attackSpeed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana": 50,
+    "startMana": 0,
+    "range": 5,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Darkest Hour",
+    "desc": "Passive: On cast or when hit, tumble and gain [TumbleDurability] Durability for  seconds. ( second cooldown)\n\nActive: Gain demonic power, enhancing the next  attacks to deal [DamageAD] physical damage +  of the target's max Health as true damage.",
+    "values": {
+     "AutoAttackDamage": [
+      62,
+      93,
+      139.5,
+      185
+     ],
+     "TumbleDurability": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "NumAttacks": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "DamageAD": [
+      175,
+      265,
+      2400,
+      3000
+     ],
+     "PercentMaxHealthDamage": [
+      0.015,
+      0.025,
+      0.2,
+      0.3
+     ],
+     "DurabilityDuration": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "TumbleCooldown": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "MaxTumbleHexDistance": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Wukong",
+   "apiName": "DA_Wukong19",
+   "cost": 4,
+   "role": "DA_Role_AttackTank",
+   "stats": {
+    "hp": 1350,
+    "adByStar": [
+     60,
+     90,
+     135,
+     180
+    ],
+    "attackSpeed": 0.65,
+    "armor": 65,
+    "mr": 65,
+    "mana": 100,
+    "startMana": 40,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "The Tricks of the Many Mythical Tricksters",
+    "desc": "Heal [HealAP + HealPercentHealth] and send out  clones in a 2 Hex circle that quickly return. Clones steal  Armor and Magic Resist from enemies they pass through and deal [DamageAD] physical damage. When they return, Wukong gains the stolen defenses.",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      135,
+      180
+     ],
+     "DamageAD": [
+      30,
+      45,
+      2500,
+      4250
+     ],
+     "ResistStealPerHit": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "NumClones": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "HealPercentHealth": [
+      0.08,
+      0.08,
+      0.08,
+      0.08
+     ],
+     "HealAP": [
+      400,
+      500,
+      2000,
+      2500
+     ],
+     "HealPercentInitial": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Xayah",
+   "apiName": "DA_Xayah19",
+   "cost": 4,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     55,
+     82.5,
+     123.75,
+     165
+    ],
+    "attackSpeed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana": 60,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Feathers Flying Like Leaves on the Wind",
+    "desc": "Summon  feathers that strike the target, each dealing [FeatherDamage + FeatherDamageAP] physical damage and reducing Armor by .",
+    "values": {
+     "AutoAttackDamage": [
+      55,
+      82.5,
+      123.75,
+      165
+     ],
+     "FeatherDamage": [
+      23,
+      35,
+      150,
+      255
+     ],
+     "RetractionDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ArmorReduction": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "NumFeathers": [
+      30,
+      30,
+      60,
+      60
+     ],
+     "TankBonusDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "FeatherDamageAP": [
+      3,
+      5,
+      16,
+      27
+     ]
+    }
+   }
+  },
+  {
+   "name": "Yasuo",
+   "apiName": "DA_Yasuo19",
+   "cost": 4,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 1100,
+    "adByStar": [
+     60,
+     90,
+     135,
+     180
+    ],
+    "attackSpeed": 0.85,
+    "armor": 65,
+    "mr": 65,
+    "mana": 30,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Last Breath",
+    "desc": "Dash and thrust forward, dealing [SlashDamageAD] physical damage to enemies in a line.\n\nEvery 3rd cast, knock up the target and deal [UltDamageAD] physical damage. Then slam them down, dealing [PhysicalDamageCalc3] physical damage to enemies within  Hex.",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      135,
+      180
+     ],
+     "UltDamageAD": [
+      400,
+      600,
+      2500,
+      4250
+     ],
+     "SlashDamageAD": [
+      180,
+      270,
+      1400,
+      2380
+     ],
+     "SlashHexLength": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "UltDamageAOEAD": [
+      180,
+      270,
+      2000,
+      3400
+     ],
+     "AOEHexRadius": [
+      1,
+      1,
+      2,
+      1
+     ],
+     "UltDamageAOEAP": [
+      30,
+      45,
+      200,
+      340
+     ],
+     "TargetSearchRadius": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "NumCastsToUlt": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "UltKnockupDuration": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Yone",
+   "apiName": "DA_Yone19",
+   "cost": 4,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 1150,
+    "adByStar": [
+     58,
+     87,
+     130.5,
+     175
+    ],
+    "attackSpeed": 0.85,
+    "armor": 70,
+    "mr": 70,
+    "mana": 50,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Two Sides",
+    "desc": "Passive: This ability scales Attack Damage or Ability Power, whichever is higher. Attacks deal [AutoAttackDamage] physical damage.\n\nActive: Rapidly strike the target and up to  nearby enemies  times, each dealing [PrimaryDamage] physical damage. After the assault, unleash a massive slash that deals [SecondaryDamage] physical damage to target.\n\nHeartsteel Upgrade: Casts strike  more times and ignore  of Armor.",
+    "values": {
+     "AutoAttackDamage": [
+      58,
+      87,
+      130.5,
+      175
+     ],
+     "NumSpirits": [
+      10,
+      10,
+      30,
+      30
+     ],
+     "PrimaryDamage": [
+      42,
+      63,
+      350,
+      595
+     ],
+     "TanksBonusDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "NumBonusEnemies": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "AOERangeAroundCurrentTarget": [
+      2,
+      2,
+      4,
+      4
+     ],
+     "PercentStrikesOnTarget": [
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "SecondaryDamage": [
+      235,
+      350,
+      1500,
+      1500
+     ],
+     "HeartsteelStan_ExtraClones": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "HeartsteelStan_ArmorIgnore": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Yorick",
+   "apiName": "DA_Yorick19",
+   "cost": 4,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1300,
+    "adByStar": [
+     65,
+     97.5,
+     146.25,
+     219.375
+    ],
+    "attackSpeed": 0.6,
+    "armor": 60,
+    "mr": 60,
+    "mana": 100,
+    "startMana": 50,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Danse Macabre",
+    "desc": "Play an epic solo, restoring  Health and creating a  Hex zone that deals  magic damage each second to enemies. The final note deals  damage to enemies within and % Slows them for  seconds.\n\nSlow: Reduce Attack Speed",
+    "values": {
+     "AutoAttackDamage": [
+      65,
+      97.5,
+      146.25,
+      219.375
+     ],
+     "DamageAmount": [
+      100,
+      150,
+      2400,
+      3000
+     ],
+     "APHeal": [
+      475,
+      565,
+      1500,
+      2000
+     ],
+     "ChillAmount": [
+      20,
+      20,
+      20,
+      20
+     ],
+     "HPHeal": [
+      0.08,
+      0.08,
+      0.08,
+      0.08
+     ],
+     "DebuffDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "HexRange": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "UpfrontHealPercent": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "APDamagePerSecondInZone": [
+      25,
+      40,
+      1250,
+      1000
+     ],
+     "ZoneTickRate": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "name": "Yuumi",
+   "apiName": "DA_Yuumi19",
+   "cost": 4,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 850,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.8,
+    "armor": 40,
+    "mr": 40,
+    "mana": 20,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Girl, Put Your Records On (Your Head)",
+    "desc": "Throw a spinning disc that deals [DoTDamageAP] magic damage and stacks on the target's head, reducing their Magic Resist by 1 every second. \n\nWhen they have [NumDiscsToPop] discs, the stack topples over, dealing  of the stacked discs' total damage to the target and another  split among  nearby enemies.\n\nIf an enemy dies with a disc, it passes to another enemy.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "PopDamageAP": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "TickRate": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "DoTDuration": [
+      999,
+      999,
+      999,
+      999
+     ],
+     "NumDiscsToPop": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "DoTDamageAP": [
+      200,
+      300,
+      1500,
+      2550
+     ],
+     "PoppedDotPercentToMainTarget": [
+      0.45,
+      0.45,
+      0.45,
+      0.45
+     ],
+     "PoppedDotPercentToOtherTargets": [
+      0.45,
+      0.45,
+      0.45,
+      0.45
+     ],
+     "NumTargetsToDistributeDiscs": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "MRShredPerSecond": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Zac",
+   "apiName": "DA_Zac19",
+   "cost": 4,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1300,
+    "adByStar": [
+     65,
+     97.5,
+     146.25,
+     195
+    ],
+    "attackSpeed": 0.6,
+    "armor": 60,
+    "mr": 60,
+    "mana": 110,
+    "startMana": 60,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Cannonball!",
+    "desc": "Charge up for  seconds, gaining  Durability and healing for [HealHPPercent + HealAP]. Then leap and crash on the target, dealing [DamageAP] magic damage to adjacent enemies and briefly knocking them up.",
+    "values": {
+     "AutoAttackDamage": [
+      65,
+      97.5,
+      146.25,
+      195
+     ],
+     "ChargeDuration": [
+      2,
+      2,
+      1,
+      2
+     ],
+     "HealHPPercent": [
+      0.12,
+      0.12,
+      0.12,
+      0.12
+     ],
+     "Durability": [
+      0.15,
+      0.15,
+      0.5,
+      0.5
+     ],
+     "HealAP": [
+      475,
+      525,
+      1500,
+      3000
+     ],
+     "DamageAP": [
+      250,
+      375,
+      3500,
+      9999
+     ],
+     "KnockupDuration": [
+      0.5,
+      0.5,
+      4,
+      99
+     ],
+     "HealTickRate": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "HealPercentInitial": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "HexRangeAOE": [
+      1,
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Akali (True Damage)",
+   "apiName": "DA_Akali_TrueDamage19",
+   "cost": 5,
+   "role": "DA_Role_MagicFighter",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.9,
+    "armor": 65,
+    "mr": 65,
+    "mana": 50,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Killin' Like Domino",
+    "desc": "B-Side Passive: After every  takedowns, gain  Player Health. (/)\n\nActive: Rapidly slash through the current target, dealing [SlashTotalDamage] magic damage, increased by  against Tanks. While casting, gain  Durability and become untargetable by attacks. \n\nAfterwards, blink over the target and throw a bomb that deals [ExplosionDamage] magic damage split amongst all enemies within  hexes.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "SlashTotalDamage": [
+      550,
+      835,
+      9999,
+      20000
+     ],
+     "NumSlashes": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "TankDamageIncrease": [
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ],
+     "ShroudDuration": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "StrikeDuration": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ExplosionDamage": [
+      560,
+      875,
+      9999,
+      20000
+     ],
+     "ShroudHexRadius": [
+      2,
+      2,
+      8,
+      8
+     ],
+     "ShroudDurability": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "ASidePassiveKillReq": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "ASidePassiveTakedownReq": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "ASideTakedownHealthReward": [
+      1,
+      1,
+      10,
+      10
+     ],
+     "ASideKillHealthReward": [
+      3,
+      4,
+      30,
+      30
+     ],
+     "BSidePassiveKillReq": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "BSidePassiveTakedownReq": [
+      4,
+      4,
+      4,
+      3
+     ],
+     "BSideTakedownGoldReward": [
+      2,
+      3,
+      20,
+      20
+     ],
+     "BSideKillGoldReward": [
+      5,
+      8,
+      60,
+      60
+     ],
+     "BSideFreeRerollsReward": [
+      1,
+      2,
+      10,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "name": "Akali (K/DA)",
+   "apiName": "DA_AkaliKDA19",
+   "cost": 5,
+   "role": "DA_Role_AttackAssassin",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     60,
+     90,
+     135,
+     180
+    ],
+    "attackSpeed": 0.85,
+    "armor": 60,
+    "mr": 60,
+    "mana": 45,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Sk8er Gurl",
+    "desc": "Skateboard through the longest line of unpainted enemies, dealing [ADDamage + APDamage] physical damage to enemies hit and spray-painting them and any hexes along the path. Enemies covered in paint or standing in painted hexes are % Vulnerable.\n\nAfter every 3rd cast, ignite the paint, dealing [MegaCastPercentDamage] physical damage to all enemies who are painted or are standing in a painted hex.\n\nVulnerable: Increase Damage Taken",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      135,
+      180
+     ],
+     "NormalCastSecondaryTargetsPercentDamage": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ADDamage": [
+      70,
+      105,
+      5000,
+      10000
+     ],
+     "APDamage": [
+      10,
+      15,
+      999,
+      2000
+     ],
+     "VunerablePercent": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "MegaCastPercentDamage": [
+      3.25,
+      3.25,
+      3.25,
+      3.25
+     ],
+     "NumCastsForMegaCast": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Aphelios",
+   "apiName": "DA_Aphelios19",
+   "cost": 5,
+   "role": "DA_Role_AttackMarksman",
+   "stats": {
+    "hp": 900,
+    "adByStar": [
+     65,
+     97.5,
+     146.25,
+     195
+    ],
+    "attackSpeed": 0.8,
+    "armor": 45,
+    "mr": 45,
+    "mana": 180,
+    "startMana": 50,
+    "range": 5,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "BANG BANG BANGERS",
+    "desc": "Passive: Gain a Chakram every  attacks, up to . Attacks deal [HeartsteelStan_ADDamage] bonus physical damage for every Chakram equipped. After collecting , gain  Attack Damage and infinite range.\n\nActive: Fire bolts at the  nearest enemies that deal [ADDamage + APDamage] physical damage, then split into  bolts that deal [PercentSecondaryDamage] physical damage to enemies they pass through. Gain  Attack Speed for  seconds.\n\nHeartsteel Upgrade: Start combat with  Chakrams equipped.",
+    "values": {
+     "AutoAttackDamage": [
+      65,
+      97.5,
+      146.25,
+      195
+     ],
+     "APDamage": [
+      60,
+      90,
+      300,
+      500
+     ],
+     "NumEnemies": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "PostCaseAS": [
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ],
+     "PercentSecondaryDamage": [
+      0.15,
+      0.15,
+      1,
+      1
+     ],
+     "ADDamage": [
+      315,
+      475,
+      8000,
+      9000
+     ],
+     "HeartsteelStan_ExcessChakramArmorReduction": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "HeartsteelStan_MaxChakrams": [
+      15,
+      15,
+      15,
+      15
+     ],
+     "HeartsteelStan_ADDamage": [
+      9,
+      14,
+      200,
+      300
+     ],
+     "HeartsteelStan_NumAttacksForChakram": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "NumBoltsToSplitTo": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "PostCaseASPerEnemyHit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "PostCaseASDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "HeartsteelStan_CombatStartChakrams": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "MaxChakramsExtraRange": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "MaxChakramsExtraAD": [
+      0.3,
+      0.3,
+      5,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "name": "Dr. Mundo",
+   "apiName": "DA_DrMundo19",
+   "cost": 5,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1300,
+    "adByStar": [
+     80,
+     120,
+     180,
+     270
+    ],
+    "attackSpeed": 0.6,
+    "armor": 65,
+    "mr": 65,
+    "mana": 80,
+    "startMana": 20,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Big Business",
+    "desc": "Passive: While Dr. Mundo has  max Health or more, he becomes Pumped Up, gaining  max Health and causing attacks to deal an additional [PumpedUp_FlatDamage] magic damage.\n\nActive: Restore  Health over  seconds and deal [AOEDamageAP] magic damage each second to all enemies within  hexes.",
+    "values": {
+     "AutoAttackDamage": [
+      80,
+      120,
+      180,
+      270
+     ],
+     "AOEDamageHealth": [
+      0.01,
+      0.01,
+      0.04,
+      0.04
+     ],
+     "Duration": [
+      5,
+      5,
+      3.5,
+      3.5
+     ],
+     "PumpedUp_DamagePercentHealth": [
+      0.03,
+      0.03,
+      1,
+      1
+     ],
+     "PumpedUp_PercentHealthGain": [
+      1.25,
+      1.25,
+      4,
+      4
+     ],
+     "AOEDamageAD": [
+      45,
+      70,
+      300,
+      300
+     ],
+     "PercentHealthHeal": [
+      0.12,
+      0.12,
+      1,
+      1
+     ],
+     "AOEHexRadius": [
+      2,
+      2,
+      5,
+      5
+     ],
+     "TickRate": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "PumpedUp_PercentScaleIncrease": [
+      1.15,
+      1.15,
+      1.15,
+      1.15
+     ],
+     "HealAP": [
+      100,
+      250,
+      1250,
+      1250
+     ],
+     "PumpedUp_MaxHealthReq": [
+      3000,
+      3000,
+      3000,
+      3000
+     ],
+     "PumpedUp_FlatDamage": [
+      50,
+      75,
+      1000,
+      2000
+     ],
+     "FlatHealing": [
+      450,
+      550,
+      3000,
+      4000
+     ],
+     "AOEDamageAP": [
+      12,
+      16,
+      50,
+      50
+     ],
+     "ActiveHealInitialPercent": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "ActiveHealOverTimePercent": [
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "GoldPerKill": [
+      0,
+      0,
+      4,
+      4
+     ],
+     "GoldToYoink": [
+      0,
+      0,
+      10,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "name": "Gwen",
+   "apiName": "DA_Gwen19",
+   "cost": 5,
+   "role": "DA_Role_MagicFighter",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     10,
+     15,
+     22.5,
+     30
+    ],
+    "attackSpeed": 0.8,
+    "armor": 60,
+    "mr": 60,
+    "mana": 100,
+    "startMana": 0,
+    "range": 2,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Glimmer in the Night",
+    "desc": "Passive: Attacks deal [BonusAutoDamageAP] bonus magic damage to the target and [BonusConeDamageAP] to other enemies in a cone. Dash to new targets.\n\nActive: Summon a massive pair of scissors over the battlefield. After a short delay, snip a horizontal line on the target, dealing [RowDamageAP] magic damage to all enemies hit + [SplitDamageAP] split between them. If  or fewer enemies are hit, refund  Mana.",
+    "values": {
+     "AutoAttackDamage": [
+      10,
+      15,
+      22.5,
+      30
+     ],
+     "BonusAutoDamageAP": [
+      60,
+      90,
+      1000,
+      9999
+     ],
+     "BonusConeDamageAP": [
+      22,
+      35,
+      500,
+      9999
+     ],
+     "RowDamageAP": [
+      90,
+      135,
+      4000,
+      99999
+     ],
+     "SplitDamageAP": [
+      870,
+      1375,
+      8000,
+      99999
+     ],
+     "RecastEffectiveness": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "UniqueTraitHexRange": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "UniqueTraitDR": [
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "UniqueTraitSeconds": [
+      12,
+      12,
+      12,
+      12
+     ],
+     "RefundManaAmount": [
+      50,
+      50,
+      200,
+      200
+     ],
+     "RefundManaNumEnemies": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ConeOnHitEffectiveness": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Janna",
+   "apiName": "DA_Janna19",
+   "cost": 5,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 900,
+    "adByStar": [
+     35,
+     52.5,
+     78.75,
+     105
+    ],
+    "attackSpeed": 0.85,
+    "armor": 45,
+    "mr": 45,
+    "mana": 45,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Hymn of the Heaven's Gale",
+    "desc": "Fire celestial dragons at up to  nearby enemies, each dealing [MissileDamageAP] magic damage.\n\nAfter  casts, the arena is enveloped by the Heaven's Gale, dealing [StormDamageAP] magic damage to every enemy over  seconds.",
+    "values": {
+     "AutoAttackDamage": [
+      35,
+      52.5,
+      78.75,
+      105
+     ],
+     "StormDamageAP": [
+      1950,
+      3000,
+      9000,
+      9000
+     ],
+     "NumCastsForStorm": [
+      4,
+      4,
+      1,
+      1
+     ],
+     "StormDuration": [
+      45,
+      45,
+      45,
+      45
+     ],
+     "StormTickRate": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "NumMissiles": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "MissileDamageAP": [
+      155,
+      250,
+      9999,
+      20000
+     ],
+     "MissileHexRange": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "UniqueKnockupDuration": [
+      1.25,
+      1.75,
+      99,
+      99
+     ]
+    }
+   }
+  },
+  {
+   "name": "Lee Sin",
+   "apiName": "DA_LeeSin19",
+   "cost": 5,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 1300,
+    "adByStar": [
+     60,
+     90,
+     180
+    ],
+    "attackSpeed": 0.85,
+    "armor": 70,
+    "mr": 70,
+    "mana": 50,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Celestial Combo To Impress The Heavens",
+    "desc": "Unleash a devastating [BaseComboMoves]-part combo attack, starting from Dragon Slam and performing moves in sequence. Subsequent casts increase the length of the combo.\n\nDragon Slam: Deal [SlamDamageAD + SlamDamageAP] physical damage to the target. Other enemies within  hexes take  of the damage.\n\nTempest Spin: Deal [SpinDamagePercent] physical damage to the target, knocking them up for  second. Other enemies within  hex take  of the damage.\n\nCelestial Punch: Deal [PunchDamagePercent] physical damage to the target and mark them. If they are already marked, the punch strikes their core, dealing  bonus true damage.",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      90,
+      180
+     ],
+     "SlamDamageAD": [
+      200,
+      320,
+      9900,
+      9900
+     ],
+     "SlamDamageAP": [
+      15,
+      20,
+      660,
+      660
+     ],
+     "SpinDamagePercent": [
+      1.35,
+      1.35,
+      1.35,
+      1.35
+     ],
+     "PunchDamagePercent": [
+      2.25,
+      2.25,
+      2.25,
+      2.25
+     ],
+     "BaseComboMoves": [
+      2,
+      2,
+      99,
+      99
+     ],
+     "ExtraMovesPerCast": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "SpinDamageSplitOverNHits": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "SlamHexRange": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "SlamAOEPercent": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "SpinHexRange": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "SpinAOEPercent": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "SpinKnockupDuration": [
+      1,
+      1,
+      10,
+      10
+     ],
+     "PunchBonusPercent": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "PunchesForBonus": [
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Miss Fortune",
+   "apiName": "DA_MissFortune19",
+   "cost": 5,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 900,
+    "adByStar": [
+     85,
+     127.5,
+     190,
+     250
+    ],
+    "attackSpeed": 0.85,
+    "armor": 45,
+    "mr": 45,
+    "mana": 50,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Pinball Wizard",
+    "desc": "Fire a pinball towards the target, dealing [DamageAmountPhysical + DamageAmountMagic] physical damage. After hitting an enemy, it continues bouncing until damaging enemies  times, reducing its damage by  each hit. (Minimum damage: )",
+    "values": {
+     "AutoAttackDamage": [
+      85,
+      127.5,
+      190,
+      250
+     ],
+     "DamageReductionPerHit": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "8BitMissFortuneBonusScoreMultiplier": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "DamageAmountPhysical": [
+      150,
+      225,
+      1337,
+      9999
+     ],
+     "DamageAmountMagic": [
+      15,
+      25,
+      908,
+      908
+     ],
+     "PinballAimbotMaxAngleCheck": [
+      30,
+      30,
+      30,
+      30
+     ],
+     "PinballBounceRandomAngleAmount": [
+      25,
+      25,
+      25,
+      25
+     ],
+     "ProjectileSpeedIncrease": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ProjectileSpeedMax": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ProjectileSpeedBase": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ProjectileHitNumBeforeExpire": [
+      12,
+      12,
+      12,
+      12
+     ],
+     "MinimumDamagePercent": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Mordekaiser",
+   "apiName": "DA_Mordekaiser19",
+   "cost": 5,
+   "role": "DA_Role_MagicFighter",
+   "stats": {
+    "hp": 1250,
+    "adByStar": [
+     75,
+     112.5,
+     168.75,
+     253.125
+    ],
+    "attackSpeed": 0.5,
+    "armor": 65,
+    "mr": 65,
+    "mana": 60,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Hand of Doom",
+    "desc": "Briefly gain  Durability. Summon a claw that deals [YeetDamage] magic damage in a massive line. The  closest enemies take  more damage and are pulled towards Mordekaiser.\n\nFor the rest of combat, gain  Omnivamp, + Attack Range, and replace attacks with a slam that deals [SlamDamage] magic damage to the target and [SlamAOE] damage to other enemies within  hexes.",
+    "values": {
+     "AutoAttackDamage": [
+      75,
+      112.5,
+      168.75,
+      253.125
+     ],
+     "UltDuration": [
+      60,
+      60,
+      60,
+      60
+     ],
+     "NumToYeet": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "StunDuration": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "SlamDamage": [
+      315,
+      500,
+      3000,
+      3000
+     ],
+     "SlamAOE": [
+      70,
+      105,
+      1500,
+      1500
+     ],
+     "Omnivamp": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "YeetDamage": [
+      100,
+      150,
+      800,
+      800
+     ],
+     "SlamRadius": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "Durability": [
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ],
+     "ClawBonusDamageAmp": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "RangeBonus": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "MaxPullDistance": [
+      230,
+      230,
+      230,
+      230
+     ]
+    }
+   }
+  },
+  {
+   "name": "Nidalee",
+   "apiName": "DA_Nidalee19",
+   "cost": 5,
+   "role": "DA_Role_MagicFighter",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.8,
+    "armor": 65,
+    "mr": 65,
+    "mana": 45,
+    "startMana": 20,
+    "range": 6,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Pounce Party/Dance of Life",
+    "desc": "Pounce Party: Pounce  times on enemies, dealing [PounceDamageAP] magic damage, increased by  each pounce.\n\nDance of Life: Heal [HealAP]. Hurl a javelin at the target, dealing [SpearDamageAP] magic damage and scattering  flowers around them. Flowers deal [FlowerDamageAP] magic damage to enemies in a  Hex radius after a brief delay.\n\nCasts Pounce Party in Cougar Form and Dance of Life in Human form.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "ExtraDamagePercentPerPounce": [
+      0.4,
+      0.4,
+      0.75,
+      0.75
+     ],
+     "SpearDamageAP": [
+      360,
+      540,
+      8000,
+      9999
+     ],
+     "PounceDamageAP": [
+      150,
+      225,
+      4000,
+      4000
+     ],
+     "FlowerDamageAP": [
+      80,
+      120,
+      500,
+      850
+     ],
+     "AOEHexRange": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "HealAP": [
+      350,
+      525,
+      2000,
+      5100
+     ],
+     "NumPounces": [
+      4,
+      4,
+      99,
+      99
+     ],
+     "PounceSearchRadius": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "UniqueHumanDurability": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "UniqueCougarDA": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "HealthThresholdCougar": [
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ],
+     "HealthThresholdHuman": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "WeakenLevel": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "WeakenDuration": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "NumFlowers": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "HealPercentWeaken": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "CougarManaReduction": [
+      15,
+      15,
+      15,
+      15
+     ],
+     "3Star5CostMaxHealthRegen": [
+      0,
+      0,
+      0.2,
+      0.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Nunu & Willump",
+   "apiName": "DA_Nunu19",
+   "cost": 5,
+   "role": "DA_Role_MagicSpecialist",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     15,
+     23,
+     34,
+     55
+    ],
+    "attackSpeed": 0.5,
+    "armor": 60,
+    "mr": 60,
+    "mana": 75,
+    "startMana": 20,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "It's the Time to Disco!",
+    "desc": "Passive: Gain  Mana Regen. Slowly roll around a disco ball, dealing [Damage] magic damage to all enemies it passes through.\n\nActive: For the rest of combat, move faster and increase the size and damage of the disco ball by .",
+    "values": {
+     "AutoAttackDamage": [
+      15,
+      23,
+      34,
+      55
+     ],
+     "ManaRegen": [
+      10,
+      10,
+      40,
+      40
+     ],
+     "Damage": [
+      120,
+      180,
+      1500,
+      2000
+     ],
+     "MoveSpeed": [
+      75,
+      75,
+      150,
+      150
+     ],
+     "SizeDamageIncrease": [
+      0.3,
+      0.3,
+      2,
+      2
+     ],
+     "DamageCooldown": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "MaxMovementSpeed": [
+      900,
+      900,
+      1200,
+      1200
+     ],
+     "MinMovementSpeed": [
+      250,
+      250,
+      250,
+      250
+     ],
+     "BeamDamage": [
+      2000,
+      2000,
+      2000,
+      3400
+     ],
+     "SilvermereDawnMSPercentReduction": [
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ]
+    }
+   }
+  },
+  {
+   "name": "Pyke",
+   "apiName": "DA_Pyke19",
+   "cost": 5,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     70,
+     105,
+     157.5,
+     210
+    ],
+    "attackSpeed": 0.85,
+    "armor": 65,
+    "mr": 65,
+    "mana": 30,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Execute Gon' Give it to Ya",
+    "desc": "Passive: Whenever an enemy drops below [ExecuteBase + ExecuteAP] max Health, instantly cast on them, then dash back to the current target.\n\nActive: Deal [BigBoomADDamage] physical damage to the target and [DashADDamage] to all other enemies in an X shape. Execute any enemies below [ExecuteBase + ExecuteAP] Health.",
+    "values": {
+     "AutoAttackDamage": [
+      70,
+      105,
+      157.5,
+      210
+     ],
+     "ExecuteAP": [
+      0.02,
+      0.02,
+      0.85,
+      0.85
+     ],
+     "ExecuteBase": [
+      0.08,
+      0.08,
+      0.08,
+      0.08
+     ],
+     "ExecutesForBigBoom": [
+      5,
+      5,
+      1,
+      1
+     ],
+     "BigBoomADDamage": [
+      300,
+      470,
+      8000,
+      8000
+     ],
+     "DashADDamage": [
+      90,
+      135,
+      1000,
+      1360
+     ],
+     "ShadowADDamage": [
+      320,
+      480,
+      2000,
+      3000
+     ],
+     "PercentDealtToOtherUnits": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Rell",
+   "apiName": "DA_Rell19",
+   "cost": 5,
+   "role": "DA_Role_MagicTank",
+   "stats": {
+    "hp": 1400,
+    "adByStar": [
+     50,
+     75,
+     112.5,
+     150
+    ],
+    "attackSpeed": 0.7,
+    "armor": 65,
+    "mr": 65,
+    "mana": 100,
+    "startMana": 40,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Rhythm Blaster / Metal Pony Club",
+    "desc": "Rhythm Blaster: For  seconds, gain [ShieldAmount] Shield and summon 3 speakers. Each second, they blast a wave of sound, dealing [PercentArmorMRSpeakerDamage + PercentArmorMRSpeakerDamage] magic damage to enemies hit.\n\nMetal Pony Club: Slam into a crowd of enemies, dealing [SlamSingleTargetDamageMultOfConeDamage] magic damage to the center enemy and [SlamDamageMultOfConeDamage] damage split among enemies within 2 hexes.\n\nCasts Rhythm Blaster while unmounted and Metal Pony Club while mounted.",
+    "values": {
+     "AutoAttackDamage": [
+      50,
+      75,
+      112.5,
+      150
+     ],
+     "PercentArmorMRSpeakerDamage": [
+      0.8,
+      1.2,
+      15,
+      15
+     ],
+     "ShieldDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "ShieldAmount": [
+      650,
+      800,
+      2000,
+      2000
+     ],
+     "SpeakerAttackSpeed": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "SlamDamageMultOfConeDamage": [
+      1.8,
+      1.8,
+      20,
+      20
+     ],
+     "Trait_PercentHealthTransform": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "Trait_ReviveTime": [
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ],
+     "Trait_MaxManaReduction": [
+      45,
+      45,
+      45,
+      45
+     ],
+     "Trait_LineDamagePercentArmorMR_Level1": [
+      0.7,
+      0.7,
+      0.7,
+      0.7
+     ],
+     "Trait_LineDamagePercentArmorMR_Level2": [
+      1.05,
+      1.05,
+      1.05,
+      1.05
+     ],
+     "Trait_LineDamagePercentArmorMR_Level3": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "SlamSingleTargetDamageMultOfConeDamage": [
+      1.2,
+      1.2,
+      20,
+      20
+     ]
+    }
+   }
+  },
+  {
+   "name": "Taliyah",
+   "apiName": "DA_Taliyah19",
+   "cost": 5,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 950,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.8,
+    "armor": 50,
+    "mr": 50,
+    "mana": 40,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Crowd Surfing",
+    "desc": "Throw  rocks at the target, each dealing [SmallSpellDamageAP] magic damage.\n\nEvery rd cast, quickly reposition and surf in a line instead. Enemies hit take [SpellDamageAP] + [PercentMaxHPDamageAP] max Health magic damage and are briefly knocked up.",
+    "values": {
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "KnockupDuration": [
+      0.5,
+      0.5,
+      10,
+      99
+     ],
+     "SpellDamageAP": [
+      160,
+      240,
+      2000,
+      9999
+     ],
+     "PercentMaxHPDamageAP": [
+      0.03,
+      0.04,
+      0.5,
+      0.5
+     ],
+     "ChanceChest": [
+      0,
+      0,
+      1,
+      0.45
+     ],
+     "MaxGoldChest": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "MinGoldChest": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "ChanceComponent": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "PercentTreasurePerHit": [
+      0,
+      0,
+      1.5,
+      1.5
+     ],
+     "PercentJunkPerHit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ChanceCoin": [
+      0,
+      0,
+      0.75,
+      1
+     ],
+     "SmallSpellDamageAP": [
+      200,
+      300,
+      2000,
+      999
+     ],
+     "SmallSpellNumRocks": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "WaveEveryNthCast": [
+      3,
+      3,
+      1,
+      1
+     ],
+     "ComponentCooldown": [
+      5,
+      5,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "name": "Teemo",
+   "apiName": "DA_Teemo19",
+   "cost": 5,
+   "role": "DA_Role_MagicCaster",
+   "stats": {
+    "hp": 900,
+    "adByStar": [
+     55,
+     82.5,
+     123.75,
+     185.625
+    ],
+    "attackSpeed": 0.8,
+    "armor": 45,
+    "mr": 45,
+    "mana": 100,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Going Viral",
+    "desc": "Passive: Attacks apply Viral, dealing [ViralDamage] magic damage over  seconds. Infected enemies become zombies on death, seeking out unaffected enemies and exploding, dealing [ZombieExplosionDamage] damage to adjacent enemies and applying Viral.\n\nActive: Launch a mushroom that applies Viral to enemies in a 3 hex radius and deals [CastDamage] magic damage, reduced by  per hex away from the center.",
+    "values": {
+     "AutoAttackDamage": [
+      55,
+      82.5,
+      123.75,
+      185.625
+     ],
+     "ViralDuration": [
+      15,
+      15,
+      15,
+      15
+     ],
+     "ZombieExplosionDamage": [
+      70,
+      105,
+      800,
+      1360
+     ],
+     "PercentReductionFromCenter": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "CastDamage": [
+      460,
+      725,
+      13337,
+      33337
+     ],
+     "ViralDamage": [
+      85,
+      130,
+      1337,
+      31337
+     ],
+     "DOTTickRate": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "AbilityCenterHexRange": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "name": "Twisted Fate",
+   "apiName": "DA_TwistedFate19",
+   "cost": 5,
+   "role": "DA_Role_MagicMarksman",
+   "stats": {
+    "hp": 900,
+    "adByStar": [
+     30,
+     45,
+     67.5,
+     90
+    ],
+    "attackSpeed": 0.8,
+    "armor": 45,
+    "mr": 45,
+    "mana": 50,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Wildcard Cortado",
+    "desc": "Passive: At Combat Start, draw a card for each champion in the shop. If your shop has refreshed this round, gain loot based on the cards drawn!\n\n1 or 2 of a Kind:  Gold\n3 of a Kind: Random champion\n4 of a Kind: Mystery Box\n5 of a Kind: Royale Mystery Box!\n\nActive: The next 5 attacks gain  Attack Speed and are replaced with cards that deal [PrimaryTargetDamage] magic damage to the target and [APDamage] magic damage to 2 nearby enemies.",
+    "values": {
+     "1MatchGold": [
+      1,
+      1,
+      100,
+      100
+     ],
+     "2MatchGold": [
+      1,
+      1,
+      100,
+      100
+     ],
+     "APDamage": [
+      30,
+      45,
+      1000,
+      2500
+     ],
+     "AttackSpeed": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "AutoAttackDamage": [
+      30,
+      45,
+      67.5,
+      90
+     ],
+     "BurnPercent": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "Duration": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "LootChance": [
+      0.1,
+      0.2,
+      1,
+      1
+     ],
+     "ManaGrant": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "PercentDamagePerCost": [
+      0.18,
+      0.18,
+      0.18,
+      0.18
+     ],
+     "PrimaryTargetDamage": [
+      125,
+      190,
+      2000,
+      5000
+     ],
+     "SecondaryOnHitEffectiveness": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "TraitAttackSpeed": [
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ],
+     "UniqueTrait_MaxHealthDamage": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "WoundPercent": [
+      33,
+      33,
+      33,
+      33
+     ],
+     "3Star5CostDamage": [
+      100,
+      150,
+      2000,
+      5000
+     ]
+    }
+   }
+  },
+  {
+   "name": "Vi",
+   "apiName": "DA_Vi19",
+   "cost": 5,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 1200,
+    "adByStar": [
+     80,
+     120,
+     180,
+     240
+    ],
+    "attackSpeed": 0.9,
+    "armor": 65,
+    "mr": 65,
+    "mana": 50,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Drop the Beatdown",
+    "desc": "Summon 2 giant hologram fists. Gain [ShieldAmountAP] Shield for  seconds and grant [AllyShieldPercentAP] Shield to  nearby allies. Slam the target  times, each dealing [ADDamageOnTarget] physical damage to them and [ADDamageOnOtherUnits] damage to all other enemies within 2 hexes.\n\nEDM Upgrade: Slam one more time and heal  of damage dealt by this ability.",
+    "values": {
+     "AutoAttackDamage": [
+      80,
+      120,
+      180,
+      240
+     ],
+     "ShieldAmountAP": [
+      300,
+      400,
+      2500,
+      625
+     ],
+     "ADDamageOnTarget": [
+      130,
+      200,
+      8000,
+      1000
+     ],
+     "ShieldDuration": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "NumBonusAlliesForShield": [
+      2,
+      2,
+      10,
+      10
+     ],
+     "BoardSlamsTotal": [
+      5,
+      5,
+      40,
+      40
+     ],
+     "ADDamageOnOtherUnits": [
+      35,
+      55,
+      500,
+      680
+     ],
+     "EDMUpgradeHealPercent": [
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ],
+     "EDMExtraSlams": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "NumStrikesForSimulatedAuto": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "AllyShieldPercentAP": [
+      125,
+      165,
+      215,
+      315
+     ]
+    }
+   }
+  },
+  {
+   "name": "Vladimir",
+   "apiName": "DA_Vladimir19",
+   "cost": 5,
+   "role": "DA_Role_MagicFighter",
+   "stats": {
+    "hp": 1150,
+    "adByStar": [
+     40,
+     60,
+     90,
+     120
+    ],
+    "attackSpeed": 0.75,
+    "armor": 60,
+    "mr": 60,
+    "mana": 40,
+    "startMana": 0,
+    "range": 2,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "The Opera Phantom",
+    "desc": "Passive: Gain  Omnivamp. Debuffed enemies are Captivated.\n\nActive: Deal [APDamage] magic damage to the  nearest enemies and Captivate them for  seconds. \n\nEvery th cast, drop a chandelier on the board. It deals [ChandelierDamage] magic damage to all enemies, reduced by  per hex they are away from the epicenter.\n\nDebuffs: Burn, Wound, Shred, Sunder, Mana Reave, Weaken, Slow, Vunerable",
+    "values": {
+     "AutoAttackDamage": [
+      40,
+      60,
+      90,
+      120
+     ],
+     "CaptivateDuration": [
+      60,
+      60,
+      60,
+      60
+     ],
+     "APDamage": [
+      110,
+      165,
+      1500,
+      2000
+     ],
+     "NumCastsForChandelier": [
+      5,
+      5,
+      1,
+      1
+     ],
+     "ShredPercent": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "ChandelierDamage": [
+      400,
+      640,
+      9999,
+      9999
+     ],
+     "DamageReductionPerHexFromCenter": [
+      0.1,
+      0.1,
+      0.1,
+      0.1
+     ],
+     "DamageMinimumPercent": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+     ],
+     "NumEnemiesMainCast": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "PassiveOmnivamp": [
+      0.3,
+      0.3,
+      1,
+      1
+     ],
+     "3StarDamageAmpNerf": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "CaptivateSpellDuration": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "name": "Zeri",
+   "apiName": "DA_Zeri19",
+   "cost": 5,
+   "role": "DA_Role_AttackCaster",
+   "stats": {
+    "hp": 900,
+    "adByStar": [
+     60,
+     90,
+     135,
+     202.5
+    ],
+    "attackSpeed": 0.8,
+    "armor": 45,
+    "mr": 45,
+    "mana": 150,
+    "startMana": 0,
+    "range": 4,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Lasers After Midnight",
+    "desc": "Quickly dash around the arena, aiming  lasers at the current target. Lasers fire in rapid succession, each dealing [LaserDamageAP + LaserDamageAD] physical damage to enemies hit and ignoring  of their Armor.",
+    "values": {
+     "AutoAttackDamage": [
+      60,
+      90,
+      135,
+      202.5
+     ],
+     "LaserDamageAP": [
+      30,
+      45,
+      500,
+      850
+     ],
+     "LaserDamageAD": [
+      125,
+      190,
+      1000,
+      9999
+     ],
+     "NumLasers": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "BonusTankDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "BonusFighterDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "UniqueTraitHealthThreshold": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ArmorPen": [
+      0.35,
+      0.35,
+      0.35,
+      0.35
+     ],
+     "UniqueTraitADSteal": [
+      0.08,
+      0.08,
+      0.08,
+      0.08
+     ],
+     "SimulateAutoEveryXLasers": [
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Baron Nashor",
+   "apiName": "DA_BaronNashor19",
+   "cost": 7,
+   "role": "DA_Role_AttackFighter",
+   "stats": {
+    "hp": 2500,
+    "adByStar": [
+     140,
+     210,
+     315,
+     535.5
+    ],
+    "attackSpeed": 0.55,
+    "armor": 80,
+    "mr": 80,
+    "mana": 120,
+    "startMana": 80,
+    "range": 2,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Assemble the Ensemble",
+    "desc": "Summon an 8-man orchestra and a Riff Herald, knocking up all enemies for  seconds. Deal [ADDamage] physical damage and [APDamage] magic damage split among all enemies.\n\nEach minion attacks  times, with each attack dealing [ADDamagePerSummonAttack] physical damage.",
+    "values": {
+     "AutoAttackDamage": [
+      140,
+      210,
+      315,
+      535.5
+     ],
+     "NumEnemiesToTarget": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "APDamage": [
+      650,
+      1000,
+      3000,
+      3000
+     ],
+     "ADDamage": [
+      550,
+      825,
+      2475,
+      2475
+     ],
+     "ADDamagePerSummonAttack": [
+      35,
+      55,
+      250,
+      250
+     ],
+     "NumAttacksPerSummon": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "UniqueTrait_StatSteal": [
+      0.05,
+      0.05,
+      0.3,
+      0.3
+     ],
+     "BenchPercentScaleDecrease": [
+      0.9,
+      0.9,
+      0.9,
+      0.9
+     ],
+     "KnockupDuration": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "name": "Rakan",
+   "apiName": "DA_Rakan19",
+   "cost": 7,
+   "role": "DA_Role_MagicAssassin",
+   "stats": {
+    "hp": 1450,
+    "adByStar": [
+     65,
+     97.5,
+     195
+    ],
+    "attackSpeed": 0.9,
+    "armor": 80,
+    "mr": 80,
+    "mana": 55,
+    "startMana": 0,
+    "range": 2,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Fly like a Peacock",
+    "desc": "Dash to a nearby group of enemies, then fling  feathers split amongst enemies within 1 hex, each dealing [APDamage] magic damage.\n\nThe main Rakan hits enemies within 2 hexes and briefly knocks up them up.",
+    "values": {
+     "AutoAttackDamage": [
+      65,
+      97.5,
+      97.5,
+      195
+     ],
+     "NumFeathers": [
+      8,
+      8,
+      32,
+      32
+     ],
+     "APDamage": [
+      125,
+      210,
+      2400,
+      6000
+     ],
+     "NumRepeatsBase": [
+      0,
+      0,
+      99,
+      99
+     ],
+     "NumRepeatsPerKill": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "KnockupDuration": [
+      0.75,
+      0.75,
+      0.75,
+      0.75
+     ],
+     "CloneHealthMulitiplier": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "CloneDamageMultiplier": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "NumClones": [
+      2,
+      2,
+      9,
+      9
+     ]
+    }
+   }
+  },
+  {
+   "name": "Smeech",
+   "apiName": "DA_Smeech19",
+   "cost": 7,
+   "role": "DA_Role_AttackSpecialist_Time",
+   "stats": {
+    "hp": 1300,
+    "adByStar": [
+     70,
+     105,
+     157.5,
+     236.25
+    ],
+    "attackSpeed": 0.9,
+    "armor": 65,
+    "mr": 65,
+    "mana": 4,
+    "startMana": 0,
+    "range": 1,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "Upswing",
+    "desc": "Passive: Gain between  and  Beats per attack. Every  seconds, cast.\n\nActive: Gain [ShieldAP] Shield for  seconds and deal [AoEDamageAD] physical damage to all enemies within 2 hexes. Then strike the current target  times, each dealing [BaseDamagePerStrike] physical damage + [DamagePerBeat] per Beat.\n\nAfter unleashing [BaseBeatReq] Beats, gain an emblem of a trait you don't have active and increase the number of Beats required.\n\n(Unleashed Beats: /)",
+    "values": {
+     "AutoAttackDamage": [
+      70,
+      105,
+      157.5,
+      236.25
+     ],
+     "BaseBeatReq": [
+      15,
+      15,
+      15,
+      15
+     ],
+     "ResourcePerSecond": [
+      1,
+      1,
+      4,
+      4
+     ],
+     "BeatGainMax": [
+      4,
+      4,
+      10,
+      10
+     ],
+     "BeatGainMin": [
+      1,
+      1,
+      4,
+      4
+     ],
+     "DamagePerBeat": [
+      10,
+      15,
+      350,
+      500
+     ],
+     "PassiveDuration": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "MaxStrikes": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "BaseDamagePerStrike": [
+      215,
+      330,
+      2600,
+      3400
+     ],
+     "MinStrikes": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "ShieldDuration": [
+      3,
+      3,
+      10,
+      10
+     ],
+     "ShieldAP": [
+      250,
+      325,
+      40000,
+      40000
+     ],
+     "AoEDamageAD": [
+      225,
+      350,
+      6600,
+      6600
+     ],
+     "SpecialEnemyDamage": [
+      7000,
+      7000,
+      7000,
+      10000
+     ],
+     "SpecialDamageDuration": [
+      1000000,
+      1000000,
+      1000000,
+      1000000
+     ],
+     "SpecialDamageInterval": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ],
+     "EmblemTailoringAmount": [
+      2,
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Sona",
+   "apiName": "DA_Sona19",
+   "cost": 7,
+   "role": "DA_Role_MagicSpecialist",
+   "stats": {
+    "adByStar": [
+     0,
+     0
+    ],
+    "attackSpeed": 0.8,
+    "armor": 50,
+    "mr": 50,
+    "mana": 240,
+    "startMana": 0,
+    "range": 10,
+    "critChance": 0.25,
+    "critMultiplier": 1.4
+   },
+   "ability": {
+    "name": "feat. Sona",
+    "desc": "Passive: Cannot attack, instead every  seconds, gain [ManaPerPassiveTick] Mana, deal [PassiveDamage] magic damage to the  nearest enemies, and  allies gain [PassiveShield] Shield for  seconds. Sona is Unstoppable.\n\nActive: Unleash a sonic wave across the battlefield, dealing [ActiveDamage] magic damage split between all enemies and Stunning them for  seconds. Allies gain [ActiveShield] Shield split amongst allies for  seconds.",
+    "values": {
+     "AutoAttackDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "PassiveShield": [
+      40,
+      65,
+      9999,
+      9999
+     ],
+     "PassiveAS": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "PassiveNumAllies": [
+      2,
+      2,
+      5,
+      5
+     ],
+     "KDA_ManaRegen": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "IonicSpark_AttackSpeed": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "Heartsteel_ADAP": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "Pentakill_Health": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "TrueDamage_PercentTrueDamage": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "PassiveCadence": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "ResourceStartCast": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "PassiveDuration": [
+      3,
+      3,
+      10,
+      10
+     ],
+     "ActiveDamage": [
+      1750,
+      2750,
+      9999999,
+      9999999
+     ],
+     "ActiveStunDuration": [
+      2,
+      2,
+      30,
+      30
+     ],
+     "StatConversionMult": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "ManaRegenConversionMult": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ManaConversionMult": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ManaPerAttackConversionMult": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "ManaPerPassiveTick": [
+      30,
+      30,
+      100,
+      100
+     ],
+     "HeartsteelManaRegen": [
+      2,
+      2,
+      30,
+      30
+     ],
+     "HeartsteelAdditionalPassiveAllies": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "HeartsteelAdditionalPassiveEffectiveness": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "PassiveNumEnemies": [
+      3,
+      3,
+      10,
+      10
+     ],
+     "ActiveShield": [
+      300,
+      650,
+      99999,
+      99999
+     ],
+     "PassiveDamage": [
+      120,
+      180,
+      1000,
+      1000
+     ],
+     "ActiveShieldDuration": [
+      5,
+      5,
+      10,
+      10
+     ],
+     "KDA_ManaPerPassiveTickReduction": [
+      8,
+      8,
+      8,
+      8
+     ]
+    }
+   }
+  }
+ ],
+ "roles": {
+  "DA_Role_AttackAssassin": "Attacks grant 10 Mana. / Take 15% less damage from all enemies except the current target.",
+  "DA_Role_HybridAssassin": "Attacks grant 10 Mana. / Take 15% less damage from all enemies except the current target.",
+  "DA_Role_MagicAssassin": "Attacks grant 10 Mana. / Take 15% less damage from all enemies except the current target.",
+  "DA_Role_AttackCaster": "Attacks grant 7 Mana. / Gain 2 Mana Regen.",
+  "DA_Role_HybridCaster": "Attacks grant 7 Mana. / Gain 2 Mana Regen.",
+  "DA_Role_MagicCaster": "Attacks grant 7 Mana. / Gain 2 Mana Regen.",
+  "DA_Role_AttackFighter": "Attacks grant 10 Mana. / Gain 5-30% Attack Speed (based on Stage).",
+  "DA_Role_HybridFighter": "Attacks grant 10 Mana. / Gain 5-30% Attack Speed (based on Stage).",
+  "DA_Role_MagicFighter": "Attacks grant 10 Mana. / Gain 5-30% Attack Speed (based on Stage).",
+  "DA_Role_AttackMarksman": "Attacks grant 10 Mana.",
+  "DA_Role_HybridMarksman": "Attacks grant 10 Mana.",
+  "DA_Role_MagicMarksman": "Attacks grant 10 Mana.",
+  "DA_Role_AttackSpecialist_Ammo": "Specialists generate resources in a unique way.",
+  "DA_Role_HybridSpecialist_Ammo": "Specialists generate resources in a unique way.",
+  "DA_Role_MagicSpecialist_Ammo": "Specialists generate resources in a unique way.",
+  "DA_Role_AttackSpecialist": "Specialists generate resources in a unique way.",
+  "DA_Role_HybridSpecialist": "Specialists generate resources in a unique way.",
+  "DA_Role_MagicSpecialist": "Specialists generate resources in a unique way.",
+  "DA_Role_AttackTank_Manaless": "Does not gain Mana. / More likely to be targeted.",
+  "DA_Role_MagicTank_Manaless": "Does not gain Mana. / More likely to be targeted.",
+  "DA_Role_AttackSpecialist_Rage": "Specialists generate resources in a unique way.",
+  "DA_Role_HybridSpecialist_Rage": "Specialists generate resources in a unique way.",
+  "DA_Role_MagicSpecialist_Rage": "Specialists generate resources in a unique way.",
+  "DA_Role_AttackSpecialist_Time": "Specialists generate resources in a unique way.",
+  "DA_Role_HybridSpecialist_Time": "Specialists generate resources in a unique way.",
+  "DA_Role_MagicSpecialist_Time": "Specialists generate resources in a unique way.",
+  "DA_Role_AttackTank": "Attacks grant 5 Mana. / Gain Mana from taking damage. / More likely to be targeted.",
+  "DA_Role_HybridTank": "Attacks grant 5 Mana. / Gain Mana from taking damage. / More likely to be targeted.",
+  "DA_Role_MagicTank": "Attacks grant 5 Mana. / Gain Mana from taking damage. / More likely to be targeted.",
+  "DA_MysticalInstrumentRole": "Collect all 5 Mystical Instruments to unlock Baron Nashor!"
+ },
+ "components": {
+  "B.F. Sword": {
+   "AD%": 0.1
+  },
+  "Chain Vest": {
+   "Armor": 20
+  },
+  "Giant's Belt": {
+   "Health": 150
+  },
+  "Needlessly Large Rod": {
+   "AP": 0.1
+  },
+  "Negatron Cloak": {
+   "MR": 20
+  },
+  "Recurve Bow": {
+   "AS": 1.1
+  },
+  "Sparring Gloves": {
+   "CritChance": 0.2
+  },
+  "Tear Of The Goddess": {
+   "ManaRegen": 1
+  }
+ }
+}
