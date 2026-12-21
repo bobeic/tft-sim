@@ -4,7 +4,7 @@
  */
 import { hexDistance } from './hex';
 import type { Rng } from './rng';
-import type { DamageType, Fighter, FightOptions } from './types';
+import type { DamageType, Fighter, FightOptions, TimedBuff } from './types';
 
 /** Assumed engine constants. Riot does not publish these; see docs/decisions/0001-battle-simulator.md. */
 export const RULES = {
@@ -40,6 +40,18 @@ export interface Ctx {
   /** Called before a death; returning true prevents it (Olaf's revive). */
   beforeDeathHooks: ((f: Fighter, killer: Fighter | null, ctx: Ctx) => boolean)[];
   onKillHooks: ((killer: Fighter | null, victim: Fighter, ctx: Ctx) => void)[];
+  /** Delayed and repeating effects (damage over time, delayed hits), run at the start of a tick. */
+  timers: { at: number; fn: () => void }[];
+}
+
+/** Runs `fn` after `delay` seconds. */
+export function later(ctx: Ctx, delay: number, fn: () => void): void {
+  ctx.timers.push({ at: ctx.t + delay, fn });
+}
+
+/** Runs `fn` `times` times, every `interval` seconds, starting one interval from now. */
+export function every(ctx: Ctx, interval: number, times: number, fn: (i: number) => void): void {
+  for (let i = 0; i < times; i++) later(ctx, interval * (i + 1), () => fn(i));
 }
 
 export function say(ctx: Ctx, text: string): void {
@@ -55,7 +67,7 @@ export function value(f: Fighter, row: string): number {
   return f.data.ability.values[row]?.[f.star - 1] ?? 0;
 }
 
-function buffTotal(f: Fighter, stat: 'attackSpeed' | 'damageAmp' | 'weaken', t: number): number {
+function buffTotal(f: Fighter, stat: TimedBuff['stat'], t: number): number {
   let sum = 0;
   for (const b of f.buffs) {
     if (b.stat !== stat || t < b.from || t >= b.until) continue;
@@ -74,8 +86,10 @@ export function damageAmp(f: Fighter, t: number): number {
 }
 
 /** Extra durability from traits that scale with missing health (Juggernaut) lives in state. */
-function durability(f: Fighter): number {
-  return Math.min(0.9, f.durability + (f.state.jugMin ?? 0) + ((f.state.jugMax ?? 0) - (f.state.jugMin ?? 0)) * (1 - f.hp / f.maxHp));
+function durability(f: Fighter, t: number): number {
+  const jug = (f.state.jugMin ?? 0) + ((f.state.jugMax ?? 0) - (f.state.jugMin ?? 0)) * (1 - f.hp / f.maxHp);
+  const shroud = (f.state.untargetableUntil ?? 0) > t ? (f.state.untargetableDurability ?? 0) : 0;
+  return Math.min(0.9, f.durability + jug + shroud);
 }
 
 function omnivamp(f: Fighter): number {
@@ -83,8 +97,14 @@ function omnivamp(f: Fighter): number {
   return f.omnivamp + (f.state.slayerVamp ?? 0) * (1 + (1 - f.hp / f.maxHp));
 }
 
-export function enemiesOf(f: Fighter, ctx: Ctx): Fighter[] {
-  return ctx.fighters.filter((o) => o.alive && o.team !== f.team && (o.state.untargetableUntil ?? 0) <= ctx.t);
+/**
+ * Living enemies. By default only those that can be targeted; pass `includeUntargetable` for area
+ * effects, which still hit untargetable units (Evelynn while enshrouded).
+ */
+export function enemiesOf(f: Fighter, ctx: Ctx, includeUntargetable = false): Fighter[] {
+  return ctx.fighters.filter(
+    (o) => o.alive && o.team !== f.team && (includeUntargetable || (o.state.untargetableUntil ?? 0) <= ctx.t),
+  );
 }
 
 export function alliesOf(f: Fighter, ctx: Ctx, includeSelf = true): Fighter[] {
@@ -97,7 +117,7 @@ export function dist(a: Fighter, b: Fighter): number {
 
 /** Living enemies within `radius` hexes of a unit (radius 1 = adjacent). */
 export function enemiesNear(center: Fighter, of: Fighter, radius: number, ctx: Ctx): Fighter[] {
-  return enemiesOf(of, ctx).filter((e) => e !== center && dist(e, center) <= radius);
+  return enemiesOf(of, ctx, true).filter((e) => e !== center && dist(e, center) <= radius);
 }
 
 export function byId(ctx: Ctx, id: number | null): Fighter | undefined {
@@ -109,9 +129,11 @@ export function addMana(f: Fighter, amount: number, ctx: Ctx): void {
   f.mana = Math.min(f.maxMana, f.mana + amount);
 }
 
-export function heal(src: Fighter, tgt: Fighter, amount: number): void {
+/** Heals `tgt`, reduced by Wound. */
+export function heal(src: Fighter, tgt: Fighter, amount: number, ctx: Ctx): void {
   if (!tgt.alive || amount <= 0) return;
-  const healed = Math.min(amount, tgt.maxHp - tgt.hp);
+  const wound = Math.min(1, buffTotal(tgt, 'wound', ctx.t));
+  const healed = Math.min(amount * (1 - wound), tgt.maxHp - tgt.hp);
   tgt.hp += healed;
   src.stats.healing += healed;
 }
@@ -133,6 +155,10 @@ export function addMaxHp(f: Fighter, amount: number): void {
 export interface DamageOptions {
   isAttack?: boolean;
   canCrit?: boolean;
+  /** Share of the target's MR to ignore (Evelynn). */
+  mrIgnore?: number;
+  /** Set for follow-up damage (True Damage bonus) so hooks don't trigger on it again. */
+  secondary?: boolean;
 }
 
 /**
@@ -142,12 +168,23 @@ export interface DamageOptions {
 export function dealDamage(src: Fighter, tgt: Fighter, raw: number, type: DamageType, ctx: Ctx, o: DamageOptions = {}): number {
   if (!tgt.alive || raw <= 0) return 0;
   let dmg = raw;
-  if (o.canCrit && ctx.rng.next() < src.critChance) dmg *= src.critMultiplier;
+  const crit = o.canCrit === true && ctx.rng.next() < src.critChance;
+  if (crit) dmg *= src.critMultiplier;
+  if (o.isAttack) src.state.lastCrit = crit ? 1 : 0;
   dmg *= Math.max(0, 1 + damageAmp(src, ctx.t));
   const pre = dmg;
-  if (type === 'physical') dmg *= 100 / (100 + Math.max(0, tgt.armor));
-  else if (type === 'magic') dmg *= 100 / (100 + Math.max(0, tgt.mr));
-  if (type !== 'true') dmg *= 1 - durability(tgt);
+  if (type === 'physical') {
+    const armor = tgt.armor * (1 - Math.min(1, buffTotal(tgt, 'sunder', ctx.t)));
+    dmg *= 100 / (100 + Math.max(0, armor));
+  } else if (type === 'magic') {
+    const mr = tgt.mr * (1 - Math.min(1, buffTotal(tgt, 'shred', ctx.t))) * (1 - (o.mrIgnore ?? 0));
+    dmg *= 100 / (100 + Math.max(0, mr));
+  }
+  if (type !== 'true') dmg *= 1 - durability(tgt, ctx.t);
+  // Classical: enemies Captivated by a Classical team deal less damage.
+  if ((src.state.captivatedUntil ?? 0) > ctx.t) dmg *= 1 - (src.state.captivateReduction ?? 0);
+  // Assassins take 15% less damage from anyone but their current target.
+  if ((tgt.data.role ?? '').includes('Assassin') && tgt.targetId !== src.id) dmg *= 0.85;
   dmg = Math.max(0, dmg - tgt.flatReduction);
 
   if (tgt.gainsManaFromDamage) {
@@ -168,8 +205,8 @@ export function dealDamage(src: Fighter, tgt: Fighter, raw: number, type: Damage
   tgt.stats.damageTaken += dmg;
 
   const vamp = omnivamp(src);
-  if (vamp > 0) heal(src, src, dmg * vamp);
-  for (const hook of ctx.onDamageHooks) hook(src, tgt, dmg, ctx);
+  if (vamp > 0) heal(src, src, dmg * vamp, ctx);
+  if (!o.secondary) for (const hook of ctx.onDamageHooks) hook(src, tgt, dmg, ctx);
   if (tgt.hp <= 0) kill(tgt, src, ctx);
   return dealt;
 }
@@ -181,6 +218,29 @@ export function kill(f: Fighter, killer: Fighter | null, ctx: Ctx): void {
   f.hp = 0;
   say(ctx, `${label(f)} dies`);
   for (const hook of ctx.onKillHooks) hook(killer, f, ctx);
+}
+
+/**
+ * Captivates an enemy (Classical). While Captivated, it deals less damage if the Captivating side
+ * has Classical active: 10% at tier 1 and above.
+ */
+export function captivate(by: Fighter, tgt: Fighter, seconds: number, ctx: Ctx): void {
+  if (!tgt.alive) return;
+  tgt.state.captivatedUntil = Math.max(tgt.state.captivatedUntil ?? 0, ctx.t + seconds);
+  tgt.state.captivateReduction = (ctx.traits[by.team].get('Classical') ?? 0) >= 2 ? 0.1 : 0;
+}
+
+/** Makes nearby enemies switch target to `f`. */
+export function taunt(f: Fighter, radius: number, ctx: Ctx): void {
+  for (const e of enemiesNear(f, f, radius, ctx)) {
+    e.targetId = f.id;
+    e.state.inRangeOf = -1;
+  }
+}
+
+/** Total damage left in a unit's shields right now. */
+export function shieldTotal(f: Fighter, t: number): number {
+  return f.shields.reduce((sum, s) => sum + (s.until > t ? s.amount : 0), 0);
 }
 
 export function stun(tgt: Fighter, seconds: number, ctx: Ctx): void {

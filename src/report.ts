@@ -6,7 +6,6 @@ import { loadSetData } from './set';
 import { loadCombatData } from './data';
 import { makeSimData, type SimData } from './engine';
 import { carryStudy, type CarryRow, marginOfError, traitStudy } from './experiments';
-import { hasCustomKit } from './kits';
 import { MODELLED_TRAITS } from './traits';
 import type { Component, Star } from './types';
 
@@ -75,7 +74,6 @@ export function earlyGameReport(rawSet: unknown, rawCombat: unknown, o: ReportOp
   const moe = marginOfError(0.5, o.fights);
 
   const pick = (rows: CarryRow[], names: string[]) => rows.filter((r) => names.includes(r.name));
-  const uncoded = game.units.filter((u) => u.cost <= 2 && !hasCustomKit(u.name)).map((u) => u.name);
 
   return `# Set 19 early game: which 2★ 1-cost wins fights?
 
@@ -120,7 +118,8 @@ ${traits.map((t) => `| ${t.trait} | ${t.units.join(' + ')} | ${pct(t.winRateOn)}
 ## What is and isn't modelled
 
 - **Coded by hand:** every 1-cost ability. Traits with combat effects at the breakpoints an early board reaches: ${[...MODELLED_TRAITS].sort().join(', ')}.
-- **Not yet:** other 2-cost to 5-cost abilities use a rough stand-in (one hit from the first damage value), so they are left out of these tests: ${uncoded.join(', ')}. Full items, augments, Heartsteel Bias choices, Classical Captivate effects, Kayn's Shadow Assassin form and Pentakill ghouls are not modelled. Economy parts of traits (Hype, Bling, gifts) are out of scope for a fight simulator.
+- **This report uses 1-costs only** (partners and enemies), so it reflects early stage 2. For 2- and 3-costs and stage 3, see \`set19-unit-power.md\`.
+- **Not yet:** full items, augments, Heartsteel Bias choices, Kayn's Shadow Assassin form and Pentakill ghouls are not modelled. Economy parts of traits (Hype, Bling, gifts) are out of scope for a fight simulator.
 - **Assumed engine rules** (Riot doesn't publish these): tanks gain mana from damage taken as 1% of pre-mitigation plus 3% of post-mitigation damage (max 42.5 per hit); 1 s mana lock and 0.5 s cast time; one hex every 0.36 s; 2★ = 1.8× health; Fighter attack speed +10% at stage 2. Targeting is nearest enemy, with no line-of-path for projectiles.
 ${issues.length > 0 ? `- **Left out (missing numbers in the data export):** ${issues.join('; ')}.\n` : ''}
 Source: ${combat.source}.

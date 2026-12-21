@@ -70,7 +70,8 @@ export interface Shield {
 
 /** A timed stat change, e.g. a slow or a decaying attack speed buff. */
 export interface TimedBuff {
-  stat: 'attackSpeed' | 'damageAmp' | 'weaken';
+  /** weaken lowers damage amp, wound lowers healing received, shred lowers MR, sunder lowers armor. */
+  stat: 'attackSpeed' | 'damageAmp' | 'weaken' | 'wound' | 'shred' | 'sunder';
   amount: number;
   from: number;
   until: number;
@@ -133,6 +134,8 @@ export interface Fighter {
   nextMoveAt: number;
   targetId: number | null;
   attackCount: number;
+  /** Number of item components held (Hitmaker's Big Shot goes to the unit with the most). */
+  itemCount: number;
   /** Free-form per-unit state for abilities and traits. */
   state: Record<string, number>;
   stats: FighterStats;

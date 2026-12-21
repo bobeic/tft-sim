@@ -6,7 +6,7 @@
 import {
   addMaxHp,
   alliesOf,
-  type Ctx,
+  captivate,
   dealDamage,
   dist,
   enemiesNear,
@@ -19,48 +19,17 @@ import {
   stun,
   value,
 } from './combat';
+import { encore, farthestEnemy, type Kit, nearestEnemyTo } from './kitUtils';
+import { HIGHER_COST_KITS } from './kits23';
 import type { Fighter } from './types';
 
-export interface Kit {
-  /** Runs once when the fight starts, after traits. */
-  onStart?(f: Fighter, ctx: Ctx): void;
-  /** Replaces a normal attack when it returns true (Gnar's rock). */
-  replaceAttack?(f: Fighter, target: Fighter, ctx: Ctx): boolean;
-  /** Runs after each attack lands. */
-  onAttack?(f: Fighter, target: Fighter, ctx: Ctx): void;
-  /** The active ability. */
-  cast?(f: Fighter, target: Fighter, ctx: Ctx): void;
-  /** Runs every tick while alive. */
-  onTick?(f: Fighter, ctx: Ctx): void;
-  /** Called before this unit dies; return true to stay alive. */
-  beforeDeath?(f: Fighter, ctx: Ctx): boolean;
-}
-
-/** Extra copies of projectile abilities from Encore: effectiveness of the extra copy, or 0. */
-function encore(f: Fighter): number {
-  return f.state.encore ?? 0;
-}
-
-/** The living enemy farthest from `f`. */
-function farthestEnemy(f: Fighter, ctx: Ctx): Fighter | undefined {
-  let best: Fighter | undefined;
-  for (const e of enemiesOf(f, ctx)) if (!best || dist(f, e) > dist(f, best)) best = e;
-  return best;
-}
-
-function nearestEnemyTo(center: Fighter, of: Fighter, ctx: Ctx): Fighter | undefined {
-  let best: Fighter | undefined;
-  for (const e of enemiesOf(of, ctx)) if (e !== center && (!best || dist(center, e) < dist(center, best))) best = e;
-  return best;
-}
-
-const KITS: Record<string, Kit> = {
+const ONE_COST_KITS: Record<string, Kit> = {
   Elise: {
     cast(f, _target, ctx) {
       if (!f.state.spider) {
         f.state.spider = 1;
         addMaxHp(f, value(f, 'BonusHealth') * f.ap);
-      } else heal(f, f, value(f, 'HealAmount') * f.ap);
+      } else heal(f, f, value(f, 'HealAmount') * f.ap, ctx);
       // Webbing goes to the enemy that has dealt the most damage this fight.
       const enemies = enemiesOf(f, ctx);
       const victim = enemies.reduce<Fighter | undefined>(
@@ -88,10 +57,10 @@ const KITS: Record<string, Kit> = {
     cast(f, target, ctx) {
       for (const e of enemiesNear(f, f, 1, ctx)) {
         dealDamage(f, e, value(f, 'AoEDamageAp') * f.ap, 'magic', ctx);
-        e.state.captivatedUntil = ctx.t + value(f, 'CaptivateDuration');
+        captivate(f, e, value(f, 'CaptivateDuration'), ctx);
       }
       dealDamage(f, target, value(f, 'TargetDamageAP') * f.ap, 'magic', ctx);
-      target.state.captivatedUntil = ctx.t + value(f, 'CaptivateDuration');
+      captivate(f, target, value(f, 'CaptivateDuration'), ctx);
     },
   },
 
@@ -128,13 +97,13 @@ const KITS: Record<string, Kit> = {
     onTick(f, ctx) {
       if (ctx.t >= (f.state.ampUntil ?? 0) || ctx.t < (f.state.nextAmpHeal ?? Infinity)) return;
       f.state.nextAmpHeal = ctx.t + 1;
-      heal(f, f, value(f, 'MaxHealthHeal') * f.maxHp + value(f, 'APHeal') * f.ap);
+      heal(f, f, value(f, 'MaxHealthHeal') * f.maxHp + value(f, 'APHeal') * f.ap, ctx);
     },
   },
 
   Lillia: {
     cast(f, target, ctx) {
-      heal(f, f, value(f, 'HealAmount') * f.ap);
+      heal(f, f, value(f, 'HealAmount') * f.ap, ctx);
       for (const e of [target, ...enemiesNear(target, f, 1, ctx)]) {
         dealDamage(f, e, value(f, 'Damage') * f.ap, 'magic', ctx);
         e.buffs.push({ stat: 'weaken', amount: value(f, 'WeakenPercent') / 100, from: ctx.t, until: ctx.t + value(f, 'WeakenDuration') });
@@ -156,8 +125,8 @@ const KITS: Record<string, Kit> = {
   },
 
   Olaf: {
-    onAttack(f) {
-      heal(f, f, value(f, 'HealPerAutoHP') * f.maxHp + value(f, 'HealPerAutoAP') * f.ap);
+    onAttack(f, _target, ctx) {
+      heal(f, f, value(f, 'HealPerAutoHP') * f.maxHp + value(f, 'HealPerAutoAP') * f.ap, ctx);
     },
     beforeDeath(f, ctx) {
       if (f.state.revived) return false;
@@ -187,7 +156,7 @@ const KITS: Record<string, Kit> = {
       f.hp += extra;
     },
     cast(f, target, ctx) {
-      heal(f, f, value(f, 'HealAmount') * f.ap + value(f, 'HealthScalePercent') * f.maxHp);
+      heal(f, f, value(f, 'HealAmount') * f.ap + value(f, 'HealthScalePercent') * f.maxHp, ctx);
       for (let i = 0; i < 2; i++) dealDamage(f, target, value(f, 'MaxHealthDamage') * f.maxHp, 'physical', ctx);
     },
   },
@@ -275,6 +244,8 @@ export const genericKit: Kit = {
   },
 };
 
+const KITS: Record<string, Kit> = { ...ONE_COST_KITS, ...HIGHER_COST_KITS };
+
 export function kitFor(name: string): Kit {
   return KITS[name] ?? genericKit;
 }
@@ -284,6 +255,8 @@ export function hasCustomKit(name: string): boolean {
 }
 
 /** Units listed here never gain mana: their kit works off attacks or passives. */
+export type { Kit };
+
 export function isManaless(f: Fighter): boolean {
   const role = f.data.role ?? '';
   return role.includes('Manaless') || role.includes('Specialist');

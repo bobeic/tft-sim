@@ -191,3 +191,91 @@ export function traitStudy(o: TraitStudyOptions, sim: SimData): TraitRow[] {
 export function marginOfError(rate: number, n: number): number {
   return n > 0 ? 1.96 * Math.sqrt((rate * (1 - rate)) / n) : 1;
 }
+
+/** What boards look like at a stage: size, how likely each cost is, how often units are 2-star. */
+export interface StageSetup {
+  label: string;
+  size: number;
+  /** Units to draw from, with their cost. */
+  pool: readonly { name: string; cost: number }[];
+  /** Chance a drawn unit has each cost (roughly the shop odds at that level). */
+  costWeights: Readonly<Record<number, number>>;
+  /** Chance a drawn unit of this cost is 2-star. */
+  twoStarChance: Readonly<Record<number, number>>;
+}
+
+/** Draws `n` distinct units by the stage's cost odds and star chances. */
+export function drawUnits(stage: StageSetup, n: number, exclude: ReadonlySet<string>, rng: Rng): { name: string; star: Star }[] {
+  const out: { name: string; star: Star }[] = [];
+  const used = new Set(exclude);
+  const costs = Object.keys(stage.costWeights).map(Number);
+  for (let i = 0; i < n * 20 && out.length < n; i++) {
+    let roll = rng.next() * costs.reduce((s, c) => s + (stage.costWeights[c] ?? 0), 0);
+    let cost = costs[0] ?? 1;
+    for (const c of costs) {
+      roll -= stage.costWeights[c] ?? 0;
+      if (roll <= 0) {
+        cost = c;
+        break;
+      }
+    }
+    const options = stage.pool.filter((u) => u.cost === cost && !used.has(u.name));
+    const pick = options[rng.int(options.length)];
+    if (!pick) continue;
+    used.add(pick.name);
+    out.push({ name: pick.name, star: rng.next() < (stage.twoStarChance[cost] ?? 0) ? 2 : 1 });
+  }
+  return out;
+}
+
+export interface PowerRow {
+  name: string;
+  star: Star;
+  cost: number;
+  winRate: number;
+  damageShare: number;
+  survival: number;
+}
+
+/**
+ * "How strong is this unit at this stage?": the unit plus random partners drawn like a normal board
+ * at that stage, against random enemy boards drawn the same way. 50% means as strong as the
+ * average unit you'd field there; above 50% means stronger.
+ */
+export function powerStudy(
+  candidates: readonly { name: string; star: Star }[],
+  stage: StageSetup,
+  o: { fights: number; seed: number; itemsFor?: (name: string) => Component[]; stageNumber?: number },
+  sim: SimData,
+): PowerRow[] {
+  const rows: PowerRow[] = [];
+  for (const cand of candidates) {
+    let wins = 0;
+    let share = 0;
+    let alive = 0;
+    for (let i = 0; i < o.fights; i++) {
+      const seed = o.seed + i * 7919;
+      const rng = makeRng(seed);
+      const enemy = placeBoard(drawUnits(stage, stage.size, new Set(), rng), sim, rng);
+      const partners = drawUnits(stage, stage.size - 1, new Set([cand.name]), rng);
+      const board = placeBoard([{ ...cand, items: o.itemsFor?.(cand.name) }, ...partners], sim, rng);
+      const r = fight(board, enemy, sim, { seed: seed + 1, stage: o.stageNumber });
+      wins += r.winner === 0 ? 1 : r.winner === null ? 0.5 : 0;
+      const ours = r.fighters.filter((f) => f.team === 0);
+      const total = ours.reduce((s, f) => s + f.stats.damageDealt, 0);
+      const me = ours[0];
+      if (me) {
+        share += total > 0 ? me.stats.damageDealt / total : 0;
+        alive += me.alive ? 1 : 0;
+      }
+    }
+    rows.push({
+      ...cand,
+      cost: stage.pool.find((u) => u.name === cand.name)?.cost ?? 0,
+      winRate: wins / o.fights,
+      damageShare: share / o.fights,
+      survival: alive / o.fights,
+    });
+  }
+  return rows.sort((a, b) => b.winRate - a.winRate);
+}

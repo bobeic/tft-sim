@@ -17,6 +17,7 @@ function ctxFor(fighters: Fighter[]): Ctx {
     onDamageHooks: [],
     beforeDeathHooks: [],
     onKillHooks: [],
+    timers: [],
   };
 }
 
@@ -30,7 +31,7 @@ function dummy(over: Partial<Fighter> = {}): Fighter {
     armor: 0, mr: 0, mana: 0, maxMana: 0, manaPerAttack: 0, manaRegen: 0, gainsManaFromDamage: false,
     range: 1, critChance: 0, critMultiplier: 1.4, durability: 0, flatReduction: 0, damageAmp: 0, omnivamp: 0,
     shields: [], buffs: [], stunnedUntil: 0, busyUntil: 0, manaLockedUntil: 0, nextAttackAt: 0, nextMoveAt: 0,
-    targetId: null, attackCount: 0, state: {},
+    targetId: null, attackCount: 0, itemCount: 0, state: {},
     stats: { damageDealt: 0, damageTaken: 0, healing: 0, shielding: 0, casts: 0 },
     ...over,
   };
@@ -122,7 +123,7 @@ describe('fight', () => {
   });
 
   it('reports active traits that have no combat effect yet', () => {
-    expect(unmodelledTraits(board({ name: 'Elise' }, { name: 'Yunara' }, { name: 'Annie' }), sim)).toEqual(['Ionic Spark']);
+    expect(unmodelledTraits(board({ name: 'Olaf' }, { name: 'Varus' }, { name: 'Camille' }), sim)).toEqual(['Rock']);
     expect(unmodelledTraits(board({ name: 'Katarina' }, { name: 'Kayn' }), sim)).toEqual([]);
   });
 
