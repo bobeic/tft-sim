@@ -171,6 +171,8 @@ export function report(answers: readonly Answer[], normal: readonly StudyGame[],
   for (const s of ['1-Cost Reroll', '2-Cost Reroll', '3-Cost Reroll', '4-Cost Fast 8', 'Fast 9'] as const) group(s, (g) => g.style === s);
   lines.push(
     '',
+    "If a comp's result here disagrees with the tier list, trust the tier list: some champions (Kai'Sa and Draven, for example) come out weaker in simulated fights than they are.",
+    '',
     `- Games last ${f1(mean(normal.map((g) => g.result.rounds)))} rounds on average, and the bots reach level ${f1(mean(rows.filter((p) => p.place <= 2).map((p) => p.level)))} in the top two.`,
     `- Items the guides recommend rank above ${(100 * items.average).toFixed(0)}% of other items for the same champion in the simulator (50% would be chance; ${items.count} item choices).`,
     `- The strength formula picks the winner of fights it hasn't seen ${(100 * rawStrength.accuracy).toFixed(0)}% of the time.`,
