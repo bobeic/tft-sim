@@ -8,5 +8,6 @@ export default defineConfig({
   build: { outDir: '../dist', emptyOutDir: true },
   worker: { format: 'es' },
   // Tests live in src/ and web/; run them from the repo root, not from web/.
-  test: { root: '.' },
+  // Some tests play whole eight-player games, which can pass the usual 5 seconds on a slow machine.
+  test: { root: '.', testTimeout: 60_000 },
 });

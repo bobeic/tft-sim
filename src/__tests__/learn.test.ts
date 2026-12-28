@@ -66,8 +66,7 @@ describe('network', () => {
   });
 });
 
-// These play whole games, which takes longer than Vitest's usual 5 seconds on a slow machine.
-describe('learning from games', { timeout: 60_000 }, () => {
+describe('learning from games', () => {
   it('turns places into scores and back', () => {
     expect([scoreOf(1), scoreOf(8)]).toEqual([1, -1]);
     expect(placeOf(scoreOf(3))).toBeCloseTo(3);
