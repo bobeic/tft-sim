@@ -23,7 +23,7 @@ import {
   sellUnit,
   type Table,
 } from './player';
-import { BENCH_SIZE, MAX_LEVEL, type Round, sellValue } from './rules';
+import { BENCH_SIZE, MAX_LEVEL, REROLL_COST, type Round, sellValue, XP_COST } from './rules';
 import { startsLocked } from './unlocks';
 
 export interface BotRules {
@@ -60,8 +60,10 @@ export interface BotNumbers {
   rollFloor: number;
   /** Level at which a 4-cost comp rolls down. */
   rollLevel: number;
+  /** Level 5 at 2-2, 6 at 2-7 and 7 at 3-5 whatever it does to interest, like the trained AI. */
+  levelEarly: boolean;
 }
-export const USUAL_NUMBERS: BotNumbers = { panicHp: 35, rollFloor: 10, rollLevel: 8 };
+export const USUAL_NUMBERS: BotNumbers = { panicHp: 35, rollFloor: 10, rollLevel: 8, levelEarly: false };
 
 export interface Bot {
   rules: BotRules;
@@ -83,7 +85,14 @@ export interface Brain extends Table {
   guides: readonly Guide[];
   /** How many other players are building this comp (scouting). */
   rivals: (p: Player, title: string) => number;
+  /** The other players still in, whose boards anyone can look at. */
+  others: (p: Player) => Player[];
+  /** Called just before a bot buys, rerolls, buys XP or ends its turn, so an AI can learn from it. */
+  record?: (p: Player, bot: Bot, now: number, decision: Decision) => void;
 }
+
+/** One click in the shop: a slot number to buy, or one of the other three. */
+export type Decision = number | 'reroll' | 'xp' | 'end';
 
 /** Rounds as one number, so "from 3-2" is a simple comparison. */
 export const when = (stage: number, round: number): number => stage * 10 + round;
@@ -96,7 +105,7 @@ const CURVES: Record<string, [number, number][]> = {
   '4-Cost Fast 8': [[21, 4], [25, 5], [32, 6], [41, 7], [42, 8], [55, 9]],
   'Fast 9': [[21, 4], [25, 5], [32, 6], [41, 7], [42, 8], [51, 9]],
 };
-const REROLL_LEVEL: Record<string, number> = { '1-Cost Reroll': 5, '2-Cost Reroll': 6, '3-Cost Reroll': 7 };
+export const REROLL_LEVEL: Record<string, number> = { '1-Cost Reroll': 5, '2-Cost Reroll': 6, '3-Cost Reroll': 7 };
 /** How far favourites can sway the choice of comp, and how much each rival on the same comp puts a bot off. */
 const TASTE = 3;
 const RIVAL_COST = 1.5;
@@ -113,6 +122,12 @@ export function plan(p: Player, bot: Bot, round: Round, b: Brain): void {
   level(p, bot, now, b);
   buyShop(p, bot, now, b);
   roll(p, bot, now, b);
+  b.record?.(p, bot, now, 'end');
+  finishTurn(p, bot, now, b);
+}
+
+/** What happens after the shopping: field the best board, make and hand out items, clear the bench. */
+export function finishTurn(p: Player, bot: Bot, now: number, b: Brain): void {
   fieldBest(p, bot, b);
   makeItems(p, bot, now, b);
   fieldBest(p, bot, b);
@@ -155,7 +170,7 @@ export function chooseGuide(p: Player, bot: Bot, now: number, b: Brain): void {
 }
 
 /** Copies of a champion the plan still wants. */
-function wanted(p: Player, bot: Bot, name: string, now: number, b: Brain): number {
+export function wanted(p: Player, bot: Bot, name: string, now: number, b: Brain): number {
   const g = bot.guide;
   if (!g) return 0;
   const target = g.final.find((u) => u.name === name);
@@ -198,6 +213,7 @@ export function buyShop(p: Player, bot: Bot, now: number, b: Brain, rolling = fa
     const floor = !bot.rules.saveTo50 || rolling || worth >= 2.5 ? 0 : interestFloor(p.gold);
     // Early on, a pair or a plan unit is worth a coin of interest at most.
     if (p.gold - cost < floor - (worth >= 2 && now < when(3, 1) ? 10 : 0)) continue;
+    b.record?.(p, bot, now, slot);
     if (buyUnit(p, slot, b)) {
       bought = true;
       if (room || gain > 0 || upgrade) fieldBest(p, bot, b);
@@ -207,7 +223,7 @@ export function buyShop(p: Player, bot: Bot, now: number, b: Brain, rolling = fa
 }
 
 /** How much stronger the board gets if this champion takes the place of the weakest unit. */
-function improvement(p: Player, name: string, size: number, b: Brain): number {
+export function improvement(p: Player, name: string, size: number, b: Brain): number {
   const own = copies(p, name);
   const star = own % 9 === 8 ? 3 : own % 3 === 2 ? 2 : 1;
   const team = fielded(p);
@@ -223,7 +239,7 @@ function improvement(p: Player, name: string, size: number, b: Brain): number {
 
 const boardSize = (p: Player, bot: Bot): number => (bot.rules.fillBoard ? p.level : Math.max(1, p.level - 1));
 
-function fieldBest(p: Player, bot: Bot, b: Brain): void {
+export function fieldBest(p: Player, bot: Bot, b: Brain): void {
   const team = b.judge.best(p.units, boardSize(p, bot));
   const ids = team.map((u) => u.id);
   while (p.units.length - ids.length > BENCH_SIZE) {
@@ -234,15 +250,16 @@ function fieldBest(p: Player, bot: Bot, b: Brain): void {
   field(p, ids);
 }
 
-function targetLevel(bot: Bot, now: number): number {
+export function targetLevel(bot: Bot, now: number): number {
   const curve = CURVES[bot.guide?.style ?? '4-Cost Fast 8'] ?? CURVES['4-Cost Fast 8']!;
   let level = 3;
   for (const [at, l] of curve) if (now >= at) level = l;
+  if (bot.numbers.levelEarly) for (const [at, l] of [[22, 5], [27, 6], [35, 7]] as const) if (now >= at) level = Math.max(level, l);
   return level;
 }
 
 /** Reroll comps stay on their level until their carries are 3-star; this says whether that is done. */
-function rerollDone(p: Player, bot: Bot, b: Brain): boolean {
+export function rerollDone(p: Player, bot: Bot, b: Brain): boolean {
   if (!bot.guide) return true;
   // A champion counts as done when the pool can't finish it any more: someone else has the copies.
   return rerollTargets(bot.guide, (n) => costOf(n, b.sim)).every((n) => copies(p, n) >= 9 || copies(p, n) + b.pool.count(n) < 9);
@@ -257,14 +274,19 @@ function level(p: Player, bot: Bot, now: number, b: Brain): void {
     if (!rerollDone(p, bot, b)) target = now >= when(4, 5) ? Math.max(target, hold + 1) : Math.min(target, hold);
     else if (now >= when(4, 1)) target = Math.max(target, Math.min(9, hold + 2));
   }
+  const xp = () => {
+    if (p.gold < XP_COST || p.level >= MAX_LEVEL) return false;
+    b.record?.(p, bot, now, 'xp');
+    return buyXp(p);
+  };
   while (p.level < target) {
     const next = p.level + 1;
     const cost = goldToLevel(p, next);
     // The late levels cost a bank's worth of gold, so they wait until there is something left to roll with.
-    const keep = !bot.rules.saveTo50 ? 0 : next <= 5 ? 0 : next === 6 ? 10 : next === 7 ? 20 : next === 8 ? (now >= when(4, 5) ? 5 : 20) : 25;
+    const keep = !bot.rules.saveTo50 || (bot.numbers.levelEarly && next <= 7) ? 0 : next <= 5 ? 0 : next === 6 ? 10 : next === 7 ? 20 : next === 8 ? (now >= when(4, 5) ? 5 : 20) : 25;
     if (p.gold - cost < keep) return;
     const before = p.level;
-    while (p.level === before && buyXp(p));
+    while (p.level === before && xp());
     if (p.level === before) return;
     fieldBest(p, bot, b);
   }
@@ -273,11 +295,11 @@ function level(p: Player, bot: Bot, now: number, b: Brain): void {
   const waiting = hold !== undefined && p.level >= hold && !rerollDone(p, bot, b);
   // At the roll-down level, missing carries come before another level.
   const searching = hold === undefined && p.level >= bot.numbers.rollLevel && !planDone(p, bot, b);
-  if (!waiting && !searching) while (p.gold >= 54 && buyXp(p));
+  if (!waiting && !searching) while (p.gold >= 54 && xp());
 }
 
 /** True once the comp's champions are found (its 4- and 5-costs at 2 stars where the guide asks for it). */
-function planDone(p: Player, bot: Bot, b: Brain): boolean {
+export function planDone(p: Player, bot: Bot, b: Brain): boolean {
   const g = bot.guide;
   if (!g) return fielded(p).filter((u) => u.star >= 2).length >= p.level - 1;
   const obtainable = g.final.filter((u) => costOf(u.name, b.sim) <= 4 && (!startsLocked(u.name) || p.unlocked.has(u.name)));
@@ -288,7 +310,13 @@ function planDone(p: Player, bot: Bot, b: Brain): boolean {
 }
 
 function roll(p: Player, bot: Bot, now: number, b: Brain): void {
-  const again = () => reroll(p, b) && (buyShop(p, bot, now, b, true), true);
+  const again = () => {
+    if (p.freeRerolls === 0 && p.gold < REROLL_COST) return false;
+    b.record?.(p, bot, now, 'reroll');
+    reroll(p, b);
+    buyShop(p, bot, now, b, true);
+    return true;
+  };
   while (p.freeRerolls > 0) again();
   if (now < when(2, 1)) return;
   if (!bot.rules.saveTo50) {
@@ -379,7 +407,7 @@ function makeItems(p: Player, bot: Bot, now: number, b: Brain): void {
 }
 
 /** How much the bot minds losing a benched unit. */
-function keepValue(p: Player, u: OwnedUnit, bot: Bot, now: number, b: Brain): number {
+export function keepValue(p: Player, u: OwnedUnit, bot: Bot, now: number, b: Brain): number {
   const cost = costOf(u.name, b.sim);
   const g = bot.guide;
   if (g?.final.some((x) => x.name === u.name)) return 10 + cost * u.star;
@@ -389,7 +417,7 @@ function keepValue(p: Player, u: OwnedUnit, bot: Bot, now: number, b: Brain): nu
 }
 
 /** Sells the least useful benched unit. False when everything on the bench is worth keeping. */
-function dropWorst(p: Player, bot: Bot, now: number, b: Brain): boolean {
+export function dropWorst(p: Player, bot: Bot, now: number, b: Brain): boolean {
   const worst = bench(p).map((u) => ({ u, v: keepValue(p, u, bot, now, b) })).sort((x, y) => x.v - y.v)[0];
   if (!worst || worst.v >= 10) return false;
   return sellUnit(p, worst.u.id, b);

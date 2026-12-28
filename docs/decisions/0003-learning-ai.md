@@ -1,0 +1,32 @@
+# 3. An AI that copies the bots, then improves
+
+Date: 2026-12-28
+Status: accepted
+
+## Context
+
+The guide-following bots ([0002](0002-whole-games-and-bots.md)) play decent beginner TFT, but only as well as the rules written for them. A coach needs something that finds better decisions than the guides, and that can say what a decision cost.
+
+## Decision
+
+- **The AI makes the shop decisions**: which of the five champions to buy, reroll, buy XP, or stop. That is where the bots' habits matter most. Choosing a comp, fielding and items stay with the bot's rules for now, which keeps the problem small enough to train without a graphics card.
+- **It sees what a player can see** (`src/learn/observe.ts`): its own state, the shop, and other players' boards, as 101 numbers. `allowed` marks which decisions are possible, so it can't make an illegal one.
+- **Two small networks** (`net.ts`, plain TypeScript, no library). The *policy* picks the decision. The *judge* estimates the final place from a position.
+- **Copy first, then improve.** It starts by copying the bots' recorded decisions. Then it plays games with some randomness. When a game goes better than the judge expected, the decisions that led there become more likely, and the other way round (the method is called PPO). Starting from a copy skips the long phase where a beginner AI barely fields a board.
+- **Half the games are AI against AI, half are four AIs against four bots.** Only playing itself could teach tricks that work against nobody else.
+
+## Consequences
+
+- `npm run train` continues from any saved AI (`--from`), so more training time can be added later. The result is `data/set19.ai.json`; `npm run sim:ai` measures it against the bots.
+- **The judge is the start of the coach.** Its estimate before and after a decision is what the decision cost. Turning that into feedback on Toby's own games is the next step.
+- After engine, rule or input changes the AI has to be trained again: its numbers only make sense for the game it learned.
+- The AI will use any mistake in the simulator to its advantage. Before believing something surprising it does, check that it isn't a gap in the rules.
+
+## Is its main trick real? (checked 2026-12-28)
+
+The AI hardly saves in stage 2. It buys XP to be level 6 around 3-1, holds a stronger board, and keeps more health, while the bots sit on 50 gold at level 5. Two checks:
+
+- **A plain bot gains from it too.** Bots that level early whatever it costs (6 at 2-7, 7 at 3-5) place 0.55 ± 0.20 better than bots on the usual curve ("early" in `npm run sim:habits`).
+- **It survives changes to the guessed gold numbers** (200 lobbies each, margin ± 0.23): +0.93 as is, +0.59 without gold for a win, +0.52 with much less monster gold, +0.92 with more.
+
+So it isn't an accident of one guess. It may still depend on the opponents: every bot saves hard in stage 2, which leaves them weak at the same moment. In a lobby where others also play for tempo it is probably worth less.

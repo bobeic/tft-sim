@@ -16,6 +16,7 @@ In each row, four players of a lobby follow the habit and four do the other thin
 | Buy spare copies early to make 2-stars | only buy what goes on the board now or is in the comp | **+0.20** ± 0.21 | 4.40 vs 4.60 | 53% vs 47% | 300 |
 | Roll down to 10 gold at level 8 (4-cost comps) | stop at 30 gold and keep more interest | **+0.06** ± 0.19 | 4.47 vs 4.53 | 51% vs 49% | 300 |
 | Spend everything once you drop to 35 health | keep saving whatever your health is | **-0.07** ± 0.20 | 4.54 vs 4.46 | 50% vs 50% | 300 |
+| Level on the usual curve and reach 50 gold early | level early (6 at 2-7, 7 at 3-5) even if it costs interest | **-0.55** ± 0.20 | 4.77 vs 4.23 | 44% vs 56% | 300 |
 
 ## Why: how the two groups compare at the start of each stage
 
@@ -110,6 +111,15 @@ Habit first, the other group second. Board strength is the formula in `src/game/
 | 3-1 | 88 vs 88 | 57 vs 56 | 5.0 vs 5.0 | 2.73 vs 2.73 | 100% vs 100% |
 | 4-1 | 63 vs 63 | 43 vs 46 | 7.0 vs 7.1 | 3.47 vs 3.45 | 100% vs 100% |
 | 5-1 | 41 vs 41 | 18 vs 28 | 7.8 vs 7.9 | 4.02 vs 4.01 | 83% vs 87% |
+
+**Level on the usual curve and reach 50 gold early** (vs level early (6 at 2-7, 7 at 3-5) even if it costs interest)
+
+| Stage | Health | Gold | Level | Board strength | Still in |
+| --- | --- | --- | --- | --- | --- |
+| 2-1 | 100 vs 100 | 7 vs 7 | 4.0 vs 4.0 | 2.09 vs 2.09 | 100% vs 100% |
+| 3-1 | 85 vs 89 | 56 vs 36 | 5.0 vs 5.9 | 2.73 vs 2.89 | 100% vs 100% |
+| 4-1 | 59 vs 67 | 42 vs 47 | 7.0 vs 7.0 | 3.46 vs 3.43 | 100% vs 100% |
+| 5-1 | 37 vs 43 | 15 vs 17 | 7.8 vs 7.8 | 4.00 vs 4.00 | 82% vs 90% |
 
 ## Checks against the real game
 

@@ -33,6 +33,7 @@ export const QUESTIONS: readonly Question[] = [
   { id: 'panic', habit: 'Spend everything once you drop to 35 health', instead: 'keep saving whatever your health is', rules: { rollWhenLow: false } },
   { id: 'panic60', habit: 'Spend everything once you drop to 35 health', instead: 'already spend everything at 60 health', numbers: { panicHp: 60 } },
   { id: 'seven', habit: 'Go to level 8 before rolling down (4-cost comps)', instead: 'roll down at level 7 from 4-1', numbers: { rollLevel: 7 } },
+  { id: 'early', habit: 'Level on the usual curve and reach 50 gold early', instead: 'level early (6 at 2-7, 7 at 3-5) even if it costs interest', numbers: { levelEarly: true } },
   { id: 'floor', habit: 'Roll down to 10 gold at level 8 (4-cost comps)', instead: 'stop at 30 gold and keep more interest', numbers: { rollFloor: 30 } },
 ];
 

@@ -21,6 +21,8 @@ export interface Snapshot {
   gold: number;
   level: number;
   strength: number;
+  /** Gold spent so far. */
+  spent: Player['spent'];
 }
 
 export interface PlayerResult {
@@ -43,12 +45,20 @@ export interface LobbyResult {
   players: PlayerResult[];
 }
 
+export type Turn = typeof plan;
+
 export interface LobbyOptions {
   seed: number;
   judge: Judge;
   guides: readonly Guide[];
   /** One bot per seat. They remember their comp, so use fresh ones for each game. */
   bots: readonly Bot[];
+  /** Who plays each seat's turns, when it isn't the bot itself (a learned AI). */
+  turns?: readonly (Turn | null)[];
+  /** Called before every shop decision of a bot. */
+  record?: Brain['record'];
+  /** Called once at the start, with everything bots can see. */
+  onBrain?: (b: Brain) => void;
   /** Called after planning, before each player fight. For tests and for recording decisions later. */
   onPlanned?: (players: readonly Player[], round: Round, brain: Brain) => void;
 }
@@ -65,13 +75,15 @@ export function playLobby(o: LobbyOptions): LobbyResult {
   const sim = judge.sim;
   const rng = makeRng(o.seed);
   let id = 0;
-  const brain: Brain = { sim, pool: new UnitPool(sim), rng, nextId: () => ++id, judge, guides: o.guides, rivals: () => 0 };
+  const brain: Brain = { sim, pool: new UnitPool(sim), rng, nextId: () => ++id, judge, guides: o.guides, rivals: () => 0, others: () => [], record: o.record };
   const players = Array.from({ length: PLAYERS }, (_, i) => newPlayer(i));
   const timelines: Snapshot[][] = players.map(() => []);
   const outAt: string[] = players.map(() => '');
   const alive = () => players.filter((p) => p.place === null);
   const botOf = (p: Player) => o.bots[p.id]!;
   brain.rivals = (p, title) => alive().filter((x) => x !== p && botOf(x).guide?.title === title).length;
+  o.onBrain?.(brain);
+  brain.others = (p) => alive().filter((x) => x !== p);
   const randomComponent = () => COMPONENTS[rng.int(COMPONENTS.length)]!;
 
   // Everyone starts with a random 1-cost holding a component.
@@ -189,9 +201,9 @@ export function playLobby(o: LobbyOptions): LobbyResult {
       }
       refreshShop(p, brain);
       checkUnlocks(p, round.stage, sim);
-      plan(p, botOf(p), round, brain);
+      (o.turns?.[p.id] ?? plan)(p, botOf(p), round, brain);
       if (round.round === 1 || round.round === 5) {
-        timelines[p.id]!.push({ stage: round.stage + (round.round === 5 ? 0.5 : 0), hp: p.hp, gold: p.gold, level: p.level, strength: judge.strength(fielded(p)) });
+        timelines[p.id]!.push({ stage: round.stage + (round.round === 5 ? 0.5 : 0), hp: p.hp, gold: p.gold, level: p.level, strength: judge.strength(fielded(p)), spent: { ...p.spent } });
       }
     }
     o.onPlanned?.(players, round, brain);
