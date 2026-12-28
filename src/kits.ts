@@ -1,6 +1,7 @@
 /**
  * Unit abilities, coded by hand from the ability text and curve values in set19.combat.json.
- * Every 1-cost is modelled. Other units fall back to `genericKit` (one hit on the target using the
+ * 1-costs are here, 2- and 3-costs in kits23.ts, the rest in kits45.ts. A unit without a kit (a new
+ * set, say) falls back to `genericKit` (one hit on the target using the
  * ability's first damage row), which is a rough stand-in and is reported as such.
  */
 import {
@@ -21,6 +22,7 @@ import {
 } from './combat';
 import { encore, farthestEnemy, type Kit, nearestEnemyTo } from './kitUtils';
 import { HIGHER_COST_KITS } from './kits23';
+import { TOP_COST_KITS } from './kits45';
 import type { Fighter } from './types';
 
 const ONE_COST_KITS: Record<string, Kit> = {
@@ -244,7 +246,7 @@ export const genericKit: Kit = {
   },
 };
 
-const KITS: Record<string, Kit> = { ...ONE_COST_KITS, ...HIGHER_COST_KITS };
+const KITS: Record<string, Kit> = { ...ONE_COST_KITS, ...HIGHER_COST_KITS, ...TOP_COST_KITS };
 
 export function kitFor(name: string): Kit {
   return KITS[name] ?? genericKit;
@@ -254,10 +256,11 @@ export function hasCustomKit(name: string): boolean {
   return name in KITS;
 }
 
-/** Units listed here never gain mana: their kit works off attacks or passives. */
 export type { Kit };
 
+/** Units that never gain mana: their kit works off attacks or passives. */
 export function isManaless(f: Fighter): boolean {
+  if (kitFor(f.name).usesMana) return false;
   const role = f.data.role ?? '';
   return role.includes('Manaless') || role.includes('Specialist');
 }

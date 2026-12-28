@@ -7,9 +7,10 @@ import {
   addMana,
   addMaxHp,
   alliesOf,
+  burn,
   captivate,
-  type Ctx,
   dealDamage,
+  debuff,
   dist,
   enemiesNear,
   enemiesOf,
@@ -23,27 +24,9 @@ import {
   taunt,
   value,
 } from './combat';
-import { hexDistance, neighbours } from './hex';
-import { behind, closestEnemies, encore, type Kit, nearestEnemyTo } from './kitUtils';
+import { hexDistance } from './hex';
+import { adAp, behind, closestEnemies, dot, encore, jumpNextTo, type Kit, nearestEnemyTo, strongestAlly } from './kitUtils';
 import type { Fighter } from './types';
-
-/** Physical damage from an "X% AD + Y AP" pair of rows. */
-function adAp(f: Fighter, adRow: string, apRow: string): number {
-  return (value(f, adRow) / 100) * f.ad + value(f, apRow) * f.ap;
-}
-
-/** The ally (not self) dealing the most damage so far, falling back to the highest attack damage. */
-function strongestAlly(f: Fighter, ctx: Ctx): Fighter | undefined {
-  return alliesOf(f, ctx, false).sort((a, b) => b.stats.damageDealt - a.stats.damageDealt || b.ad - a.ad)[0];
-}
-
-/** Damage over time from `src`, split into ticks. */
-function dot(src: Fighter, tgt: Fighter, total: number, seconds: number, tick: number, type: 'physical' | 'magic' | 'true', ctx: Ctx): void {
-  const ticks = Math.max(1, Math.round(seconds / tick));
-  every(ctx, tick, ticks, () => {
-    if (tgt.alive) dealDamage(src, tgt, total / ticks, type, ctx);
-  });
-}
 
 export const HIGHER_COST_KITS: Record<string, Kit> = {
   // ---------- 2-costs ----------
@@ -55,9 +38,7 @@ export const HIGHER_COST_KITS: Record<string, Kit> = {
       shield(f, f, value(f, 'ShieldAP') * f.ap, value(f, 'ShieldDuration'), ctx);
       for (const e of [target, ...enemiesNear(target, f, 1, ctx)]) {
         dealDamage(f, e, value(f, 'TargetDamageAP') * f.ap, 'magic', ctx);
-        const secs = value(f, 'BurnDuration');
-        dot(f, e, (value(f, 'BurnLevel') / 100) * e.maxHp * secs, secs, 1, 'true', ctx);
-        e.buffs.push({ stat: 'wound', amount: value(f, 'WoundLevel') / 100, from: ctx.t, until: ctx.t + secs });
+        burn(f, e, value(f, 'BurnLevel') / 100, value(f, 'WoundLevel') / 100, value(f, 'BurnDuration'), ctx);
       }
     },
   },
@@ -142,7 +123,7 @@ export const HIGHER_COST_KITS: Record<string, Kit> = {
 
   Jax: {
     // Bash, heal 20% of the damage, gain 15% attack speed for the rest of combat.
-    // The EDM upgrade (needs 2 EDM) is not modelled.
+    // EDM upgrade (2 EDM): the text gives no numbers for Jax, so it is not modelled.
     cast(f, target, ctx) {
       const before = f.stats.damageDealt;
       dealDamage(f, target, value(f, 'APDamage') * f.ap, 'magic', ctx);
@@ -505,7 +486,7 @@ export const HIGHER_COST_KITS: Record<string, Kit> = {
       every(ctx, secs / 4, 4, () => {
         for (const e of [target, ...enemiesNear(target, f, value(f, 'AOEHexRange'), ctx)]) {
           if (!e.alive) continue;
-          e.buffs.push({ stat: 'shred', amount: value(f, 'ShredPercent') / 100, from: ctx.t, until: ctx.t + value(f, 'ShredDuration') });
+          debuff(e, 'shred', value(f, 'ShredPercent') / 100, value(f, 'ShredDuration'), ctx);
           dealDamage(f, e, value(f, 'SecondaryDamageAP') * f.ap, 'magic', ctx);
         }
       });
@@ -561,6 +542,27 @@ export const HIGHER_COST_KITS: Record<string, Kit> = {
     },
   },
 
+  Tibbers: {
+    // Below 30% health, or when Annie dies: enraged (bonus health, +100% AD, 200% attack speed that
+    // decays over 6 s). Active: shield, and refresh the attack speed if enraged.
+    onTick(f, ctx) {
+      if (f.state.enraged) return;
+      const annie = ctx.fighters.find((o) => o.team === f.team && o.name === 'Annie');
+      if (f.hp > value(f, 'EnrageThreshold') * f.maxHp && (!annie || annie.alive)) return;
+      f.state.enraged = 1;
+      addMaxHp(f, value(f, 'EnrageHealth'));
+      f.ad *= 1 + value(f, 'EnrageAD');
+      f.buffs.push({ stat: 'attackSpeed', amount: value(f, 'EnrageAS'), from: ctx.t, until: ctx.t + value(f, 'DecayOverSeconds'), decays: true });
+    },
+    cast(f, _target, ctx) {
+      shield(f, f, value(f, 'ShieldAP') * f.ap, value(f, 'ShieldDuration'), ctx);
+      if (f.state.enraged) {
+        f.buffs = f.buffs.filter((b) => !(b.stat === 'attackSpeed' && b.decays));
+        f.buffs.push({ stat: 'attackSpeed', amount: value(f, 'EnrageAS'), from: ctx.t, until: ctx.t + value(f, 'DecayOverSeconds'), decays: true });
+      }
+    },
+  },
+
   Viego: {
     // 10 swords around the target; after 0.5 s they impale it. The takedown quest is not modelled.
     cast(f, target, ctx) {
@@ -575,13 +577,3 @@ export const HIGHER_COST_KITS: Record<string, Kit> = {
     },
   },
 };
-
-/** Moves `f` to a free hex next to `victim` (dashes and teleports), if there is one. */
-function jumpNextTo(f: Fighter, victim: Fighter, ctx: Ctx): void {
-  const taken = new Set(ctx.fighters.filter((o) => o.alive && o !== f).map((o) => `${o.r},${o.c}`));
-  const free = neighbours(victim.r, victim.c).filter(([r, c]) => !taken.has(`${r},${c}`));
-  const spot = free.sort(([r1], [r2]) => Math.abs(r2 - f.r) - Math.abs(r1 - f.r))[0];
-  if (!spot) return;
-  f.r = spot[0];
-  f.c = spot[1];
-}

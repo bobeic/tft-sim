@@ -1,7 +1,7 @@
 {
  "set": 19,
  "release": "rls-19.2.0.6144448.Set19.Shipping.pbe",
- "source": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json (MetaTFT client data export), generated 2026-12-15T01:39:20.527Z, fetched 2026-12-20",
+ "source": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json (MetaTFT client data export), generated 2026-12-15T01:39:20.527Z, fetched 2026-12-28",
  "units": [
   {
    "name": "Elise",
@@ -3358,6 +3358,7 @@
    "cost": 3,
    "role": "DA_Role_AttackTank",
    "stats": {
+    "hp": 1000,
     "adByStar": [
      50,
      75,
@@ -4328,6 +4329,7 @@
    "cost": 4,
    "role": "DA_Role_MagicAssassin",
    "stats": {
+    "hp": 1000,
     "adByStar": [
      10,
      15,
@@ -4469,6 +4471,7 @@
    "cost": 4,
    "role": "DA_Role_MagicTank",
    "stats": {
+    "hp": 1000,
     "adByStar": [
      55,
      82.5,
@@ -7608,7 +7611,10 @@
    "cost": 7,
    "role": "DA_Role_MagicSpecialist",
    "stats": {
+    "hp": 1000,
     "adByStar": [
+     0,
+     0,
      0,
      0
     ],
@@ -7847,6 +7853,1167 @@
   },
   "Tear Of The Goddess": {
    "ManaRegen": 1
+  }
+ },
+ "items": {
+  "Adaptive Helm": {
+   "apiName": "DA_AdaptiveHelm",
+   "from": [
+    "Tear Of The Goddess",
+    "Negatron Cloak"
+   ],
+   "emblem": false,
+   "values": {
+    "ADForOthers": 0.1,
+    "APForOthers": 0.1,
+    "ArmorForTanksandFighters": 35,
+    "MRForTanksandFighters": 35,
+    "MagicResistBase": 20,
+    "ManaMultiplierFromAllSources": 0.15,
+    "ManaRegenBase": 3
+   }
+  },
+  "Archangel's Staff": {
+   "apiName": "DA_ArchangelsStaff",
+   "from": [
+    "Needlessly Large Rod",
+    "Tear Of The Goddess"
+   ],
+   "emblem": false,
+   "values": {
+    "Period": 5,
+    "APStack": 20,
+    "Base_AP": 0.3,
+    "Base_ManaPerSecond": 1
+   }
+  },
+  "Bloodthirster": {
+   "apiName": "DA_Bloodthirster",
+   "from": [
+    "B.F. Sword",
+    "Negatron Cloak"
+   ],
+   "emblem": false,
+   "values": {
+    "AdditionalOmnivamp": 0.15,
+    "BaseAD": 0.15,
+    "BaseAP": 0.15,
+    "BaseMagicResist": 20,
+    "BaseOmnivamp": 0.2,
+    "Duration": 5,
+    "ShieldMaxHealthRatio": 0.25,
+    "ThresholdMaxHealthRatio": 0.5
+   }
+  },
+  "Blue Buff": {
+   "apiName": "DA_BlueBuff",
+   "from": [
+    "Tear Of The Goddess",
+    "Tear Of The Goddess"
+   ],
+   "emblem": false,
+   "values": {
+    "ManaRegen": 6,
+    "Base_AP": 0.15,
+    "Base_AD": 0.15,
+    "StartingMana": 10
+   }
+  },
+  "Bramble Vest": {
+   "apiName": "DA_BrambleVest",
+   "from": [
+    "Chain Vest",
+    "Chain Vest"
+   ],
+   "emblem": false,
+   "values": {
+    "ArmorBase": 50,
+    "MaxHealthMultiplier": 1.06,
+    "AADamageReduction": 0.95,
+    "MagicDamageWhenHit": 100,
+    "HexRange": 1,
+    "Cooldown": 2
+   }
+  },
+  "Crownguard": {
+   "apiName": "DA_Crownguard",
+   "from": [
+    "Needlessly Large Rod",
+    "Chain Vest"
+   ],
+   "emblem": false,
+   "values": {
+    "Armor": 20,
+    "Health": 100,
+    "AbilityPower": 0.1,
+    "ShieldDuration": 8,
+    "AbilityPowerOnShieldExpire": 0,
+    "MaxHealthShieldPercent": 20,
+    "HealingShieldingMultiplier": 0.25
+   }
+  },
+  "Deathblade": {
+   "apiName": "DA_Deathblade",
+   "from": [
+    "B.F. Sword",
+    "B.F. Sword"
+   ],
+   "emblem": false,
+   "values": {
+    "AttackDamage": 0.6,
+    "ADMultiplier": 1.15
+   }
+  },
+  "Dragon's Claw": {
+   "apiName": "DA_DragonsClaw",
+   "from": [
+    "Negatron Cloak",
+    "Negatron Cloak"
+   ],
+   "emblem": false,
+   "values": {
+    "MagicResist": 60,
+    "MaxHealthMultiplier": 1.09,
+    "PercentHealthHeal": 0.025
+   }
+  },
+  "Edge of Night": {
+   "apiName": "DA_EdgeOfNight",
+   "from": [
+    "B.F. Sword",
+    "Chain Vest"
+   ],
+   "emblem": false,
+   "values": {
+    "Armor": 20,
+    "AttackDamage": 0.1,
+    "UntargetableDuration": 1,
+    "HPPercentageToProcAt": 0.4,
+    "AbilityPower": 0.1,
+    "AttackSpeed": 1.15,
+    "MissingHPHeal": 0.15
+   }
+  },
+  "Evenshroud": {
+   "apiName": "DA_Evenshroud",
+   "from": [
+    "Negatron Cloak",
+    "Giant's Belt"
+   ],
+   "emblem": false,
+   "values": {
+    "MagicResist": 20,
+    "HealthMax": 250,
+    "OnBattleStartEffectDuration": 15,
+    "SunderPercent": 30,
+    "ArmorOnBattleStart": 15,
+    "MagicResistOnBattleStart": 15,
+    "HexRange": 2
+   }
+  },
+  "Gargoyle Stoneplate": {
+   "apiName": "DA_GargoyleStoneplate",
+   "from": [
+    "Chain Vest",
+    "Negatron Cloak"
+   ],
+   "emblem": false,
+   "values": {
+    "Armor": 25,
+    "MagicResist": 25,
+    "HealthMax": 100,
+    "ArmorPerTargetingEnemy": 10,
+    "MRPerTargetingEnemy": 10
+   }
+  },
+  "Giant Slayer": {
+   "apiName": "DA_GiantSlayer",
+   "from": [
+    "Recurve Bow",
+    "B.F. Sword"
+   ],
+   "emblem": false,
+   "values": {
+    "AttackSpeed": 1.15,
+    "AbilityPower": 0.15,
+    "AttackDamage": 0.15,
+    "OutgoingDamageMultiplier": 0.15,
+    "AmpRatioAgainstTanks": 0.15
+   }
+  },
+  "Guinsoo's Rageblade": {
+   "apiName": "DA_GuinsoosRageblade",
+   "from": [
+    "Recurve Bow",
+    "Needlessly Large Rod"
+   ],
+   "emblem": false,
+   "values": {
+    "BaseAS": 1.1,
+    "BaseAP": 0.1,
+    "ASCounter": 7
+   }
+  },
+  "Hand Of Justice": {
+   "apiName": "DA_HandOfJustice",
+   "from": [
+    "Tear Of The Goddess",
+    "Sparring Gloves"
+   ],
+   "emblem": false,
+   "values": {
+    "CritChanceBase": 0.2,
+    "ManaRegenBase": 1,
+    "APBase": 0.18,
+    "ADBase": 0.18,
+    "HealthThreshold": 0.5,
+    "OmnivampBase": 0.12
+   }
+  },
+  "Hextech Gunblade": {
+   "apiName": "DA_HextechGunblade",
+   "from": [
+    "B.F. Sword",
+    "Needlessly Large Rod"
+   ],
+   "emblem": false,
+   "values": {
+    "BaseAP": 0.2,
+    "BaseAD": 0.2,
+    "DamageToHealRatio": 0.2,
+    "BaseOmnivamp": 0.15,
+    "BaseManaRegen": 1
+   }
+  },
+  "Infinity Edge": {
+   "apiName": "DA_InfinityEdge",
+   "from": [
+    "B.F. Sword",
+    "Sparring Gloves"
+   ],
+   "emblem": false,
+   "values": {
+    "CriticalStrikeChance": 0.35,
+    "AttackDamage": 0.35
+   }
+  },
+  "Ionic Spark": {
+   "apiName": "DA_IonicSpark",
+   "from": [
+    "Needlessly Large Rod",
+    "Negatron Cloak"
+   ],
+   "emblem": false,
+   "values": {
+    "Base_MR": 35,
+    "Base_AP": 0.15,
+    "EnemyCastManaAsDamagePercent": 1.5,
+    "ShredPercent": 0.3,
+    "HexRange": 2,
+    "Base_Health": 350
+   }
+  },
+  "Jeweled Gauntlet": {
+   "apiName": "DA_JeweledGauntlet",
+   "from": [
+    "Sparring Gloves",
+    "Needlessly Large Rod"
+   ],
+   "emblem": false,
+   "values": {
+    "Base_CritChance": 0.35,
+    "Base_AP": 0.35
+   }
+  },
+  "Kraken's Fury": {
+   "apiName": "DA_KrakensFury",
+   "from": [
+    "Recurve Bow",
+    "Negatron Cloak"
+   ],
+   "emblem": false,
+   "values": {
+    "ADCounter": 3.5,
+    "Base_AS": 1.1,
+    "Base_MR": 20,
+    "Base_AD": 0.1,
+    "StackCounter": 1,
+    "Bonus_AS": 0.15,
+    "MaxStacks": 15
+   }
+  },
+  "Last Whisper": {
+   "apiName": "DA_LastWhisper",
+   "from": [
+    "Recurve Bow",
+    "Sparring Gloves"
+   ],
+   "emblem": false,
+   "values": {
+    "AttackSpeed": 1.2,
+    "AttackDamage": 0.15,
+    "CritChance": 0.2,
+    "SunderPercent": 30,
+    "SunderDuration": 3
+   }
+  },
+  "Morellonomicon": {
+   "apiName": "DA_Morellonomicon",
+   "from": [
+    "Giant's Belt",
+    "Needlessly Large Rod"
+   ],
+   "emblem": false,
+   "values": {
+    "BaseManaRegen": 1,
+    "BaseHealth": 150,
+    "BurnPercent": 1,
+    "BaseAP": 0.2,
+    "WoundPercent": 33,
+    "BurnAndWoundDuration": 10
+   }
+  },
+  "Nashor's Tooth": {
+   "apiName": "DA_NashorsTooth",
+   "from": [
+    "Recurve Bow",
+    "Giant's Belt"
+   ],
+   "emblem": false,
+   "values": {
+    "AbilityPowerBase": 0.15,
+    "AttackSpeedBase": 1.15,
+    "CritChance": 0.2,
+    "Default_CritBonus": 4,
+    "HealthBase": 150,
+    "ManaPerAttack": 2,
+    "ManaPerAttack_BonusOnCrit": 2
+   }
+  },
+  "Protector's Vow": {
+   "apiName": "DA_ProtectorsVow",
+   "from": [
+    "Chain Vest",
+    "Tear Of The Goddess"
+   ],
+   "emblem": false,
+   "values": {
+    "MR": 25,
+    "StartingMana": 20,
+    "ManaRegen": 1,
+    "ProcGainMana": 15,
+    "ProcShield%MaxHealth": 0.2,
+    "Proc%HealthThreshold": 0.4,
+    "Armor": 25
+   }
+  },
+  "Quicksilver": {
+   "apiName": "DA_Quicksilver",
+   "from": [
+    "Negatron Cloak",
+    "Sparring Gloves"
+   ],
+   "emblem": false,
+   "values": {
+    "Base_MagicResist": 20,
+    "Base_AttackSpeed": 1.15,
+    "EffectDuration": 18,
+    "StackFrequency": 1,
+    "Base_CritChance": 0.2,
+    "StacksToAtkSpd": 1.03
+   }
+  },
+  "Rabadon's Deathcap": {
+   "apiName": "DA_RabadonsDeathcap",
+   "from": [
+    "Needlessly Large Rod",
+    "Needlessly Large Rod"
+   ],
+   "emblem": false,
+   "values": {
+    "AbilityPower": 0.6,
+    "APMultiplier": 1.15
+   }
+  },
+  "Red Buff": {
+   "apiName": "DA_RedBuff",
+   "from": [
+    "Recurve Bow",
+    "Recurve Bow"
+   ],
+   "emblem": false,
+   "values": {
+    "Duration": 5,
+    "Burn": 1,
+    "Wound": 33,
+    "Base_DamageAmp": 0.03,
+    "Base_AttackSpeed": 1.45
+   }
+  },
+  "Spear of Shojin": {
+   "apiName": "DA_SpearOfShojin",
+   "from": [
+    "Tear Of The Goddess",
+    "B.F. Sword"
+   ],
+   "emblem": false,
+   "values": {
+    "AbilityPower": 0.18,
+    "ManaPerSecond": 1,
+    "AttackDamage": 0.18,
+    "ManaPerAttack": 5
+   }
+  },
+  "Spirit Visage": {
+   "apiName": "DA_SpiritVisage",
+   "from": [
+    "Giant's Belt",
+    "Tear Of The Goddess"
+   ],
+   "emblem": false,
+   "values": {
+    "BaseHealth": 300,
+    "BaseManaRegen": 2,
+    "MissingHealthRegen": 2,
+    "RegenTickRate": 1,
+    "IncomingDmgMod": 0.9
+   }
+  },
+  "Steadfast Heart": {
+   "apiName": "DA_SteadfastHeart",
+   "from": [
+    "Chain Vest",
+    "Sparring Gloves"
+   ],
+   "emblem": false,
+   "values": {
+    "Base_Armor": 20,
+    "Base_CritChance": 0.2,
+    "Base_Health": 300,
+    "HighHealthIncomingDmgMod": 15,
+    "LowHealthIncDmgMod": 5,
+    "MaxHealthThreshold": 0.5
+   }
+  },
+  "Sterak's Gage": {
+   "apiName": "DA_SteraksGage",
+   "from": [
+    "B.F. Sword",
+    "Giant's Belt"
+   ],
+   "emblem": false,
+   "values": {
+    "BaseAD": 0.45,
+    "BaseHealth": 300,
+    "ShieldMaxHealthRatio": 0.4,
+    "MaxHealthProcThreshold": 0.6,
+    "Duration": 4
+   }
+  },
+  "Striker's Flail": {
+   "apiName": "DA_StrikersFlail",
+   "from": [
+    "Giant's Belt",
+    "Sparring Gloves"
+   ],
+   "emblem": false,
+   "values": {
+    "Base_CritChance": 0.2,
+    "Base_AttackSpeed": 1.1,
+    "Base_DamageAmp": 0.1,
+    "BuffDuration": 5,
+    "DABuff": 0.05,
+    "MaxStacks": 4,
+    "Base_Health": 150
+   }
+  },
+  "Sunfire Cape": {
+   "apiName": "DA_SunfireCape",
+   "from": [
+    "Chain Vest",
+    "Giant's Belt"
+   ],
+   "emblem": false,
+   "values": {
+    "BurnWoundFrequency": 2,
+    "Armor": 20,
+    "MaxHealth": 150,
+    "BurnWoundDuration": 10,
+    "MaxHealthMultiplier": 1.08,
+    "BurnWoundRange": 2,
+    "BurnPercent": 1,
+    "WoundPercent": 33
+   }
+  },
+  "Tactician's Cape": {
+   "apiName": "DA_TacticiansCape",
+   "from": [
+    "Spatula",
+    "Frying Pan"
+   ],
+   "emblem": false,
+   "values": {
+    "%ChanceToDropGold": 0.1,
+    "BonusTeamSize": 1,
+    "DelayToTrigger": 10
+   }
+  },
+  "Tacticians Crown": {
+   "apiName": "DA_TacticiansCrown",
+   "from": [
+    "Spatula",
+    "Spatula"
+   ],
+   "emblem": false,
+   "values": {
+    "%ChanceToDropGold": 0.1,
+    "BonusTeamSize": 1
+   }
+  },
+  "Tacticians Shield": {
+   "apiName": "DA_TacticiansShield",
+   "from": [
+    "Frying Pan",
+    "Frying Pan"
+   ],
+   "emblem": false,
+   "values": {
+    "%ChanceToDropGold": 0.1,
+    "BonusTeamSize": 1
+   }
+  },
+  "Thief's Gloves": {
+   "apiName": "DA_ThiefsGloves",
+   "from": [
+    "Sparring Gloves",
+    "Sparring Gloves"
+   ],
+   "emblem": false,
+   "values": {
+    "Base_CritChance": 0.2,
+    "Base_Health": 150
+   }
+  },
+  "Titan's Resolve": {
+   "apiName": "DA_TitansResolve",
+   "from": [
+    "Recurve Bow",
+    "Chain Vest"
+   ],
+   "emblem": false,
+   "values": {
+    "Base_AttackSpeed": 1.1,
+    "MaxStacks": 25,
+    "ADAPPerStack": 0.02,
+    "DamageAmpFullStacks": 10,
+    "Base_Armor": 20,
+    "MaxHPFullStacks": 1.15
+   }
+  },
+  "Void Staff": {
+   "apiName": "DA_VoidStaff",
+   "from": [
+    "Recurve Bow",
+    "Tear Of The Goddess"
+   ],
+   "emblem": false,
+   "values": {
+    "Base_ManaPerSecond": 1,
+    "Base_AttackSpeed": 1.15,
+    "ShredDuration": 5,
+    "ShredPercent": 30,
+    "Base_AP": 0.35
+   }
+  },
+  "Warmog's Armor": {
+   "apiName": "DA_WarmogsArmor",
+   "from": [
+    "Giant's Belt",
+    "Giant's Belt"
+   ],
+   "emblem": false,
+   "values": {
+    "HealthMaxMultiplier": 1.18,
+    "Base_Health": 550
+   }
+  },
+  "Arcanist Emblem": {
+   "apiName": "DA_Arcanist19_Emblem",
+   "from": [
+    "Frying Pan",
+    "Needlessly Large Rod"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemAD": 0,
+    "EmblemAP": 0.25,
+    "EmblemAS": 0,
+    "EmblemArmor": 0,
+    "EmblemCritChance": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 0,
+    "EmblemMR": 0,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1,
+    "ExecuteHealthThreshold": 0.12,
+    "ManaOnKill": 10
+   }
+  },
+  "Bodyguard Emblem": {
+   "apiName": "DA_Bodyguard19_Emblem",
+   "from": [
+    "Frying Pan",
+    "Chain Vest"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemArmor": 30,
+    "EmblemManaRegen": 0,
+    "EmblemMR": 30,
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemHealth": 0,
+    "EmblemCritChance": 0,
+    "EmblemTraitContribution": 1,
+    "ResistConversionRatio": 0.2
+   }
+  },
+  "Rock Emblem": {
+   "apiName": "DA_DemonVision19_Emblem",
+   "from": [
+    "Spatula",
+    "Sparring Gloves"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0.15,
+    "EmblemArmor": 0,
+    "EmblemCritChance": 0.2,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 250,
+    "EmblemMR": 0,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1
+   }
+  },
+  "Frontman Emblem": {
+   "apiName": "DA_Frontman19_Emblem",
+   "from": [
+    "Frying Pan",
+    "Giant's Belt"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0,
+    "EmblemArmor": 0,
+    "EmblemCritChance": 0,
+    "EmblemCritDamage": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 200,
+    "EmblemMR": 0,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1,
+    "EmpoweredAttackCadence": 5,
+    "PercentHealthDamage": 0.12
+   }
+  },
+  "Heartsteel Emblem": {
+   "apiName": "DA_Heartsteel19_Emblem",
+   "from": [
+    "Spatula",
+    "Chain Vest"
+   ],
+   "emblem": true,
+   "values": {
+    "BiasStatPercentage": 1.25,
+    "EmblemAD": 0.15,
+    "EmblemAP": 0.15,
+    "EmblemAS": 0,
+    "EmblemArmor": 20,
+    "EmblemCritChance": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 0,
+    "EmblemMR": 20,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1
+   }
+  },
+  "Hitmaker Emblem": {
+   "apiName": "DA_Hitmaker19_Emblem",
+   "from": [
+    "Frying Pan",
+    "B.F. Sword"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemAD": 0.25,
+    "EmblemAP": 0,
+    "EmblemAS": 0,
+    "EmblemArmor": 0,
+    "EmblemCritChance": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 0,
+    "EmblemMR": 0,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1
+   }
+  },
+  "IllBeats Emblem": {
+   "apiName": "DA_IllBeats19_Emblem",
+   "from": [
+    "Spatula",
+    "Giant's Belt"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0.2,
+    "EmblemArmor": 0,
+    "EmblemCritChance": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 300,
+    "EmblemMR": 0,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1
+   }
+  },
+  "Ionic Spark Emblem": {
+   "apiName": "DA_IonicSpark19_Emblem",
+   "from": [
+    "Spatula",
+    "Negatron Cloak"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemArmor": 20,
+    "EmblemManaRegen": 0,
+    "EmblemMR": 20,
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0.2,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemHealth": 0,
+    "EmblemCritChance": 0,
+    "EmblemTraitContribution": 1
+   }
+  },
+  "K/DA Emblem": {
+   "apiName": "DA_KDA19_Emblem",
+   "from": [
+    "Spatula",
+    "Needlessly Large Rod"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemAD": 0.1,
+    "EmblemAP": 0.1,
+    "EmblemAS": 0,
+    "EmblemArmor": 0,
+    "EmblemCritChance": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 100,
+    "EmblemMR": 0,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1
+   }
+  },
+  "Slayer Emblem": {
+   "apiName": "DA_Mosher19_Emblem",
+   "from": [
+    "Frying Pan",
+    "Negatron Cloak"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemArmor": 20,
+    "EmblemManaRegen": 0,
+    "EmblemMR": 20,
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0.15,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemHealth": 0,
+    "EmblemCritChance": 0,
+    "EmblemTraitContribution": 1,
+    "EnemyHealthBasedDamageIncrease": 0.4
+   }
+  },
+  "Beach Pop Emblem": {
+   "apiName": "DA_Oceansong19_Emblem",
+   "from": [
+    "Spatula",
+    "Tear Of The Goddess"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemArmor": 0,
+    "EmblemManaRegen": 2,
+    "EmblemMR": 0,
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemHealth": 250,
+    "EmblemCritChance": 0,
+    "EmblemTraitContribution": 1
+   }
+  },
+  "Pentakill Emblem": {
+   "apiName": "DA_Pentakill19_Emblem",
+   "from": [
+    "Spatula",
+    "B.F. Sword"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemAD": 0.15,
+    "EmblemAP": 0.15,
+    "EmblemAS": 0,
+    "EmblemArmor": 0,
+    "EmblemCritChance": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 250,
+    "EmblemMR": 0,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1
+   }
+  },
+  "Prodigy Emblem": {
+   "apiName": "TFT_Emblem_CHANGEME",
+   "from": [
+    "Frying Pan",
+    "Tear Of The Goddess"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemHealth": 150,
+    "EmblemArmor": 0,
+    "EmblemMR": 0,
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemCritChance": 0,
+    "EmblemCritDamage": 0,
+    "EmblemManaRegen": 1,
+    "EmblemTraitContribution": 1,
+    "PerXManaSpent": 15,
+    "HealthGainPercent": 0.01
+   }
+  },
+  "Renegade Emblem": {
+   "apiName": "DA_Renegade19_Emblem",
+   "from": [
+    "Frying Pan",
+    "Sparring Gloves"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemArmor": 0,
+    "EmblemManaRegen": 0,
+    "EmblemMR": 0,
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemHealth": 0,
+    "EmblemCritChance": 0.2,
+    "EmblemTraitContribution": 1,
+    "EmblemCritDamage": 0,
+    "EmpoweredCritDamageChance": 0.5,
+    "EmpoweredAdditionalCritDamage": 0.4
+   }
+  },
+  "Swiftstriker Emblem": {
+   "apiName": "DA_Swiftstriker19_Emblem",
+   "from": [
+    "Frying Pan",
+    "Recurve Bow"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0.2,
+    "EmblemArmor": 0,
+    "EmblemCritChance": 0,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemHealth": 0,
+    "EmblemMR": 0,
+    "EmblemManaRegen": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemTraitContribution": 1,
+    "OnHitTrueDamage": 12
+   }
+  },
+  "Classical Emblem": {
+   "apiName": "DA_Virtuosos19_Emblem",
+   "from": [
+    "Spatula",
+    "Recurve Bow"
+   ],
+   "emblem": true,
+   "values": {
+    "EmblemArmor": 20,
+    "EmblemManaRegen": 0,
+    "EmblemMR": 20,
+    "EmblemAD": 0,
+    "EmblemAP": 0,
+    "EmblemAS": 0.2,
+    "EmblemDA": 0,
+    "EmblemDR": 0,
+    "EmblemOmnivamp": 0,
+    "EmblemHealth": 0,
+    "EmblemCritChance": 0,
+    "EmblemTraitContribution": 1,
+    "CaptivateDuration": 3
+   }
+  }
+ },
+ "summons": {
+  "Infernal Idol": {
+   "attackSpeed": 0.7,
+   "armor": 60,
+   "mr": 60,
+   "mana": 70,
+   "startMana": 10,
+   "hp": 350,
+   "curves": {
+    "SpawnInvulnerableTime": [
+     [
+      1,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "HPPerTraitTotalStarlevel": [
+     [
+      1,
+      0.35
+     ],
+     [
+      4,
+      0.35
+     ]
+    ],
+    "ADPerTier": [
+     [
+      1,
+      40
+     ],
+     [
+      2,
+      60
+     ],
+     [
+      3,
+      110
+     ],
+     [
+      4,
+      175
+     ]
+    ],
+    "SpellDamage": [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      450
+     ],
+     [
+      4,
+      650
+     ]
+    ],
+    "Heal": [
+     [
+      1,
+      0
+     ],
+     [
+      3,
+      200
+     ],
+     [
+      4,
+      275
+     ]
+    ],
+    "LaserDamageReductionPerEnemyHit": [
+     [
+      1,
+      0.4
+     ],
+     [
+      4,
+      0.4
+     ]
+    ],
+    "PassiveADDamage": [
+     [
+      1,
+      50
+     ],
+     [
+      2,
+      75
+     ],
+     [
+      3,
+      115
+     ],
+     [
+      4,
+      175
+     ]
+    ],
+    "PassiveAPHeal": [
+     [
+      1,
+      30
+     ],
+     [
+      2,
+      50
+     ],
+     [
+      3,
+      85
+     ],
+     [
+      4,
+      120
+     ]
+    ]
+   }
+  },
+  "Pentakill Ghoul": {
+   "attackSpeed": 0.8,
+   "armor": 30,
+   "mr": 30,
+   "mana": 0,
+   "startMana": 0,
+   "hp": 1,
+   "curves": {
+    "Ghoul_AutoAttackDamage": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      25
+     ],
+     [
+      2,
+      37.5
+     ],
+     [
+      3,
+      56.25
+     ],
+     [
+      4,
+      85
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      7,
+      0
+     ]
+    ],
+    "Ghoul_HealthPerStage": [
+     [
+      0,
+      100
+     ],
+     [
+      1,
+      300
+     ],
+     [
+      2,
+      300
+     ],
+     [
+      4,
+      500
+     ],
+     [
+      6,
+      800
+     ],
+     [
+      7,
+      800
+     ]
+    ],
+    "Ghoul_RapidlyDecayingASAmount": [
+     [
+      0,
+      3
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    "Ghoul_RapidlyDecayingASDuration": [
+     [
+      0,
+      4
+     ],
+     [
+      7,
+      4
+     ]
+    ]
+   }
   }
  }
 }

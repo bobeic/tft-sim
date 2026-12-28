@@ -5,16 +5,20 @@
 import { countTrait, type GameData } from './set';
 import { addMana, addMaxHp, attackSpeed, byId, type Ctx, dealDamage, dist, enemiesOf, label, RULES, say } from './combat';
 import { boardCell, hexDistance, neighbours } from './hex';
+import { applyItemStats, COMBAT_ITEMS, emblemTraits, isTeamSizeItem, startItemEffects } from './items';
 import { isManaless, kitFor } from './kits';
-import { makeRng } from './rng';
-import { applyTraitsAtStart, MODELLED_TRAITS, tickTraits, type TraitInfo } from './traits';
-import type { Board, CombatDataFile, CombatUnitData, Fighter, FightOptions, FightResult, Placement } from './types';
+import { ricochet } from './kitUtils';
+import { makeRng, type Rng } from './rng';
+import { MODELLED_TRAITS, startTraits, type TraitInfo } from './traits';
+import type { Board, CombatDataFile, CombatUnitData, Fighter, FightOptions, FightResult, Placement, TeamBonus } from './types';
 
 /** Everything a fight needs to look up: combat numbers plus trait data from the set file. */
 export interface SimData extends TraitInfo {
   units: ReadonlyMap<string, CombatUnitData>;
   game: GameData;
   components: CombatDataFile['components'];
+  items: NonNullable<CombatDataFile['items']>;
+  summons: NonNullable<CombatDataFile['summons']>;
 }
 
 export function makeSimData(combat: CombatDataFile, game: GameData): SimData {
@@ -22,12 +26,21 @@ export function makeSimData(combat: CombatDataFile, game: GameData): SimData {
     units: new Map(combat.units.map((u) => [u.name, u])),
     game,
     components: combat.components,
+    items: combat.items ?? {},
+    summons: combat.summons ?? {},
     breakpoints: new Map(game.traits.map((t) => [t.name, t.breakpoints])),
     uniqueTraits: new Set(game.traits.filter((t) => t.unique).map((t) => t.name)),
   };
 }
 
+/** Default seconds per tick; `FightOptions.dt` can make it coarser when speed matters more. */
 const DT = 0.05;
+
+/**
+ * After this many seconds a fight goes to overtime: everyone deals more damage each second and heals
+ * less, so it ends. TFT does the same at 30 s; the exact ramp isn't published, so this one is a guess.
+ */
+const OVERTIME_RAMP = 0.2;
 
 /** Fighter roles gain 5-30% attack speed "based on stage"; assumed +5% per stage from stage 1. */
 function fighterAttackSpeed(stage: number): number {
@@ -41,20 +54,22 @@ function buildFighter(p: Placement, team: 0 | 1, id: number, sim: SimData, stage
   const [r, c] = boardCell(team, p.row, p.col);
   const role = data.role ?? '';
   const hp = data.stats.hp * RULES.hpByStar[p.star];
+  const baseAd = data.stats.adByStar[p.star - 1] ?? data.stats.adByStar[0] ?? 0;
+  const extraTraits = emblemTraits(p.items).filter((t) => !unit.traits.includes(t));
   const f: Fighter = {
     id,
     team,
     name: p.name,
     data,
     star: p.star,
-    traits: unit.traits,
+    traits: extraTraits.length > 0 ? [...unit.traits, ...extraTraits] : unit.traits,
     r,
     c,
     alive: true,
     hp,
     maxHp: hp,
     bonusHp: 0,
-    ad: data.stats.adByStar[p.star - 1] ?? data.stats.adByStar[0] ?? 0,
+    ad: baseAd,
     ap: 1,
     baseAttackSpeed: data.stats.attackSpeed,
     bonusAttackSpeed: 0,
@@ -82,8 +97,10 @@ function buildFighter(p: Placement, team: 0 | 1, id: number, sim: SimData, stage
     targetId: null,
     attackCount: 0,
     itemCount: p.items?.length ?? 0,
-    state: {},
-    stats: { damageDealt: 0, damageTaken: 0, healing: 0, shielding: 0, casts: 0 },
+    fx: { dealt: [], taken: [], attack: [], second: [] },
+    summoned: false,
+    state: { baseAd },
+    stats: { damageDealt: 0, damageTaken: 0, healing: 0, shielding: 0, casts: 0, kills: 0 },
   };
   if (isManaless(f)) {
     f.maxMana = 0;
@@ -98,25 +115,15 @@ function buildFighter(p: Placement, team: 0 | 1, id: number, sim: SimData, stage
   } else if (role.includes('Fighter')) {
     f.bonusAttackSpeed += fighterAttackSpeed(stage);
   }
-  for (const item of p.items ?? []) {
-    const stats = sim.components[item] ?? {};
-    f.ad += (stats['AD%'] ?? 0) * (data.stats.adByStar[p.star - 1] ?? 0);
-    f.ap += stats.AP ?? 0;
-    f.bonusAttackSpeed += stats.AS ? stats.AS - 1 : 0;
-    f.armor += stats.Armor ?? 0;
-    f.mr += stats.MR ?? 0;
-    f.critChance += stats.CritChance ?? 0;
-    f.manaRegen += stats.ManaRegen ?? 0;
-    if (stats.Health) addMaxHp(f, stats.Health);
-  }
+  for (const item of p.items ?? []) if (!isTeamSizeItem(item)) applyItemStats(f, item, sim.items, sim.components);
   return f;
 }
 
 export function activeTraits(board: Board, team: 0 | 1, sim: SimData, opts: FightOptions): Map<string, number> {
   const out = new Map<string, number>();
   if (opts.noTraits) return out;
-  const entries = board.units.map((u) => ({ name: u.name, stars: u.star }));
-  const names = new Set(board.units.flatMap((u) => sim.game.unitByName.get(u.name)?.traits ?? []));
+  const entries = board.units.map((u) => ({ name: u.name, stars: u.star, extraTraits: emblemTraits(u.items) }));
+  const names = new Set(entries.flatMap((u) => [...(sim.game.unitByName.get(u.name)?.traits ?? []), ...u.extraTraits]));
   for (const name of names) {
     if (opts.disabledTraits?.team === team && opts.disabledTraits.traits.has(name)) continue;
     const count = countTrait(name, entries, sim.game);
@@ -133,14 +140,22 @@ export function unmodelledTraits(board: Board, sim: SimData): string[] {
 
 export function fight(a: Board, b: Board, sim: SimData, opts: FightOptions): FightResult {
   const stage = opts.stage ?? 2;
+  const dt = opts.dt ?? DT;
   const rng = makeRng(opts.seed);
   const fighters: Fighter[] = [];
+  const itemsOf: string[][] = [];
   for (const [team, board] of [[0, a], [1, b]] as const) {
-    for (const p of board.units) fighters.push(buildFighter(p, team, fighters.length, sim, stage));
+    for (const p of board.units) {
+      const items = rollThiefsGloves(p.items ?? [], rng);
+      const f = buildFighter({ ...p, items }, team, fighters.length, sim, stage);
+      if (board.bonus) applyBonus(f, board.bonus);
+      fighters.push(f);
+      itemsOf.push(items);
+    }
   }
   const ctx: Ctx = {
     t: 0,
-    dt: DT,
+    dt,
     fighters,
     rng,
     opts,
@@ -149,24 +164,37 @@ export function fight(a: Board, b: Board, sim: SimData, opts: FightOptions): Fig
     onDamageHooks: [],
     beforeDeathHooks: [(f, _killer, c) => kitFor(f.name).beforeDeath?.(f, c) ?? false],
     onKillHooks: [],
+    onCastHooks: [],
     timers: [],
+    sim,
+    captivateSeconds: [0, 0],
+    levels: [a.level ?? a.units.length, b.level ?? b.units.length],
   };
 
-  applyTraitsAtStart(ctx, 0, sim);
-  applyTraitsAtStart(ctx, 1, sim);
+  const traitRunners = [startTraits(ctx, 0, sim), startTraits(ctx, 1, sim)];
+  itemsOf.forEach((items, i) => fighters[i] && startItemEffects(fighters[i], items, ctx));
   for (const f of fighters) kitFor(f.name).onStart?.(f, ctx);
   for (const f of fighters) f.hp = f.maxHp;
 
   const limit = opts.timeLimit ?? 30;
   let winner: 0 | 1 | null = null;
+  let nextSecond = 1;
   while (ctx.t < limit) {
-    ctx.t += DT;
+    ctx.t += dt;
     runTimers(ctx);
-    tickTraits(ctx, 0, sim);
-    tickTraits(ctx, 1, sim);
+    for (const tick of traitRunners) tick();
+    if (ctx.t + 1e-9 >= nextSecond) {
+      nextSecond++;
+      everySecond(ctx, opts.overtimeAt);
+    }
     for (const f of rng.shuffle(fighters)) if (f.alive) step(f, ctx);
-    const aliveA = fighters.some((f) => f.alive && f.team === 0);
-    const aliveB = fighters.some((f) => f.alive && f.team === 1);
+    let aliveA = false;
+    let aliveB = false;
+    for (const f of fighters) {
+      if (!f.alive) continue;
+      if (f.team === 0) aliveA = true;
+      else aliveB = true;
+    }
     if (!aliveA || !aliveB) {
       winner = aliveA ? 0 : aliveB ? 1 : null;
       break;
@@ -176,11 +204,47 @@ export function fight(a: Board, b: Board, sim: SimData, opts: FightOptions): Fig
   return {
     winner,
     duration: Math.min(ctx.t, limit),
-    survivors: winner === null ? 0 : fighters.filter((f) => f.alive && f.team === winner).length,
-    fighters: fighters.map((f) => ({ team: f.team, name: f.name, star: f.star, stats: f.stats, alive: f.alive })),
+    survivors: winner === null ? 0 : fighters.filter((f) => f.alive && !f.summoned && f.team === winner).length,
+    captivateSeconds: ctx.captivateSeconds,
+    fighters: fighters.filter((f) => !f.summoned).map((f) => ({ team: f.team, name: f.name, star: f.star, stats: f.stats, alive: f.alive })),
     activeTraits: [Object.fromEntries(ctx.traits[0]), Object.fromEntries(ctx.traits[1])],
     log: ctx.log ?? [],
   };
+}
+
+/** Thief's Gloves equips two random completed items for the fight. */
+function rollThiefsGloves(items: string[], rng: Rng): string[] {
+  if (!items.includes("Thief's Gloves")) return items;
+  const pool = COMBAT_ITEMS.filter((i) => i !== "Thief's Gloves");
+  return [...items, ...rng.shuffle(pool).slice(0, 2)];
+}
+
+function applyBonus(f: Fighter, b: TeamBonus): void {
+  f.ad += (b.ad ?? 0) * (f.state.baseAd ?? 0);
+  f.ap += b.ap ?? 0;
+  f.armor += b.resists ?? 0;
+  f.mr += b.resists ?? 0;
+  f.bonusAttackSpeed += b.attackSpeed ?? 0;
+  f.damageAmp += b.damageAmp ?? 0;
+  f.omnivamp += b.omnivamp ?? 0;
+  f.manaRegen += b.manaRegen ?? 0;
+  f.critChance += b.critChance ?? 0;
+  if (b.precision) f.state.precision = (f.state.precision ?? 0) + 1;
+  addMaxHp(f, (b.hp ?? 0) + (b.hpPct ?? 0) * f.maxHp);
+}
+
+/** Once-per-second effects: item pulses, Burn and overtime. */
+function everySecond(ctx: Ctx, overtimeAt: number | undefined): void {
+  const overtime = overtimeAt !== undefined && ctx.t > overtimeAt;
+  for (const f of [...ctx.fighters]) {
+    if (!f.alive) continue;
+    for (const fn of f.fx.second) fn();
+    if (overtime) f.damageAmp += OVERTIME_RAMP;
+    if ((f.state.burnUntil ?? 0) + 1e-9 < ctx.t || ctx.t + 1e-9 < (f.state.nextBurn ?? Infinity)) continue;
+    f.state.nextBurn = (f.state.nextBurn ?? ctx.t) + 1;
+    const src = byId(ctx, f.state.burnFrom ?? null);
+    if (src) dealDamage(src, f, (f.state.burnPercent ?? 0) * f.maxHp, 'true', ctx, { secondary: true });
+  }
 }
 
 function runTimers(ctx: Ctx): void {
@@ -203,12 +267,14 @@ function step(f: Fighter, ctx: Ctx): void {
   if (!target) return;
 
   if (f.maxMana > 0 && f.mana >= f.maxMana && kit.cast) {
+    const spent = f.maxMana;
     f.mana = 0;
     f.manaLockedUntil = ctx.t + RULES.manaLock;
     f.busyUntil = ctx.t + RULES.castTime;
     f.stats.casts++;
     say(ctx, `${label(f)} casts ${f.data.ability.name}`);
     kit.cast(f, target, ctx);
+    for (const hook of ctx.onCastHooks) hook(f, spent, ctx);
     return;
   }
 
@@ -249,25 +315,8 @@ function attack(f: Fighter, target: Fighter, ctx: Ctx): void {
     ricochet(f, target, dealt, ctx);
   }
   addMana(f, f.manaPerAttack, ctx);
+  for (const hook of f.fx.attack) hook();
   if (f.alive) kit.onAttack?.(f, target, ctx);
-}
-
-/** Trickshot: the attack bounces to the nearest other enemy for a share of the previous hit. */
-function ricochet(f: Fighter, from: Fighter, previous: number, ctx: Ctx): void {
-  let bounces = f.state.ricochets ?? 0;
-  let last = from;
-  let dmg = previous;
-  const hit = new Set([from.id]);
-  while (bounces-- > 0) {
-    const next = enemiesOf(f, ctx)
-      .filter((e) => !hit.has(e.id))
-      .sort((x, y) => dist(last, x) - dist(last, y))[0];
-    if (!next) return;
-    dmg *= f.state.ricochetShare ?? 0;
-    dealDamage(f, next, dmg, 'physical', ctx);
-    hit.add(next.id);
-    last = next;
-  }
 }
 
 /** Steps one hex toward the target, onto a free cell that gets closest to it. */

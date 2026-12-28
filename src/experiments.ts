@@ -20,7 +20,7 @@ export interface EarlyBoardOptions {
  * Places units the way most players do early: melee units on the front row, ranged units on the
  * back row, each in a random free column.
  */
-export function placeBoard(units: { name: string; star: Star; items?: Component[] }[], sim: SimData, rng: Rng): Board {
+export function placeBoard(units: { name: string; star: Star; items?: string[] }[], sim: SimData, rng: Rng): Board {
   const used = new Map<number, Set<number>>();
   const out: Placement[] = [];
   for (const u of units) {
