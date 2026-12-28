@@ -45,6 +45,16 @@ const COMPONENTS = [
   'Sparring Gloves',
 ];
 
+// The export leaves out health when it is the engine default. The four units this affects (Tibbers,
+// Locke, Shyvana, Sona) all show 1000 on https://wiki.leagueoflegends.com/en-us/TFT:Locke and friends.
+const DEFAULT_HP = 1000;
+
+// Units that traits summon. Their numbers are kept as raw per-tier curves (see src/traits.ts).
+const SUMMONS = {
+  'Infernal Idol': 'TFT19_Demonvision_InfernalIdol',
+  'Pentakill Ghoul': 'DA_19_Pentakill_Ghoul',
+};
+
 /** Curve rows come as [[star, value], ...] with gaps (e.g. [[1, 8], [4, 8]]); expand to stars 1-4. */
 function byStar(row) {
   const out = [];
@@ -94,8 +104,9 @@ async function main() {
       cost: unit.cost,
       role: src.role ?? null,
       stats: {
-        hp: s.hp,
-        adByStar: s.damageByStar ?? [s.damage, s.damage * 1.5, s.damage * 2.25, s.damage * 3],
+        hp: s.hp ?? DEFAULT_HP,
+        // Sona can't attack: her list is just [0, 0].
+        adByStar: s.damageByStar?.length >= 3 ? s.damageByStar : [1, 1.5, 2.25, 3].map((x) => (s.damageByStar?.[0] ?? s.damage) * x),
         attackSpeed: s.attackSpeed,
         armor: s.armor,
         mr: s.magicResist,
@@ -118,6 +129,34 @@ async function main() {
     components[item.name] = Object.fromEntries(Object.entries(item.curveTable ?? {}).map(([k, v]) => [k, v[0]?.[1] ?? 0]));
   }
 
+  // Completed items and emblems: everything craftable from two components.
+  const nameByApi = new Map(lookup.items.map((i) => [i.apiName, i.name]));
+  const items = {};
+  for (const item of lookup.items) {
+    if (item.composition?.length !== 2) continue;
+    items[item.name] = {
+      apiName: item.apiName,
+      from: item.composition.map((api) => nameByApi.get(api) ?? api),
+      emblem: item.name.endsWith(' Emblem'),
+      values: Object.fromEntries(Object.entries(item.curveTable ?? {}).map(([k, v]) => [k, v[0]?.[1] ?? 0])),
+    };
+  }
+
+  const summons = {};
+  for (const [name, api] of Object.entries(SUMMONS)) {
+    const u = byApi.get(api);
+    if (!u) throw new Error(`Summon not found in the export: ${api}`);
+    summons[name] = {
+      attackSpeed: u.stats.attackSpeed,
+      armor: u.stats.armor,
+      mr: u.stats.magicResist,
+      mana: u.stats.mana,
+      startMana: u.stats.initialMana,
+      hp: u.stats.hp,
+      curves: u.curveTable,
+    };
+  }
+
   const meta = lookup._metadata ?? {};
   const out = {
     set: SET,
@@ -126,6 +165,8 @@ async function main() {
     units,
     roles,
     components,
+    items,
+    summons,
   };
   await writeFile(OUT_FILE, `${JSON.stringify(out, null, 1)}\n`);
   console.log(`Saved combat data for ${units.length} of ${setData.units.length} units (${meta.release ?? 'unknown release'}).`);

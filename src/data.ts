@@ -1,6 +1,6 @@
 /**
  * Validates set19.combat.json. Units with missing numbers are left out of the simulator and listed
- * in `issues` (a few Set 19 units, such as Tibbers or Sona, have no health in the export).
+ * in `issues`.
  */
 import type { CombatDataFile, CombatUnitData } from './types';
 
@@ -41,6 +41,8 @@ export function loadCombatData(raw: unknown): { data: CombatDataFile; issues: st
       units,
       roles: (isRecord(raw.roles) ? raw.roles : {}) as Record<string, string>,
       components: raw.components as Record<string, Record<string, number>>,
+      items: (isRecord(raw.items) ? raw.items : {}) as CombatDataFile['items'],
+      summons: (isRecord(raw.summons) ? raw.summons : {}) as CombatDataFile['summons'],
     },
     issues,
   };

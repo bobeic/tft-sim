@@ -19,6 +19,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "fit:strength": "node scripts/fit-strength.mjs",
+    "sim:habits": "node scripts/sim-habits.mjs",
+    "fetch:guides": "node scripts/fetch-guides.mjs",
     "fetch:comps": "node scripts/fetch-early-comps.mjs"
   },
   "devDependencies": {

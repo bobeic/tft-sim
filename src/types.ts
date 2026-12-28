@@ -33,11 +33,33 @@ export interface CombatDataFile {
   units: CombatUnitData[];
   roles: Record<string, string>;
   components: Record<string, Record<string, number>>;
+  /** Completed items and emblems by name (optional so old data files still load). */
+  items?: Record<string, ItemData>;
+  /** Units that traits summon (Infernal Idol, Pentakill Ghoul), with raw per-tier curves. */
+  summons?: Record<string, SummonData>;
+}
+
+export interface ItemData {
+  apiName: string;
+  /** The two components it is built from. */
+  from: string[];
+  emblem: boolean;
+  values: Record<string, number>;
+}
+
+export interface SummonData {
+  attackSpeed: number;
+  armor: number;
+  mr: number;
+  mana: number;
+  startMana: number;
+  hp: number;
+  curves: Record<string, [number, number][]>;
 }
 
 export type Star = 1 | 2 | 3;
 
-/** Item components, the only items the simulator models so far (stage 2 rarely has full items). */
+/** Item components. Completed items are looked up by name in the combat data (see items.ts). */
 export type Component =
   | 'B.F. Sword'
   | 'Recurve Bow'
@@ -54,11 +76,32 @@ export interface Placement {
   star: Star;
   row: number;
   col: number;
-  items?: Component[];
+  /** Component or completed item names, up to three. */
+  items?: string[];
+}
+
+/** Flat bonuses for a whole team, from augments. Percentages are fractions (0.1 = +10%). */
+export interface TeamBonus {
+  hp?: number;
+  hpPct?: number;
+  ad?: number;
+  ap?: number;
+  /** Armor and magic resist. */
+  resists?: number;
+  attackSpeed?: number;
+  damageAmp?: number;
+  omnivamp?: number;
+  manaRegen?: number;
+  critChance?: number;
+  /** Abilities can crit. */
+  precision?: boolean;
 }
 
 export interface Board {
   units: Placement[];
+  /** Player level, read by Gu Feng. Defaults to the number of units. */
+  level?: number;
+  bonus?: TeamBonus;
 }
 
 export type DamageType = 'physical' | 'magic' | 'true';
@@ -85,6 +128,18 @@ export interface FighterStats {
   healing: number;
   shielding: number;
   casts: number;
+  kills: number;
+}
+
+export interface ItemHooks {
+  /** After this unit deals damage. */
+  dealt: ((tgt: Fighter, dealt: number, isAttack: boolean, crit: boolean) => void)[];
+  /** After this unit takes damage. */
+  taken: ((src: Fighter, dealt: number, isAttack: boolean) => void)[];
+  /** After this unit attacks. */
+  attack: (() => void)[];
+  /** Once per second while alive. */
+  second: (() => void)[];
 }
 
 /** A unit during a fight. Mutable on purpose: the engine updates it every tick. */
@@ -136,6 +191,10 @@ export interface Fighter {
   attackCount: number;
   /** Number of item components held (Hitmaker's Big Shot goes to the unit with the most). */
   itemCount: number;
+  /** Item effects that react to events; empty for units without such items. */
+  fx: ItemHooks;
+  /** Summoned by a trait: doesn't count as a survivor for player damage. */
+  summoned: boolean;
   /** Free-form per-unit state for abilities and traits. */
   state: Record<string, number>;
   stats: FighterStats;
@@ -147,6 +206,10 @@ export interface FightOptions {
   stage?: number;
   /** Seconds before the fight is called a draw. Defaults to 30. */
   timeLimit?: number;
+  /** Seconds after which overtime makes everyone deal more and more damage. Off by default. */
+  overtimeAt?: number;
+  /** Seconds per tick. Defaults to 0.05; whole games use 0.1, which is about twice as fast. */
+  dt?: number;
   /** Traits switched off for one side, to measure what a trait is worth to that side. */
   disabledTraits?: { team: 0 | 1; traits: ReadonlySet<string> };
   /** Switch off all trait effects. */
@@ -159,9 +222,11 @@ export interface FightResult {
   /** 0 or 1 for the side that won, null for a draw (time ran out). */
   winner: 0 | 1 | null;
   duration: number;
-  /** Units left alive on the winning side. */
+  /** Champions left alive on the winning side (summons don't count). */
   survivors: number;
   fighters: { team: 0 | 1; name: string; star: Star; stats: FighterStats; alive: boolean }[];
+  /** Seconds of Captivate each side applied (Classical; unlocks Thresh). */
+  captivateSeconds: [number, number];
   /** Active traits per side with their count, e.g. { Slayer: 2 }. */
   activeTraits: [Record<string, number>, Record<string, number>];
   log: string[];

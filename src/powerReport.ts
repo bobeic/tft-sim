@@ -20,7 +20,7 @@ export interface PowerReportOptions {
 
 /**
  * Board shapes per stage. Cost odds follow the level's shop odds (level 4: 55/30/15, level 6:
- * 25/40/30 plus 5% 4-costs, folded into 3-costs since 4-costs aren't coded). Two-star chances are
+ * 25/40/30 plus 5% 4-costs, folded into 3-costs because this report stops at 3-costs). Two-star chances are
  * estimates of how often a fielded unit is upgraded by then.
  */
 export function stages(pool: StageSetup['pool']): StageSetup[] {
@@ -125,9 +125,9 @@ ${twoCostRows.map((r) => `| ${r.name} | ${pct(r.a?.winRate ?? 0)} | ${pct(r.b?.w
 ## What is and isn't modelled
 
 - **Coded by hand:** every 1-, 2- and 3-cost ability with data (${pool.length} units). Traits: ${[...MODELLED_TRAITS].sort().join(', ')}.
-- **Traits these units can activate that have no effect yet:** ${notModelled.join(', ')}. Rock's Infernal Idol, Illbeats' mixer and EDM upgrades depend on in-game choices or summons; unique traits (Emo, Composer, Indie) are mostly economy. Boards that rely on them are undersold.
+- **Traits these units can activate that have no effect yet:** ${notModelled.join(', ')}. Boards that rely on them are undersold.
 - **Simplified:** Beach Pop assumes its instrument sits next to your Beach Pop units; True Damage assumes the A-Side; Hitmaker's Big Shot goes to the unit holding the most components; Heartsteel Bias choices, Ionic Spark's 7+ rewards and EDM upgrades are left out. Dashes, cones and lines use simple shapes (target plus adjacent enemies).
-- **Boards:** melee units on the front row, ranged on the back row, random columns. No items except where stated. 4- and 5-costs are not in the pools yet.
+- **Boards:** melee units on the front row, ranged on the back row, random columns. No items except where stated. This report stops at 3-costs.
 - **Assumed engine rules** (Riot doesn't publish these): tanks gain mana from damage taken as 1% of pre-mitigation plus 3% of post-mitigation damage (max 42.5 per hit); 1 s mana lock and 0.5 s cast time; one hex every 0.36 s; 2★ = 1.8× health.
 ${issues.length > 0 ? `- **Left out (missing numbers in the data export):** ${issues.join('; ')}.\n` : ''}
 Source: ${combat.source}.

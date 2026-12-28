@@ -61,12 +61,13 @@ export function loadSetData(raw: unknown): GameData {
 
 /**
  * Count of one trait on a board. Each distinct champion counts once. Star-counted traits (K/DA)
- * add up each distinct champion's highest star level, so a second copy adds nothing.
+ * add up each distinct champion's highest star level, so a second copy adds nothing. `extraTraits`
+ * are traits from emblems.
  */
-export function countTrait(traitName: string, board: readonly { name: string; stars: number }[], data: GameData): number {
+export function countTrait(traitName: string, board: readonly { name: string; stars: number; extraTraits?: readonly string[] }[], data: GameData): number {
   const best = new Map<string, number>();
   for (const e of board) {
-    if (!data.unitByName.get(e.name)?.traits.includes(traitName)) continue;
+    if (!data.unitByName.get(e.name)?.traits.includes(traitName) && !e.extraTraits?.includes(traitName)) continue;
     best.set(e.name, Math.max(best.get(e.name) ?? 0, e.stars));
   }
   if (data.starCountedTraits.has(traitName)) return [...best.values()].reduce((sum, s) => sum + s, 0);

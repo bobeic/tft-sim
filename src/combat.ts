@@ -4,7 +4,7 @@
  */
 import { hexDistance } from './hex';
 import type { Rng } from './rng';
-import type { DamageType, Fighter, FightOptions, TimedBuff } from './types';
+import type { DamageType, Fighter, FightOptions, ItemData, SummonData, TimedBuff } from './types';
 
 /** Assumed engine constants. Riot does not publish these; see docs/decisions/0001-battle-simulator.md. */
 export const RULES = {
@@ -42,6 +42,19 @@ export interface Ctx {
   onKillHooks: ((killer: Fighter | null, victim: Fighter, ctx: Ctx) => void)[];
   /** Delayed and repeating effects (damage over time, delayed hits), run at the start of a tick. */
   timers: { at: number; fn: () => void }[];
+  /** Hooks for "when a unit casts" (Ionic Spark item). */
+  onCastHooks: ((f: Fighter, manaSpent: number, ctx: Ctx) => void)[];
+  sim: SimLookups;
+  /** Total seconds of Captivate each side has applied. */
+  captivateSeconds: [number, number];
+  /** Player level per side, read by Gu Feng. */
+  levels: [number, number];
+}
+
+/** The parts of the sim data that items and traits read during a fight. */
+export interface SimLookups {
+  items: Readonly<Record<string, ItemData>>;
+  summons: Readonly<Record<string, SummonData>>;
 }
 
 /** Runs `fn` after `delay` seconds. */
@@ -67,11 +80,17 @@ export function value(f: Fighter, row: string): number {
   return f.data.ability.values[row]?.[f.star - 1] ?? 0;
 }
 
+/** Debuffs that don't stack in TFT: two sources of 30% Shred are still 30%, so the strongest counts. */
+const STRONGEST_ONLY: ReadonlySet<TimedBuff['stat']> = new Set(['wound', 'shred', 'sunder', 'weaken']);
+
 function buffTotal(f: Fighter, stat: TimedBuff['stat'], t: number): number {
+  if (f.buffs.length === 0) return 0;
+  const strongest = STRONGEST_ONLY.has(stat);
   let sum = 0;
   for (const b of f.buffs) {
     if (b.stat !== stat || t < b.from || t >= b.until) continue;
-    sum += b.decays ? b.amount * (1 - (t - b.from) / (b.until - b.from)) : b.amount;
+    const amount = b.decays ? b.amount * (1 - (t - b.from) / (b.until - b.from)) : b.amount;
+    sum = strongest ? Math.max(sum, amount) : sum + amount;
   }
   return sum;
 }
@@ -82,14 +101,16 @@ export function attackSpeed(f: Fighter, t: number): number {
 }
 
 export function damageAmp(f: Fighter, t: number): number {
-  return f.damageAmp + buffTotal(f, 'damageAmp', t) - buffTotal(f, 'weaken', t);
+  const flail = (f.state.flailUntil ?? 0) > t ? (f.state.flailStacks ?? 0) * (f.state.flailAmp ?? 0) : 0;
+  return f.damageAmp + flail + buffTotal(f, 'damageAmp', t) - buffTotal(f, 'weaken', t);
 }
 
 /** Extra durability from traits that scale with missing health (Juggernaut) lives in state. */
 function durability(f: Fighter, t: number): number {
   const jug = (f.state.jugMin ?? 0) + ((f.state.jugMax ?? 0) - (f.state.jugMin ?? 0)) * (1 - f.hp / f.maxHp);
   const shroud = (f.state.untargetableUntil ?? 0) > t ? (f.state.untargetableDurability ?? 0) : 0;
-  return Math.min(0.9, f.durability + jug + shroud);
+  const timed = (f.state.timedDurabilityUntil ?? 0) > t ? (f.state.timedDurability ?? 0) : 0;
+  return Math.min(0.9, f.durability + jug + shroud + timed + (f.state.itemDurability ?? 0));
 }
 
 function omnivamp(f: Fighter): number {
@@ -126,22 +147,25 @@ export function byId(ctx: Ctx, id: number | null): Fighter | undefined {
 
 export function addMana(f: Fighter, amount: number, ctx: Ctx): void {
   if (f.maxMana <= 0 || ctx.t < f.manaLockedUntil) return;
-  f.mana = Math.min(f.maxMana, f.mana + amount);
+  f.mana = Math.min(f.maxMana, f.mana + amount * (1 + (f.state.manaMult ?? 0)));
 }
 
 /** Heals `tgt`, reduced by Wound. */
 export function heal(src: Fighter, tgt: Fighter, amount: number, ctx: Ctx): void {
   if (!tgt.alive || amount <= 0) return;
   const wound = Math.min(1, buffTotal(tgt, 'wound', ctx.t));
-  const healed = Math.min(amount * (1 - wound), tgt.maxHp - tgt.hp);
+  const healed = Math.min(amount * (1 - wound) * (1 + (tgt.state.healShieldAmp ?? 0)), tgt.maxHp - tgt.hp);
+  tgt.state.received = (tgt.state.received ?? 0) + healed;
   tgt.hp += healed;
   src.stats.healing += healed;
 }
 
 export function shield(src: Fighter, tgt: Fighter, amount: number, duration: number, ctx: Ctx): void {
   if (!tgt.alive || amount <= 0) return;
-  tgt.shields.push({ amount, until: ctx.t + duration });
-  src.stats.shielding += amount;
+  const scaled = amount * (1 + (tgt.state.healShieldAmp ?? 0));
+  tgt.shields.push({ amount: scaled, until: ctx.t + duration });
+  tgt.state.received = (tgt.state.received ?? 0) + scaled;
+  src.stats.shielding += scaled;
 }
 
 /** Adds max health (and current health with it). Sett's passive scales every bonus. */
@@ -157,6 +181,8 @@ export interface DamageOptions {
   canCrit?: boolean;
   /** Share of the target's MR to ignore (Evelynn). */
   mrIgnore?: number;
+  /** Share of the target's armor to ignore (Zeri, Yone). */
+  armorIgnore?: number;
   /** Set for follow-up damage (True Damage bonus) so hooks don't trigger on it again. */
   secondary?: boolean;
 }
@@ -168,19 +194,27 @@ export interface DamageOptions {
 export function dealDamage(src: Fighter, tgt: Fighter, raw: number, type: DamageType, ctx: Ctx, o: DamageOptions = {}): number {
   if (!tgt.alive || raw <= 0) return 0;
   let dmg = raw;
-  const crit = o.canCrit === true && ctx.rng.next() < src.critChance;
-  if (crit) dmg *= src.critMultiplier;
+  // Attacks can always crit; abilities only with Precision (Infinity Edge, Jeweled Gauntlet, Renegade).
+  const precision = src.state.precision ?? 0;
+  const mayCrit = o.canCrit === true || (precision > 0 && !o.secondary && type !== 'true');
+  const crit = mayCrit && ctx.rng.next() < src.critChance;
+  if (crit) dmg *= src.critMultiplier + Math.max(0, precision - 1) * 0.1;
   if (o.isAttack) src.state.lastCrit = crit ? 1 : 0;
-  dmg *= Math.max(0, 1 + damageAmp(src, ctx.t));
+  const versusTank = src.state.tankAmp && (tgt.data.role ?? '').includes('Tank') ? src.state.tankAmp : 0;
+  dmg *= Math.max(0, 1 + damageAmp(src, ctx.t) + versusTank);
   const pre = dmg;
   if (type === 'physical') {
-    const armor = tgt.armor * (1 - Math.min(1, buffTotal(tgt, 'sunder', ctx.t)));
+    const armor = tgt.armor * (1 - Math.min(1, buffTotal(tgt, 'sunder', ctx.t))) * (1 - (o.armorIgnore ?? 0));
     dmg *= 100 / (100 + Math.max(0, armor));
   } else if (type === 'magic') {
     const mr = tgt.mr * (1 - Math.min(1, buffTotal(tgt, 'shred', ctx.t))) * (1 - (o.mrIgnore ?? 0));
     dmg *= 100 / (100 + Math.max(0, mr));
   }
   if (type !== 'true') dmg *= 1 - durability(tgt, ctx.t);
+  if (o.isAttack && tgt.state.attackReduction) dmg *= 1 - tgt.state.attackReduction;
+  // R&B: the team takes less damage from abilities.
+  if (!o.isAttack && type !== 'true' && tgt.state.abilityBlock) dmg *= 1 - tgt.state.abilityBlock;
+  dmg *= 1 + ((tgt.state.vulnerableUntil ?? 0) > ctx.t ? (tgt.state.vulnerable ?? 0) : 0);
   // Classical: enemies Captivated by a Classical team deal less damage.
   if ((src.state.captivatedUntil ?? 0) > ctx.t) dmg *= 1 - (src.state.captivateReduction ?? 0);
   // Assassins take 15% less damage from anyone but their current target.
@@ -206,7 +240,11 @@ export function dealDamage(src: Fighter, tgt: Fighter, raw: number, type: Damage
 
   const vamp = omnivamp(src);
   if (vamp > 0) heal(src, src, dmg * vamp, ctx);
-  if (!o.secondary) for (const hook of ctx.onDamageHooks) hook(src, tgt, dmg, ctx);
+  if (!o.secondary) {
+    for (const hook of ctx.onDamageHooks) hook(src, tgt, dmg, ctx);
+    for (const hook of src.fx.dealt) hook(tgt, dmg, o.isAttack === true, crit);
+    for (const hook of tgt.fx.taken) hook(src, dmg, o.isAttack === true);
+  }
   if (tgt.hp <= 0) kill(tgt, src, ctx);
   return dealt;
 }
@@ -216,6 +254,7 @@ export function kill(f: Fighter, killer: Fighter | null, ctx: Ctx): void {
   for (const hook of ctx.beforeDeathHooks) if (hook(f, killer, ctx)) return;
   f.alive = false;
   f.hp = 0;
+  if (killer) killer.stats.kills++;
   say(ctx, `${label(f)} dies`);
   for (const hook of ctx.onKillHooks) hook(killer, f, ctx);
 }
@@ -226,7 +265,10 @@ export function kill(f: Fighter, killer: Fighter | null, ctx: Ctx): void {
  */
 export function captivate(by: Fighter, tgt: Fighter, seconds: number, ctx: Ctx): void {
   if (!tgt.alive) return;
-  tgt.state.captivatedUntil = Math.max(tgt.state.captivatedUntil ?? 0, ctx.t + seconds);
+  // Seconds of Captivate this side has applied: Classical turns them into damage amp and Thresh's unlock.
+  const before = Math.max(tgt.state.captivatedUntil ?? 0, ctx.t);
+  tgt.state.captivatedUntil = Math.max(before, ctx.t + seconds);
+  ctx.captivateSeconds[by.team] += tgt.state.captivatedUntil - before;
   tgt.state.captivateReduction = (ctx.traits[by.team].get('Classical') ?? 0) >= 2 ? 0.1 : 0;
 }
 
@@ -244,6 +286,27 @@ export function shieldTotal(f: Fighter, t: number): number {
 }
 
 export function stun(tgt: Fighter, seconds: number, ctx: Ctx): void {
-  if (!tgt.alive) return;
+  if (!tgt.alive || ctx.t < (tgt.state.unstoppableUntil ?? 0)) return;
   tgt.stunnedUntil = Math.max(tgt.stunnedUntil, ctx.t + seconds);
+}
+
+/**
+ * Burn (1% max health per second as true damage) and Wound (33% less healing). Burn doesn't stack:
+ * a new one only refreshes the duration. The engine deals the damage once per second.
+ */
+export function burn(src: Fighter, tgt: Fighter, percent: number, wound: number, seconds: number, ctx: Ctx): void {
+  if (!tgt.alive) return;
+  const until = ctx.t + seconds;
+  if ((tgt.state.burnUntil ?? 0) <= ctx.t) tgt.state.nextBurn = ctx.t + 1;
+  tgt.state.burnUntil = Math.max(tgt.state.burnUntil ?? 0, until);
+  tgt.state.burnPercent = percent;
+  tgt.state.burnFrom = src.id;
+  debuff(tgt, 'wound', wound, seconds, ctx);
+}
+
+/** Adds a non-stacking debuff, extending the running one of the same strength instead of piling up entries. */
+export function debuff(tgt: Fighter, stat: 'wound' | 'shred' | 'sunder' | 'weaken', amount: number, seconds: number, ctx: Ctx): void {
+  const running = tgt.buffs.find((b) => b.stat === stat && b.amount === amount && b.until > ctx.t);
+  if (running) running.until = Math.max(running.until, ctx.t + seconds);
+  else tgt.buffs.push({ stat, amount, from: ctx.t, until: ctx.t + seconds });
 }

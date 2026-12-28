@@ -119,7 +119,7 @@ ${traits.map((t) => `| ${t.trait} | ${t.units.join(' + ')} | ${pct(t.winRateOn)}
 
 - **Coded by hand:** every 1-cost ability. Traits with combat effects at the breakpoints an early board reaches: ${[...MODELLED_TRAITS].sort().join(', ')}.
 - **This report uses 1-costs only** (partners and enemies), so it reflects early stage 2. For 2- and 3-costs and stage 3, see \`set19-unit-power.md\`.
-- **Not yet:** full items, augments, Heartsteel Bias choices, Kayn's Shadow Assassin form and Pentakill ghouls are not modelled. Economy parts of traits (Hype, Bling, gifts) are out of scope for a fight simulator.
+- **Not yet:** items and augments are left out of these boards on purpose, and Heartsteel Bias choices and Kayn's Shadow Assassin form are simplified. Economy parts of traits (Hype, Bling, gifts) are out of scope for a fight simulator.
 - **Assumed engine rules** (Riot doesn't publish these): tanks gain mana from damage taken as 1% of pre-mitigation plus 3% of post-mitigation damage (max 42.5 per hit); 1 s mana lock and 0.5 s cast time; one hex every 0.36 s; 2★ = 1.8× health; Fighter attack speed +10% at stage 2. Targeting is nearest enemy, with no line-of-path for projectiles.
 ${issues.length > 0 ? `- **Left out (missing numbers in the data export):** ${issues.join('; ')}.\n` : ''}
 Source: ${combat.source}.

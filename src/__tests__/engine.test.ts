@@ -3,6 +3,8 @@ import { RULES, dealDamage, type Ctx } from '../combat';
 import { fight, unmodelledTraits } from '../engine';
 import { makeRng } from '../rng';
 import type { Fighter } from '../types';
+import rawCombat from '../../data/set19.combat.json';
+import { loadCombatData } from '../data';
 import { board, combat, sim } from './fixtures';
 
 function ctxFor(fighters: Fighter[]): Ctx {
@@ -17,7 +19,11 @@ function ctxFor(fighters: Fighter[]): Ctx {
     onDamageHooks: [],
     beforeDeathHooks: [],
     onKillHooks: [],
+    onCastHooks: [],
     timers: [],
+    sim,
+    captivateSeconds: [0, 0],
+    levels: [1, 1],
   };
 }
 
@@ -31,8 +37,9 @@ function dummy(over: Partial<Fighter> = {}): Fighter {
     armor: 0, mr: 0, mana: 0, maxMana: 0, manaPerAttack: 0, manaRegen: 0, gainsManaFromDamage: false,
     range: 1, critChance: 0, critMultiplier: 1.4, durability: 0, flatReduction: 0, damageAmp: 0, omnivamp: 0,
     shields: [], buffs: [], stunnedUntil: 0, busyUntil: 0, manaLockedUntil: 0, nextAttackAt: 0, nextMoveAt: 0,
-    targetId: null, attackCount: 0, itemCount: 0, state: {},
-    stats: { damageDealt: 0, damageTaken: 0, healing: 0, shielding: 0, casts: 0 },
+    targetId: null, attackCount: 0, itemCount: 0, state: {}, summoned: false,
+    fx: { dealt: [], taken: [], attack: [], second: [] },
+    stats: { damageDealt: 0, damageTaken: 0, healing: 0, shielding: 0, casts: 0, kills: 0 },
     ...over,
   };
 }
@@ -123,12 +130,14 @@ describe('fight', () => {
   });
 
   it('reports active traits that have no combat effect yet', () => {
-    expect(unmodelledTraits(board({ name: 'Olaf' }, { name: 'Varus' }, { name: 'Camille' }), sim)).toEqual(['Rock']);
+    expect(unmodelledTraits(board({ name: 'Malzahar' }), sim)).toEqual(['Composer']);
     expect(unmodelledTraits(board({ name: 'Katarina' }, { name: 'Kayn' }), sim)).toEqual([]);
   });
 
   it('leaves out units with missing numbers and says why', () => {
-    expect(combat.issues.some((i) => i.startsWith('Tibbers'))).toBe(true);
-    expect(sim.units.has('Tibbers')).toBe(false);
+    expect(combat.issues).toEqual([]);
+    const broken = loadCombatData({ ...rawCombat, units: [{ ...rawCombat.units[0], stats: {} }] });
+    expect(broken.data.units).toEqual([]);
+    expect(broken.issues[0]).toMatch(/missing hp/);
   });
 });
