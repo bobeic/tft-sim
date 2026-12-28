@@ -1,0 +1,529 @@
+{
+ "note": "Fitted by npm run fit:strength; see src/game/strength.ts",
+ "fights": 60000,
+ "accuracy": 0.922,
+ "model": {
+  "units": {
+   "Elise": -0.082,
+   "Gnar": -0.365,
+   "Katarina": 0.187,
+   "Kayn": -0.022,
+   "Kennen": 0.135,
+   "Kobuko": 0.001,
+   "Lillia": -0.044,
+   "Neeko": -0.259,
+   "Olaf": 0.058,
+   "Sett": -0.048,
+   "Taric": 0.054,
+   "Varus": -0.092,
+   "Yunara": -0.31,
+   "Ziggs": -0.134,
+   "Zoe": -0.232,
+   "Annie": 0.249,
+   "Ashe": -0.039,
+   "Camille": 0.299,
+   "Ezreal": -0.134,
+   "Gragas": 0.356,
+   "Illaoi": 0.222,
+   "Jax": 0.196,
+   "Karthus": 0.215,
+   "Lucian": -0.383,
+   "Lulu": -0.24,
+   "Lux": 0.182,
+   "Nasus": 0.58,
+   "Qiyana": 0.123,
+   "Renata Glasc": -0.045,
+   "Renekton": 0.233,
+   "Samira": -0.155,
+   "Seraphine": -0.067,
+   "Tristana": 0.046,
+   "Amumu": 0.564,
+   "Bard": 0.055,
+   "Braum": 0.378,
+   "Briar": 0.772,
+   "Draven": 0.131,
+   "Ekko": 0.304,
+   "Evelynn": 0.546,
+   "Galio": 0.314,
+   "K'Sante": 0.363,
+   "Kai'Sa": -0.165,
+   "Malzahar": 0.2,
+   "Senna": 0.595,
+   "Swain": 0.237,
+   "Syndra": 0.434,
+   "Tibbers": 0.588,
+   "Viego": 0.375,
+   "Ahri": 0.449,
+   "Alistar": 0.675,
+   "Alune": 0.279,
+   "Aurora": 0.423,
+   "Garen": 0.526,
+   "Graves": 0.947,
+   "Jhin": -0.054,
+   "Jinx": 0.517,
+   "Kayle": 0.624,
+   "Leona": 0.864,
+   "Locke": 0.649,
+   "Mel": 0.747,
+   "Shyvana": 0.934,
+   "Thresh": 0.576,
+   "Vayne": 0.595,
+   "Wukong": 1.086,
+   "Xayah": 0.803,
+   "Yasuo": 0.763,
+   "Yone": 0.908,
+   "Yorick": 0.944,
+   "Yuumi": 0.551,
+   "Zac": 0.897,
+   "Akali (True Damage)": 1.497,
+   "Akali (K/DA)": 0.9,
+   "Aphelios": 0.892,
+   "Dr. Mundo": 0.933,
+   "Gwen": 0.941,
+   "Janna": 0.783,
+   "Lee Sin": 1.148,
+   "Miss Fortune": 0.817,
+   "Mordekaiser": 1.209,
+   "Nidalee": 1.309,
+   "Nunu & Willump": 1.265,
+   "Pyke": 1.037,
+   "Rell": 0.892,
+   "Taliyah": 0.647,
+   "Teemo": 0.471,
+   "Twisted Fate": 0.727,
+   "Vi": 1.434,
+   "Vladimir": 0.877,
+   "Zeri": 0.109,
+   "Baron Nashor": 1.629,
+   "Rakan": 1.443,
+   "Smeech": 1.788,
+   "Sona": 0.894
+  },
+  "stars": {
+   "1": [
+    0.597,
+    1.218
+   ],
+   "2": [
+    0.624,
+    1.303
+   ],
+   "3": [
+    0.575,
+    1.224
+   ],
+   "4": [
+    0.609,
+    2.407
+   ],
+   "5": [
+    0.66,
+    2.826
+   ],
+   "7": [
+    0.755,
+    2.567
+   ]
+  },
+  "items": {
+   "tank": {
+    "Adaptive Helm": 0.545,
+    "Archangel's Staff": 0.351,
+    "Bloodthirster": 0.502,
+    "Blue Buff": 0.418,
+    "Bramble Vest": 0.609,
+    "Crownguard": 0.353,
+    "Deathblade": 0.199,
+    "Dragon's Claw": 0.395,
+    "Edge of Night": 0.288,
+    "Evenshroud": 0.419,
+    "Gargoyle Stoneplate": 0.344,
+    "Giant Slayer": 0.255,
+    "Guinsoo's Rageblade": 0.352,
+    "Hand Of Justice": 0.403,
+    "Hextech Gunblade": 0.421,
+    "Infinity Edge": 0.142,
+    "Ionic Spark": 0.575,
+    "Jeweled Gauntlet": 0.171,
+    "Kraken's Fury": 0.159,
+    "Last Whisper": 0.252,
+    "Morellonomicon": 0.406,
+    "Nashor's Tooth": 0.317,
+    "Protector's Vow": 0.421,
+    "Quicksilver": 0.253,
+    "Rabadon's Deathcap": 0.223,
+    "Red Buff": 0.425,
+    "Spear of Shojin": 0.344,
+    "Spirit Visage": 0.612,
+    "Steadfast Heart": 0.367,
+    "Sterak's Gage": 0.457,
+    "Striker's Flail": 0.213,
+    "Sunfire Cape": 0.594,
+    "Thief's Gloves": 1.039,
+    "Titan's Resolve": 0.574,
+    "Void Staff": 0.236,
+    "Warmog's Armor": 0.446
+   },
+   "adRanged": {
+    "Adaptive Helm": 0.273,
+    "Archangel's Staff": 0.206,
+    "Bloodthirster": 0.272,
+    "Blue Buff": 0.413,
+    "Bramble Vest": 0.182,
+    "Crownguard": 0.117,
+    "Deathblade": 0.588,
+    "Dragon's Claw": 0.152,
+    "Edge of Night": 0.244,
+    "Evenshroud": 0.122,
+    "Gargoyle Stoneplate": 0.201,
+    "Giant Slayer": 0.613,
+    "Guinsoo's Rageblade": 0.612,
+    "Hand Of Justice": 0.534,
+    "Hextech Gunblade": 0.547,
+    "Infinity Edge": 0.611,
+    "Ionic Spark": 0.133,
+    "Jeweled Gauntlet": 0.214,
+    "Kraken's Fury": 0.639,
+    "Last Whisper": 0.549,
+    "Morellonomicon": 0.463,
+    "Nashor's Tooth": 0.532,
+    "Protector's Vow": 0.251,
+    "Quicksilver": 0.395,
+    "Rabadon's Deathcap": 0.084,
+    "Red Buff": 0.721,
+    "Spear of Shojin": 0.444,
+    "Spirit Visage": 0.306,
+    "Steadfast Heart": 0.234,
+    "Sterak's Gage": 0.676,
+    "Striker's Flail": 0.405,
+    "Sunfire Cape": 0.165,
+    "Thief's Gloves": 0.896,
+    "Titan's Resolve": 0.388,
+    "Void Staff": 0.349,
+    "Warmog's Armor": 0.169
+   },
+   "apRanged": {
+    "Adaptive Helm": 0.478,
+    "Archangel's Staff": 0.656,
+    "Bloodthirster": 0.257,
+    "Blue Buff": 0.613,
+    "Bramble Vest": 0.172,
+    "Crownguard": 0.182,
+    "Deathblade": 0.135,
+    "Dragon's Claw": 0.17,
+    "Edge of Night": 0.292,
+    "Evenshroud": 0.179,
+    "Gargoyle Stoneplate": -0.006,
+    "Giant Slayer": 0.59,
+    "Guinsoo's Rageblade": 0.601,
+    "Hand Of Justice": 0.557,
+    "Hextech Gunblade": 0.705,
+    "Infinity Edge": 0.286,
+    "Ionic Spark": 0.279,
+    "Jeweled Gauntlet": 0.578,
+    "Kraken's Fury": 0.249,
+    "Last Whisper": 0.334,
+    "Morellonomicon": 0.665,
+    "Nashor's Tooth": 0.482,
+    "Protector's Vow": 0.301,
+    "Quicksilver": 0.346,
+    "Rabadon's Deathcap": 0.424,
+    "Red Buff": 0.636,
+    "Spear of Shojin": 0.617,
+    "Spirit Visage": 0.354,
+    "Steadfast Heart": 0.271,
+    "Sterak's Gage": 0.285,
+    "Striker's Flail": 0.438,
+    "Sunfire Cape": 0.136,
+    "Thief's Gloves": 1.032,
+    "Titan's Resolve": 0.496,
+    "Void Staff": 0.673,
+    "Warmog's Armor": 0.219
+   },
+   "adMelee": {
+    "Adaptive Helm": 0.253,
+    "Archangel's Staff": 0.135,
+    "Bloodthirster": 0.503,
+    "Blue Buff": 0.227,
+    "Bramble Vest": 0.309,
+    "Crownguard": 0.187,
+    "Deathblade": 0.436,
+    "Dragon's Claw": 0.252,
+    "Edge of Night": 0.428,
+    "Evenshroud": 0.347,
+    "Gargoyle Stoneplate": 0.291,
+    "Giant Slayer": 0.412,
+    "Guinsoo's Rageblade": 0.441,
+    "Hand Of Justice": 0.423,
+    "Hextech Gunblade": 0.545,
+    "Infinity Edge": 0.331,
+    "Ionic Spark": 0.385,
+    "Jeweled Gauntlet": 0.163,
+    "Kraken's Fury": 0.214,
+    "Last Whisper": 0.387,
+    "Morellonomicon": 0.269,
+    "Nashor's Tooth": 0.209,
+    "Protector's Vow": 0.336,
+    "Quicksilver": 0.251,
+    "Rabadon's Deathcap": 0.097,
+    "Red Buff": 0.448,
+    "Spear of Shojin": 0.388,
+    "Spirit Visage": 0.366,
+    "Steadfast Heart": 0.275,
+    "Sterak's Gage": 0.531,
+    "Striker's Flail": 0.251,
+    "Sunfire Cape": 0.442,
+    "Thief's Gloves": 0.877,
+    "Titan's Resolve": 0.542,
+    "Void Staff": 0.043,
+    "Warmog's Armor": 0.346
+   },
+   "apMelee": {
+    "Adaptive Helm": 0.346,
+    "Archangel's Staff": 0.297,
+    "Bloodthirster": 0.592,
+    "Blue Buff": 0.331,
+    "Bramble Vest": 0.305,
+    "Crownguard": 0.322,
+    "Deathblade": 0.127,
+    "Dragon's Claw": 0.173,
+    "Edge of Night": 0.251,
+    "Evenshroud": 0.374,
+    "Gargoyle Stoneplate": 0.15,
+    "Giant Slayer": 0.466,
+    "Guinsoo's Rageblade": 0.466,
+    "Hand Of Justice": 0.369,
+    "Hextech Gunblade": 0.328,
+    "Infinity Edge": 0.324,
+    "Ionic Spark": 0.548,
+    "Jeweled Gauntlet": 0.349,
+    "Kraken's Fury": 0.077,
+    "Last Whisper": 0.29,
+    "Morellonomicon": 0.538,
+    "Nashor's Tooth": 0.459,
+    "Protector's Vow": 0.249,
+    "Quicksilver": 0.153,
+    "Rabadon's Deathcap": 0.282,
+    "Red Buff": 0.409,
+    "Spear of Shojin": 0.302,
+    "Spirit Visage": 0.43,
+    "Steadfast Heart": 0.162,
+    "Sterak's Gage": 0.218,
+    "Striker's Flail": 0.276,
+    "Sunfire Cape": 0.321,
+    "Thief's Gloves": 0.85,
+    "Titan's Resolve": 0.467,
+    "Void Staff": 0.363,
+    "Warmog's Armor": 0.182
+   }
+  },
+  "traits": {
+   "8-Bit": [
+    0.043
+   ],
+   "Arcanist": [
+    0.062,
+    0.07,
+    0.076
+   ],
+   "Beach Pop": [
+    0.083,
+    0.091,
+    0.001
+   ],
+   "Beat Master": [
+    0.021
+   ],
+   "Bodyguard": [
+    0.078,
+    0.068,
+    0.114
+   ],
+   "Boy Band": [
+    0.026
+   ],
+   "Choreographer": [
+    0.064,
+    0.038,
+    0.068,
+    0.086
+   ],
+   "Classical": [
+    0.035,
+    0.05,
+    0.081
+   ],
+   "Collab": [
+    0,
+    0
+   ],
+   "Composer": [
+    0.024
+   ],
+   "Country": [
+    0.042
+   ],
+   "Disco": [
+    0.019
+   ],
+   "EDM": [
+    0.048
+   ],
+   "Emo": [
+    0.045
+   ],
+   "Encore": [
+    0.055,
+    0.058
+   ],
+   "Freestyle": [
+    -0.003
+   ],
+   "Frontman": [
+    0.061,
+    0.034,
+    0.113
+   ],
+   "Goth": [
+    0.067
+   ],
+   "Gu Feng": [
+    0.037,
+    0.069,
+    0.035
+   ],
+   "Heartsteel": [
+    0.027,
+    0.063,
+    0.077,
+    0,
+    0
+   ],
+   "Hitmaker": [
+    0.04,
+    0.068
+   ],
+   "Hype Man": [
+    0.024
+   ],
+   "Hyperpop": [
+    0.026,
+    0.014,
+    0.021,
+    0
+   ],
+   "Illbeats": [
+    0.043,
+    0.05,
+    0.044
+   ],
+   "Indie": [
+    0.042
+   ],
+   "Ionic Spark": [
+    0.069,
+    0.12,
+    0.104,
+    0
+   ],
+   "Jazz": [
+    0.037,
+    0.005,
+    -0.069
+   ],
+   "Juggernaut": [
+    0.063,
+    0.081,
+    0.078
+   ],
+   "K/DA": [
+    0.02,
+    0.03,
+    0.028,
+    0.098,
+    0.024,
+    -0.25,
+    0
+   ],
+   "Manager": [
+    0.024,
+    0.011,
+    0
+   ],
+   "Mariachi": [
+    0.056
+   ],
+   "Melodic Heart": [
+    0.006
+   ],
+   "One Monster Band": [
+    0.129
+   ],
+   "Pentakill": [
+    0.058,
+    0.051,
+    0
+   ],
+   "Prodigy": [
+    0.084,
+    0.065,
+    0.035,
+    0.127
+   ],
+   "Producer": [
+    0.012
+   ],
+   "R&B": [
+    0.044,
+    0.021
+   ],
+   "Record Mogul": [
+    -0.004
+   ],
+   "Renegade": [
+    0.054,
+    0.016,
+    0.019,
+    0.211
+   ],
+   "Rock": [
+    0.047,
+    0.022,
+    0.001,
+    0
+   ],
+   "Slayer": [
+    0.02,
+    0.065,
+    0.066
+   ],
+   "Swiftstriker": [
+    0.064,
+    0.052,
+    0.045,
+    0.101
+   ],
+   "Synthwave": [
+    0.036
+   ],
+   "Tango": [
+    0.137
+   ],
+   "Trickshot": [
+    0.011,
+    0.039,
+    0.025
+   ],
+   "True Damage": [
+    0.041,
+    0.083
+   ],
+   "Windblessed": [
+    -0.004
+   ]
+  },
+  "front": 0.357,
+  "frontSq": -0.414,
+  "scale": 14.182
+ }
+}
