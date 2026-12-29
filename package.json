@@ -21,6 +21,8 @@
     "preview": "vite preview",
     "fit:strength": "node scripts/fit-strength.mjs",
     "sim:habits": "node scripts/sim-habits.mjs",
+    "sim:ai": "node scripts/sim-ai.mjs",
+    "train": "node scripts/train.mjs",
     "fetch:guides": "node scripts/fetch-guides.mjs",
     "fetch:comps": "node scripts/fetch-early-comps.mjs"
   },

@@ -17,12 +17,13 @@ TypeScript, Node 22, Vitest, oxlint. No framework, no DOM in `src/`. The web pag
 - Abilities and traits are code (`src/kits*.ts`, `src/items.ts`, `src/traits.ts`), numbers are data (`data/set19.combat.json`). Read values with `value(f, 'Row')`, never hard-code ability numbers.
 - Assumed engine rules live only in `RULES` (`src/combat.ts`), assumed game rules in `ASSUMED` (`src/game/rules.ts`). If you change one, rerun the report and say what moved.
 - Whole games live in `src/game/`. Bots act only through `player.ts`, which enforces the rules. After engine, kit or item changes rerun `npm run fit:strength`, or bots judge boards with stale numbers.
+- The AI lives in `src/learn/` (decision 0003). Changing `observe.ts`, or anything that changes how games play out, means training it again.
 - Positioning is out of scope on purpose (Toby): tanks in front, carries at the back.
 - Report results as win rates with the margin of error, and list what isn't modelled next to them.
 - Pure analysis tool for use outside games. Nothing that reads live game state or advises mid-game (Riot policy).
 
 ## Next up
 
-1. An AI that copies the bots (imitation), then improves by playing itself. `onPlanned` in `lobby.ts` is the hook for recording decisions.
+1. More for the AI to decide (comp choice, items, augments), and longer training. `npm run train -- --from data/set19.ai.json` continues where it stopped.
 2. A "Simulate" button on the trait web comp planner that opens the web page with `?stage=&l=` (the page already reads that format).
-3. Coaching: Toby enters a finished game's decisions, and the bots replay it with each decision changed to see what it cost.
+3. Coaching: Toby enters a finished game's decisions, and the AI's judge (`src/learn/`) puts a price on each one.
