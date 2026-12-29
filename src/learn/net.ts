@@ -38,6 +38,9 @@ export class Net {
   private readonly d1: Float32Array;
   private readonly d2: Float32Array;
   private input: ArrayLike<number> = [];
+  /** Which inputs aren't zero. About half are, and skipping them saves a lot of work. */
+  private readonly live: Int32Array;
+  private liveCount = 0;
   readonly shape: Shape;
   weights: Float32Array;
 
@@ -45,6 +48,7 @@ export class Net {
     this.shape = shape;
     this.weights = weights;
     this.out = new Float32Array(shape.outputs);
+    this.live = new Int32Array(shape.inputs);
     this.h1 = new Float32Array(shape.hidden[0]);
     this.h2 = new Float32Array(shape.hidden[1]);
     this.d1 = new Float32Array(shape.hidden[0]);
@@ -53,10 +57,28 @@ export class Net {
 
   run(x: ArrayLike<number>): Float32Array {
     this.input = x;
-    let at = this.layer(x, this.h1, 0, true);
+    this.liveCount = 0;
+    for (let i = 0; i < this.shape.inputs; i++) if (x[i] !== 0) this.live[this.liveCount++] = i;
+    let at = this.first(x);
     at = this.layer(this.h1, this.h2, at, true);
     this.layer(this.h2, this.out, at, false);
     return this.out;
+  }
+
+  private first(x: ArrayLike<number>): number {
+    const w = this.weights;
+    const n = this.shape.inputs;
+    const bias = n * this.h1.length;
+    for (let j = 0; j < this.h1.length; j++) {
+      const row = j * n;
+      let s = w[bias + j]!;
+      for (let k = 0; k < this.liveCount; k++) {
+        const i = this.live[k]!;
+        s += w[row + i]! * x[i]!;
+      }
+      this.h1[j] = Math.tanh(s);
+    }
+    return bias + this.h1.length;
   }
 
   private layer(x: ArrayLike<number>, y: Float32Array, start: number, tanh: boolean): number {
@@ -82,21 +104,29 @@ export class Net {
     for (let i = 0; i < b; i++) this.d2[i]! *= 1 - this.h2[i]! ** 2;
     this.back(this.h1, this.d2, second, this.d1, g);
     for (let i = 0; i < a; i++) this.d1[i]! *= 1 - this.h1[i]! ** 2;
-    this.back(this.input, this.d1, 0, null, g);
+    const n = this.shape.inputs;
+    for (let j = 0; j < a; j++) {
+      const dj = this.d1[j]!;
+      for (let k = 0; k < this.liveCount; k++) {
+        const i = this.live[k]!;
+        g[j * n + i]! += dj * this.input[i]!;
+      }
+      g[a * n + j]! += dj;
+    }
   }
 
-  private back(x: ArrayLike<number>, d: ArrayLike<number>, start: number, dx: Float32Array | null, g: Float32Array): void {
+  private back(x: ArrayLike<number>, d: ArrayLike<number>, start: number, dx: Float32Array, g: Float32Array): void {
     const w = this.weights;
     const n = x.length;
     const m = d.length;
     const bias = start + n * m;
-    dx?.fill(0);
+    dx.fill(0);
     for (let j = 0; j < m; j++) {
       const dj = d[j]!;
       if (dj === 0) continue;
       const row = start + j * n;
       for (let i = 0; i < n; i++) g[row + i]! += dj * x[i]!;
-      if (dx) for (let i = 0; i < n; i++) dx[i]! += dj * w[row + i]!;
+      for (let i = 0; i < n; i++) dx[i]! += dj * w[row + i]!;
       g[bias + j]! += dj;
     }
   }

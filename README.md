@@ -19,7 +19,7 @@ Latest results:
 - **Units, traits and items:** every ability, every trait with a fight effect and all 36 craftable items are coded by hand from the in-game text and numbers.
 - **Experiments** (`src/experiments.ts`): hundreds of fights per question against random enemy boards, with every candidate facing the same enemies so the comparison is fair. Results are win rates with a margin of error.
 - **Whole games** (`src/game/`): shared unit pool, shops, gold, XP, items, unlocks, 45 augments and eliminations. Bots judge boards with a formula learned from simulated fights.
-- **The AI** (`src/learn/`): two small neural networks, one that makes the shop decisions and one that estimates the final place. It copied the bots first, then improved by playing.
+- **The AI** (`src/learn/`): three small neural networks: one makes the shop decisions, one picks comps, augments and items, and one estimates the final place. It copied the bots first, then improved by playing.
 - **Assumed engine rules** that Riot doesn't publish (mana from damage taken, cast time, move speed) are in `RULES` in `src/combat.ts`.
 
 Design and limits: [fights](docs/decisions/0001-battle-simulator.md), [whole games and bots](docs/decisions/0002-whole-games-and-bots.md), [the AI](docs/decisions/0003-learning-ai.md).
@@ -84,6 +84,7 @@ src/
     study.ts        habit experiments and their report
   learn/          the AI:
     observe.ts      what it sees and which decisions are allowed
+    choices.ts      what it sees when picking a comp, augment or item
     net.ts          the neural network and its training step
     agent.ts        a turn played by the network
     worker.ts       plays games and works out what to learn from them (scripts/train.mjs runs it on every core)
