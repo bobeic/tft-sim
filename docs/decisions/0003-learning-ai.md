@@ -36,3 +36,21 @@ So it isn't an accident of one guess. It may still depend on the opponents: ever
 - **A third network, the chooser, picks the comp, the augments and which items to make** (`choices.ts`). It scores each option on its own, so it works for any number of options. For a comp it sees how much of it the player has, how contested it is and how strong the finished board is in simulated fights. It can settle on another comp at 2-1, 2-5, 3-2 and 4-1, so it doesn't change its mind every round. It learned the bot's rules for comps and items first; augments started from random picks.
 - **Tougher opponents.** The first version only met itself and bots that all save hard in stage 2. Now half the games have four opponents drawn from guide bots, bots that level early, and older versions of the AI.
 - **Still rules:** who to field, who holds an item, and what to take from carousels.
+
+Result after 100 more minutes (27,552 games in total): **+2.13 ± 0.10** places against guide bots, **+1.82 ± 0.11** against early levellers and **+1.50 ± 0.13** against the previous AI, over 600 lobbies each.
+
+Where it comes from, against guide bots (200 lobbies each, margins about 0.2):
+
+| Version | Places gained |
+| --- | --- |
+| The full AI | +2.27 |
+| Comps picked by the bot's rules | +1.79 |
+| Augments picked at random | +1.90 |
+| Items made by the bot's rules | +1.97 |
+| All three by rules (shop decisions only) | +1.07 |
+| Guide bots that only borrow its comps, augments and items | +1.36 |
+| Guide bots that only borrow its comps | +0.62 |
+
+No single choice explains the gain. It also survives other guesses for the gold numbers we don't know: +1.96 without gold for winning, +2.03 with less monster gold, +2.38 with more.
+
+What to be careful with: it mostly plays comps that the tier list rates B or C, so part of the comp gain is probably our simulator misjudging comps, not a discovery. It also rarely takes combat augments, and only a few plain ones exist here. Treat its comp and augment picks as less trustworthy than its levelling, spending and rerolling.

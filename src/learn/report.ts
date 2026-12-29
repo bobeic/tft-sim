@@ -53,12 +53,19 @@ export function playAi(job: { seed: number; against?: Opponent; old?: AiFile }):
 
 const mean = (xs: readonly number[]): number => xs.reduce((s, x) => s + x, 0) / Math.max(1, xs.length);
 
-/** Share of the spread in final places that the judge's guesses explain (0 = none, 1 = all). */
-export function judgeSkill(games: readonly AiGame[], stage: number): { explained: number; count: number } {
+/**
+ * Share of the spread in final places that the judge's guesses explain (0 = none, 1 = all). `ranked` ignores
+ * guesses that are all too high or too low, which happens when the opponents are weaker than in training.
+ */
+export function judgeSkill(games: readonly AiGame[], stage: number): { explained: number; ranked: number; count: number } {
   const pairs = games.flatMap((g) => g.guesses.filter((x) => x.stage === stage).map((x) => [x.place, g.result.players[x.seat]!.place] as const));
   const average = mean(pairs.map(([, y]) => y));
   const left = mean(pairs.map(([x, y]) => (x - y) ** 2));
-  return { explained: 1 - left / mean(pairs.map(([, y]) => (y - average) ** 2)), count: pairs.length };
+  const guess = mean(pairs.map(([x]) => x));
+  const spread = mean(pairs.map(([, y]) => (y - average) ** 2));
+  const shared = mean(pairs.map(([x, y]) => (x - guess) * (y - average)));
+  const ranked = shared ** 2 / Math.max(1e-9, spread * mean(pairs.map(([x]) => (x - guess) ** 2)));
+  return { explained: 1 - left / spread, ranked, count: pairs.length };
 }
 
 const OPPONENTS: Record<Opponent, string> = {
@@ -160,13 +167,13 @@ export function aiReport(games: readonly AiGame[], others: readonly { against: O
     '',
     '## How well it can tell who is ahead',
     '',
-    'The AI also learned to guess the final place from a position. That guess is what will put a price on a decision when it is used for coaching. 0% would be no better than always guessing the average.',
+    'The AI also learned to guess the final place from a position. That guess is what will put a price on a decision when it is used for coaching. 0% would be no better than always guessing the average. Against these bots it is too pessimistic, because it learned from games with tougher opponents; the second column leaves that out and only asks whether it knows who is ahead of whom.',
     '',
-    '| At the start of | Spread in final places it explains | Positions |',
-    '| --- | --- | --- |',
+    '| At the start of | Spread in final places it explains | Leaving out the pessimism | Positions |',
+    '| --- | --- | --- | --- |',
     ...[2, 3, 4, 5].map((s) => {
       const j = judgeSkill(games, s);
-      return `| Stage ${s} | ${(100 * j.explained).toFixed(0)}% | ${j.count} |`;
+      return `| Stage ${s} | ${(100 * j.explained).toFixed(0)}% | ${(100 * j.ranked).toFixed(0)}% | ${j.count} |`;
     }),
     '',
     '## Limits',
