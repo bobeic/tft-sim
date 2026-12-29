@@ -6,7 +6,7 @@ import { fight } from '../engine';
 import { makeRng } from '../rng';
 import type { FightResult } from '../types';
 import { augmentsOf, type AugmentTier, offerAugments, takeAugment } from './augments';
-import { type Bot, type Brain, pickComponent, plan } from './bot';
+import { type Bot, type Brain, pickComponent, plan, when } from './bot';
 import type { Guide } from './guides';
 import type { Judge } from './judge';
 import { placeTeam } from './place';
@@ -194,9 +194,11 @@ export function playLobby(o: LobbyOptions): LobbyResult {
         if (round.round === 1) a.everyStage?.(p, brain);
       }
       if (augmentRound) {
-        // Picked at random on purpose: it keeps "how good is this augment?" a fair comparison.
+        // Bots pick at random on purpose: it keeps "how good is this augment?" a fair comparison.
         const offers = offerAugments(round.stage, tier, brain);
-        const pick = offers[rng.int(offers.length)];
+        const random = rng.int(offers.length);
+        const bot = botOf(p);
+        const pick = offers[bot.choose?.(p, bot, when(round.stage, round.round), brain, { kind: 'augment', options: offers }, random) ?? random];
         if (pick) takeAugment(p, pick, brain);
       }
       refreshShop(p, brain);

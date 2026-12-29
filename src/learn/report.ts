@@ -2,44 +2,51 @@
 import rawAi from '../../data/set19.ai.json';
 import { newBot } from '../game/bot';
 import { playLobby } from '../game/lobby';
-import { answer, setup, type StudyGame } from '../game/study';
+import { AUGMENTS } from '../game/augments';
+import { type Answer, answer, setup, type StudyGame } from '../game/study';
 import { makeRng } from '../rng';
-import { agentTurn } from './agent';
+import { agentBot, agentTurn, type Mind } from './agent';
 import { type AiFile, unpack } from './file';
 import { Net } from './net';
-import { placeOf, POLICY, VALUE } from './worker';
+import { mindOf, placeOf, VALUE } from './worker';
 
 export interface AiGame extends StudyGame {
   /** What the AI's judge expected at its first decision of each stage. */
   guesses: { stage: number; seat: number; place: number }[];
 }
 
-let nets: { policy: Net; value: Net } | null = null;
-export function loadAi(): { policy: Net; value: Net } {
+let nets: (Mind & { value: Net }) | null = null;
+export function loadAi(): Mind & { value: Net } {
   if (!nets) {
     const w = unpack(rawAi as AiFile);
-    nets = { policy: new Net(POLICY, w.policy), value: new Net(VALUE, w.value) };
+    nets = { ...mindOf(w), value: new Net(VALUE, w.value) };
   }
   return nets;
 }
 
-export function playAi(job: { seed: number }): AiGame {
+/** Who the other four players are. */
+export type Opponent = 'bot' | 'early' | 'old';
+
+export function playAi(job: { seed: number; against?: Opponent; old?: AiFile }): AiGame {
   const { judge, guides } = setup();
-  const { policy, value } = loadAi();
+  const { value, ...mind } = loadAi();
   const seats = makeRng(job.seed ^ 0x5bd1e995).shuffle([0, 1, 2, 3, 4, 5, 6, 7]);
   const ai = seats.slice(0, 4);
+  const rng = makeRng(job.seed);
   const guesses: AiGame['guesses'] = [];
-  const turn = agentTurn(policy, makeRng(job.seed), false, (seat, c) => {
+  const turn = agentTurn(mind.policy, rng, false, (seat, c) => {
     const stage = Math.floor(c.now / 10);
     if (stage < 2 || guesses.some((g) => g.seat === seat && g.stage === stage)) return;
     guesses.push({ stage, seat, place: placeOf(value.run(c.x)[0]!) });
   });
+  const old = job.against === 'old' && job.old ? mindOf(unpack(job.old)) : null;
+  const oldTurn = old && agentTurn(old.policy, rng, false);
   const result = playLobby({
     seed: job.seed,
     judge,
     guides,
-    bots: Array.from({ length: 8 }, () => newBot()),
-    turns: Array.from({ length: 8 }, (_, i) => (ai.includes(i) ? turn : null)),
+    bots: Array.from({ length: 8 }, (_, i) => (ai.includes(i) ? agentBot(mind, rng, false) : old ? agentBot(old, rng, false) : newBot({}, { levelEarly: job.against === 'early' }))),
+    turns: Array.from({ length: 8 }, (_, i) => (ai.includes(i) ? turn : oldTurn)),
   });
   return { changed: seats.slice(4), result, guesses };
 }
@@ -54,8 +61,15 @@ export function judgeSkill(games: readonly AiGame[], stage: number): { explained
   return { explained: 1 - left / mean(pairs.map(([, y]) => (y - average) ** 2)), count: pairs.length };
 }
 
-export function aiReport(games: readonly AiGame[], o: { date: string; seed: number }): string {
-  const a = answer({ id: 'ai', habit: 'AI', instead: 'guide bot' }, games);
+const OPPONENTS: Record<Opponent, string> = {
+  bot: 'Bots that follow beginner guides',
+  early: 'The same bots, but levelling early',
+  old: 'The previous version of the AI',
+};
+
+export function aiReport(games: readonly AiGame[], others: readonly { against: Opponent; games: readonly AiGame[] }[], o: { date: string; seed: number }): string {
+  const versus = (xs: readonly AiGame[]): Answer => answer({ id: 'ai', habit: 'AI', instead: 'opponent' }, xs);
+  const a = versus(games);
   const ai = rawAi as AiFile;
   const pair = (x: number, y: number, digits = 0) => `${x.toFixed(digits)} vs ${y.toFixed(digits)}`;
   const rows = (bots: boolean) => games.flatMap((g) => g.result.players.filter((p) => g.changed.includes(p.seat) === bots));
@@ -68,18 +82,52 @@ export function aiReport(games: readonly AiGame[], o: { date: string; seed: numb
     });
     return mean(xs);
   };
+  const { guides } = setup();
+  const comps = (): string[] => {
+    const mine = rows(false);
+    const theirs = rows(true);
+    return guides
+      .map((g) => ({ g, own: mine.filter((p) => p.guide === g.title), bots: theirs.filter((p) => p.guide === g.title).length }))
+      .sort((x, y) => y.own.length - x.own.length)
+      .slice(0, 10)
+      .map(({ g, own, bots }) => `| ${g.title} | ${g.tier} | ${g.style} | ${((100 * own.length) / mine.length).toFixed(0)}% | ${((100 * bots) / theirs.length).toFixed(0)}% | ${mean(own.map((p) => p.place)).toFixed(2)} |`);
+  };
+  const taken = (bots: boolean) => rows(bots).flatMap((p) => p.augments);
+  const kindOf = new Map(AUGMENTS.map((x) => [x.name, x.kind]));
+  const kindShare = (bots: boolean, kind: string) => {
+    const all = taken(bots);
+    return `${((100 * all.filter((n) => kindOf.get(n) === kind).length) / Math.max(1, all.length)).toFixed(0)}%`;
+  };
+  const favourites = (): string => {
+    const mine = taken(false);
+    const theirs = taken(true);
+    const times = (xs: string[], n: string) => xs.filter((x) => x === n).length;
+    return AUGMENTS.map((x) => ({ name: x.name, ratio: times(mine, x.name) / Math.max(1, times(theirs, x.name)), seen: times(theirs, x.name) }))
+      .filter((x) => x.seen >= 20)
+      .sort((x, y) => y.ratio - x.ratio)
+      .slice(0, 6)
+      .map((x) => `${x.name} (${x.ratio.toFixed(1)}x)`)
+      .join(', ');
+  };
   const lines = [
     '# The AI against the guide-following bots',
     '',
     `Generated ${o.date} by \`npm run sim:ai\` (seed ${o.seed}). Set 19, patch 19.2, simulated games. The AI first copied the bots, then played ${ai.games.toLocaleString('en-GB')} games to improve.`,
     '',
-    `Over ${games.length} lobbies of four AIs and four bots, the AI places **${a.gain >= 0 ? '+' : ''}${a.gain.toFixed(2)} ± ${a.margin.toFixed(2)}** places better on average (${pair(a.habit.place, a.instead.place, 2)}) and finishes in the top four ${(100 * a.habit.topFour).toFixed(0)}% of the time, against ${(100 * a.instead.topFour).toFixed(0)}%.`,
+    'Each lobby has four AIs and four opponents. "Places gained" is how much better the AI places on average.',
     '',
-    'The AI decides what to buy, when to reroll and when to buy XP. Which comp to build, who to field and which items to make still follow the bot\'s rules.',
+    '| Opponents | Places gained | Average place | AI in the top four | Lobbies |',
+    '| --- | --- | --- | --- | --- |',
+    ...[{ against: 'bot' as const, games }, ...others].map((x) => {
+      const r = versus(x.games);
+      return `| ${OPPONENTS[x.against]} | **${r.gain >= 0 ? '+' : ''}${r.gain.toFixed(2)}** ± ${r.margin.toFixed(2)} | ${pair(r.habit.place, r.instead.place, 2)} | ${(100 * r.habit.topFour).toFixed(0)}% | ${x.games.length} |`;
+    }),
+    '',
+    'The AI decides which comp to build, which augment to take, which items to make, what to buy, when to reroll and when to buy XP. Who to field and who holds an item still follow the bot\'s rules.',
     '',
     '## What it does differently',
     '',
-    'AI first, bot second. Players still in at the start of each stage.',
+    'AI first, guide bot second. Players still in at the start of each stage.',
     '',
     '| Stage | Health | Gold | Level | Board strength | Still in |',
     '| --- | --- | --- | --- | --- | --- |',
@@ -93,6 +141,22 @@ export function aiReport(games: readonly AiGame[], o: { date: string; seed: numb
     '| Stage | Champions | Rerolls | XP |',
     '| --- | --- | --- | --- |',
     ...[2, 3, 4].map((s) => `| ${s} | ${(['units', 'rerolls', 'xp'] as const).map((k) => pair(spent(false, s, k), spent(true, s, k))).join(' | ')} |`),
+    '',
+    '## What it picks',
+    '',
+    'Comps the AI ended on most often. A comp can place well because it is strong in the simulator, not because it is strong in the real game.',
+    '',
+    '| Comp | Tier | Style | Share of AI players | Share of bots | AI average place |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...comps(),
+    '',
+    'Augments by kind (the bots pick at random, so their share is what is on offer):',
+    '',
+    '| Kind | AI | Bots |',
+    '| --- | --- | --- |',
+    ...(['combat', 'economy', 'items'] as const).map((k) => `| ${k} | ${kindShare(false, k)} | ${kindShare(true, k)} |`),
+    '',
+    `Augments it takes most often when offered compared with the bots: ${favourites()}.`,
     '',
     '## How well it can tell who is ahead',
     '',

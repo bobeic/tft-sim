@@ -9,7 +9,7 @@ The guide-following bots ([0002](0002-whole-games-and-bots.md)) play decent begi
 
 ## Decision
 
-- **The AI makes the shop decisions**: which of the five champions to buy, reroll, buy XP, or stop. That is where the bots' habits matter most. Choosing a comp, fielding and items stay with the bot's rules for now, which keeps the problem small enough to train without a graphics card.
+- **The AI makes the shop decisions**: which of the five champions to buy, reroll, buy XP, or stop. That is where the bots' habits matter most. Choosing a comp, fielding and items stayed with the bot's rules at first (see the update below), which keeps the problem small enough to train without a graphics card.
 - **It sees what a player can see** (`src/learn/observe.ts`): its own state, the shop, and other players' boards, as 101 numbers. `allowed` marks which decisions are possible, so it can't make an illegal one.
 - **Two small networks** (`net.ts`, plain TypeScript, no library). The *policy* picks the decision. The *judge* estimates the final place from a position.
 - **Copy first, then improve.** It starts by copying the bots' recorded decisions. Then it plays games with some randomness. When a game goes better than the judge expected, the decisions that led there become more likely, and the other way round (the method is called PPO). Starting from a copy skips the long phase where a beginner AI barely fields a board.
@@ -30,3 +30,9 @@ The AI hardly saves in stage 2. It buys XP to be level 6 around 3-1, holds a str
 - **It survives changes to the guessed gold numbers** (200 lobbies each, margin ± 0.23): +0.93 as is, +0.59 without gold for a win, +0.52 with much less monster gold, +0.92 with more.
 
 So it isn't an accident of one guess. It may still depend on the opponents: every bot saves hard in stage 2, which leaves them weak at the same moment. In a lobby where others also play for tempo it is probably worth less.
+
+## Update (2026-12-29): the bigger choices, and tougher opponents
+
+- **A third network, the chooser, picks the comp, the augments and which items to make** (`choices.ts`). It scores each option on its own, so it works for any number of options. For a comp it sees how much of it the player has, how contested it is and how strong the finished board is in simulated fights. It can settle on another comp at 2-1, 2-5, 3-2 and 4-1, so it doesn't change its mind every round. It learned the bot's rules for comps and items first; augments started from random picks.
+- **Tougher opponents.** The first version only met itself and bots that all save hard in stage 2. Now half the games have four opponents drawn from guide bots, bots that level early, and older versions of the AI.
+- **Still rules:** who to field, who holds an item, and what to take from carousels.

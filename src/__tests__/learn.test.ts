@@ -1,14 +1,15 @@
+import rawAi from '../../data/set19.ai.json';
 import { describe, expect, it } from 'vitest';
 import { newBot, when } from '../game/bot';
 import { playLobby } from '../game/lobby';
 import { buyUnit, buyXp, reroll } from '../game/player';
 import { setup } from '../game/study';
-import { agentTurn } from '../learn/agent';
-import { pack, unpack } from '../learn/file';
+import { agentBot, agentTurn } from '../learn/agent';
+import { type AiFile, pack, unpack } from '../learn/file';
 import { Adam, chances, Net, type Shape, startWeights } from '../learn/net';
 import { ACTIONS, actionOf, allowed, END, INPUTS, observe, REROLL, XP } from '../learn/observe';
 import { loadAi, playAi } from '../learn/report';
-import { gradient, placeOf, play, POLICY, scoreOf, VALUE } from '../learn/worker';
+import { CHOOSER, gradient, placeOf, play, POLICY, scoreOf, VALUE } from '../learn/worker';
 import { makeRng } from '../rng';
 
 describe('network', () => {
@@ -61,8 +62,8 @@ describe('network', () => {
 
   it('survives being saved and loaded', () => {
     const w = startWeights(shape, makeRng(4));
-    const back = unpack(JSON.parse(JSON.stringify(pack(w, w, { games: 1, stage: 'test' }))));
-    back.policy.forEach((x, i) => expect(x).toBeCloseTo(w[i]!, 3));
+    const back = unpack(JSON.parse(JSON.stringify(pack({ policy: w, value: w, chooser: w }, { games: 1, stage: 'test' }))));
+    for (const x of [back.policy, back.value, back.chooser!]) x.forEach((y, i) => expect(y).toBeCloseTo(w[i]!, 3));
   });
 });
 
@@ -106,9 +107,10 @@ describe('learning from games', () => {
     const rng = makeRng(5);
     const policy = startWeights(POLICY, rng);
     const value = startWeights(VALUE, rng);
-    const stats = play({ policy, value, seeds: [1], seats: [], explore: false, keep: true, copyBots: true });
+    const weights = { policy, value, chooser: null };
+    const stats = play({ weights, seeds: [1], seats: [Array(8).fill('bot')], explore: false, keep: true, copy: 'bots' });
     expect(stats.steps).toBeGreaterThan(500);
-    const job = { policy, value, part: 0, parts: 1, mode: 'copy' as const, curiosity: 0 };
+    const job = { weights, part: 0, parts: 1, mode: 'copy' as const, curiosity: 0 };
     const before = gradient(job);
     const adam = new Adam(policy.length);
     for (let i = 0; i < 12; i++) adam.step(policy, gradient(job).policy, 0.003);
@@ -116,12 +118,26 @@ describe('learning from games', () => {
     expect(actionOf('end')).toBe(END);
   });
 
+  it('learns the comp and item rules from watching them', () => {
+    const rng = makeRng(6);
+    const { policy } = unpack(rawAi as AiFile);
+    const weights = { policy, value: startWeights(VALUE, rng), chooser: startWeights(CHOOSER, rng) };
+    play({ weights, seeds: [2, 3], seats: [Array(8).fill('ai'), Array(8).fill('ai')], explore: true, keep: true, copy: 'rules' });
+    const job = { weights, part: 0, parts: 1, mode: 'copy' as const, curiosity: 0 };
+    expect(gradient(job).big).toBeGreaterThan(100);
+    expect(gradient(job).shop).toBe(0);
+    const adam = new Adam(weights.chooser.length);
+    for (let i = 0; i < 60; i++) adam.step(weights.chooser, gradient(job).chooser, 0.01);
+    expect(gradient(job).hits).toBeGreaterThan(0.8);
+  });
+
   it('plays legal, repeatable games with the trained AI', () => {
-    const { policy } = loadAi();
+    const mind = loadAi();
     const { judge, guides } = setup();
     const run = () => {
-      const turn = agentTurn(policy, makeRng(1), false);
-      return playLobby({ seed: 3, judge, guides, bots: Array.from({ length: 8 }, () => newBot()), turns: Array.from({ length: 8 }, () => turn) });
+      const rng = makeRng(1);
+      const turn = agentTurn(mind.policy, rng, false);
+      return playLobby({ seed: 3, judge, guides, bots: Array.from({ length: 8 }, () => agentBot(mind, rng, false)), turns: Array.from({ length: 8 }, () => turn) });
     };
     const r = run();
     expect(r.players.map((p) => p.place).sort()).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);

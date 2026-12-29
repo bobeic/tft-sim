@@ -3,6 +3,7 @@
  * a normal curve and build towards one of TFT Academy's comps. Each piece of advice is a switch in
  * `BotRules`, so a lobby can measure what it is worth by turning it off for some players.
  */
+import type { Augment } from './augments';
 import { type Guide, rerollTargets } from './guides';
 import type { Judge } from './judge';
 import { type TeamUnit, unitClass } from './place';
@@ -71,7 +72,24 @@ export interface Bot {
   guide: Guide | null;
   /** How much this bot likes each comp this game, like a player with favourites. Drawn on first use. */
   taste: Map<string, number>;
+  /** Makes the bigger choices instead of the bot's own rules (a learned AI). Returns the option's index. */
+  choose?: Chooser;
 }
+
+/** The bigger choices of a game, each with its options. */
+export type BigChoice =
+  | { kind: 'comp'; options: readonly { guide: Guide; fit: number }[] }
+  | { kind: 'augment'; options: readonly Augment[] }
+  /** Items that can be made right now; null is keeping the components. */
+  | { kind: 'item'; options: readonly { item: string | null; gain: number; exact: boolean }[] };
+
+/** `usual` is what the bot's rules would pick. */
+export type Chooser = (p: Player, bot: Bot, now: number, b: Brain, c: BigChoice, usual: number) => number;
+
+/** Rounds in which an AI may settle on another comp; in between it sticks to its choice. */
+const COMP_ROUNDS = [21, 25, 32, 41];
+/** How many of the best-fitting comps it gets to pick from. */
+const COMP_OPTIONS = 8;
 
 export const newBot = (rules: Partial<BotRules> = {}, numbers: Partial<BotNumbers> = {}): Bot => ({
   rules: { ...GOOD_HABITS, ...rules },
@@ -137,6 +155,7 @@ export function finishTurn(p: Player, bot: Bot, now: number, b: Brain): void {
 /** Scores each guide by how much of it the player already has; settles down from stage 3 on. */
 export function chooseGuide(p: Player, bot: Bot, now: number, b: Brain): void {
   if (bot.guide && now > when(4, 1)) return;
+  if (bot.choose && bot.guide && now >= when(2, 1) && !COMP_ROUNDS.includes(now)) return;
   const pairs = p.components;
   const fit = (g: Guide): number => {
     let s = (TIER_BONUS[g.tier] ?? 0) + (STYLE_START[g.style] ?? 0);
@@ -155,18 +174,16 @@ export function chooseGuide(p: Player, bot: Bot, now: number, b: Brain): void {
     if (g === bot.guide) s += now >= when(3, 2) ? 4 : 1.5;
     return s;
   };
-  let top: Guide | null = null;
-  let score = -Infinity;
-  for (const g of b.guides) {
-    const taste = bot.taste.get(g.title) ?? b.rng.next() * TASTE;
-    bot.taste.set(g.title, taste);
-    const s = fit(g) + taste - RIVAL_COST * b.rivals(p, g.title);
-    if (s > score) {
-      score = s;
-      top = g;
-    }
-  }
-  bot.guide = top;
+  const ranked = b.guides
+    .map((guide) => {
+      const taste = bot.taste.get(guide.title) ?? b.rng.next() * TASTE;
+      bot.taste.set(guide.title, taste);
+      return { guide, fit: fit(guide) + (bot.choose ? 0 : taste) - RIVAL_COST * b.rivals(p, guide.title) };
+    })
+    .sort((x, y) => y.fit - x.fit);
+  let pick = 0;
+  if (bot.choose && now >= when(2, 1)) pick = bot.choose(p, bot, now, b, { kind: 'comp', options: ranked.slice(0, COMP_OPTIONS) }, 0);
+  bot.guide = ranked[pick]?.guide ?? null;
 }
 
 /** Copies of a champion the plan still wants. */
@@ -389,7 +406,19 @@ function makeItems(p: Player, bot: Bot, now: number, b: Brain): void {
     }
   }
   const missing = guideItems(p, bot);
-  for (;;) {
+  if (bot.choose) {
+    for (;;) {
+      const options = craftable(p, b).map((item) => ({ item: item as string | null, gain: bestHolder(p, item, bot, b)?.gain ?? -1, exact: missing.includes(item) }));
+      if (options.length === 0) break;
+      // The guide's items first, then whatever helps most; the last option is to wait.
+      options.sort((x, y) => Number(y.exact) - Number(x.exact) || y.gain - x.gain);
+      options.push({ item: null, gain: 0, exact: false });
+      const choice = options[bot.choose(p, bot, now, b, { kind: 'item', options }, now >= when(2, 1) || options[0]!.exact ? 0 : options.length - 1)]?.item;
+      if (!choice || !craft(p, choice, b.sim)) break;
+      const at = missing.indexOf(choice);
+      if (at >= 0) missing.splice(at, 1);
+    }
+  } else for (;;) {
     const options = craftable(p, b);
     const exact = options.filter((i) => missing.includes(i));
     const late = now >= when(4, 2);

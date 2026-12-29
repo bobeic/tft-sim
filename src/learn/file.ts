@@ -5,6 +5,14 @@ export interface AiFile {
   stage: string;
   policy: { scale: number; data: string };
   value: { scale: number; data: string };
+  /** Missing in the first version, which left comps, augments and items to the bot's rules. */
+  chooser?: { scale: number; data: string };
+}
+
+export interface Weights {
+  policy: Float32Array;
+  value: Float32Array;
+  chooser: Float32Array | null;
 }
 
 function shrink(w: Float32Array): { scale: number; data: string } {
@@ -20,10 +28,16 @@ function grow(x: { scale: number; data: string }): Float32Array {
   return Float32Array.from(new Int16Array(bytes.buffer), (v) => v * x.scale);
 }
 
-export function pack(policy: Float32Array, value: Float32Array, info: { games: number; stage: string }): AiFile {
-  return { note: 'Trained by npm run train; see src/learn/worker.ts', ...info, policy: shrink(policy), value: shrink(value) };
+export function pack(w: Weights, info: { games: number; stage: string }): AiFile {
+  return {
+    note: 'Trained by npm run train; see src/learn/worker.ts',
+    ...info,
+    policy: shrink(w.policy),
+    value: shrink(w.value),
+    ...(w.chooser ? { chooser: shrink(w.chooser) } : {}),
+  };
 }
 
-export function unpack(f: AiFile): { policy: Float32Array; value: Float32Array } {
-  return { policy: grow(f.policy), value: grow(f.value) };
+export function unpack(f: AiFile): Weights {
+  return { policy: grow(f.policy), value: grow(f.value), chooser: f.chooser ? grow(f.chooser) : null };
 }
